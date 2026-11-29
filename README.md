@@ -98,7 +98,7 @@ Before configuring any modules, ensure your project meets these foundational req
 * **Modular Character**
   * [Summary](Programmer/ModularCharacter/Summary.md)
   * [ModularCharacterController](Programmer/ModularCharacter/ModularCharacterController.md)
-  * [Modular Character Blueprint](Programmer/ModularCharacter/ModularCharacterBlueprint.md)
+  * [Self-Contained (Concrete) States](Programmer/ModularCharacter/ConcreteStates.md)
   * [Dedicated States](Programmer/ModularCharacter/DedicatedStates.md)
   * [Scripted State](Programmer/ModularCharacter/ScriptedState.md)
   * [Scripted State - Main Action](Programmer/ModularCharacter/ScriptedStateMainAction.md)
