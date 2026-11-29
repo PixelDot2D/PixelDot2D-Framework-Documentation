@@ -135,5 +135,128 @@ public class State_Scripted_SubAction_CustomSubAction : Base_State_Scripted_SubA
 > * **`Exit()`** runs every time the parent Scripted State transitions out to another state. The Sub-Action instance stays alive in memory (or returns to the pool during a blueprint swap)—use `Exit()` to clean up active gameplay effects, remove temporary modifiers, or reset per-use state.
 > * **`Destroy()`** runs **only once** when the owning `ModularCharacterController` itself is torn down (`controller.Destroy()`). Use `Destroy()` strictly for final reference cleanup or unsubscribing from external events when the character is permanently destroyed.
 
+---
+
+## 2. Extending Exit Actions
+
+Exit Actions evaluate conditions that end the active Scripted State and route the controller to its next state, blueprint, or state chain.
+
+### How Framework Routing & `TryExit()` Work
+
+* **Built-In Routing & Fallbacks:** You do **not** write state-switching or blueprint-swapping code inside custom Exit Actions. `Base_Data_Scripted_Exit` exposes all standard routing fields (`Categories to Swap To`, `Fall Back To Master Blueprint`, `Blueprint to Swap To`, `State to Inject on Exit`, etc.), and `Base_State_Scripted_Exit` executes that top-to-bottom priority routing automatically whenever `TryExit()` succeeds. See [Scripted State — Exit Actions](../../Designer/ModularCharacter/ScriptedExitActions.md) or the `Base_Data_Scripted_Exit.cs` XML header for the full routing priority rules.
+* **`OnValidate()` Is Mandatory:** Always call `_data?.Validate();` inside `OnValidate()` on your `SO_` class so `Base_Data_Scripted_Exit` can validate mutually exclusive blueprint/state override flags in the Inspector.
+* **`OnEnter(Base_SO_State data)` vs. `Enter`:** Unlike Sub-Actions, `Base_State_Scripted_Exit` performs mandatory internal setup inside `Enter` before delegating to `protected override void OnEnter(Base_SO_State data)`. Treat `OnEnter` identically to `Enter` and unwrap your configuration via `UnwrapData<TData>(data)`.
+* **Short-Circuit Execution in `TryExit()`:** `TryExit()` is evaluated top-to-bottom in Inspector order during `FixedUpdate`. The moment your `TryExit()` returns `true`, all remaining Exit Actions, Main Actions, and Sub-Actions for that tick immediately stop executing while the state awaits transition on the deferred queue.
+* **Lifecycle & `using` Directives:** `Exit()` vs. `Destroy()` follows the exact same pooled lifecycle described in [Extending Sub-Actions](#1-extending-sub-actions), and the `using` block below includes all namespaces needed across all three classes (`SO_`, `Data_`, and `State_`) for single-file copy-pasting.
+
+```csharp
+using PixelDot2D.Core;
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.Utility;
+using PixelDot2D.ModularCharacter.States.Scripted;
+using PixelDot2D.ModularCharacter.States.Scripted.Exits;
+using UnityEngine;
+
+[CreateAssetMenu
+(
+    fileName = "[Custom] Exit Action YourCustomExitAction",
+    menuName = GameStatics.M_MODULAR_CHARACTER_SCRIPTED_EXIT_ACTION_PATH + "/[Custom] YourCustomExitAction",
+    order = (int)Enum_GameIndexOrders.ModularCharacter_Scripted_ExitAction_Index
+)]
+public class SO_Scripted_ExitAction_CustomExitAction : Base_SO_Scripted_Exit
+{
+    #region Fields
+    [SerializeField] private Data_Scripted_ExitAction_CustomExitAction _data = new();
+    #endregion
+
+    #region Monobehaviour
+    //=========================================================================
+    private void OnValidate()
+    {
+        _data?.Validate();
+    }
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public override Base_State_Scripted_Exit CreateRuntimeInstance(State_ModularCharacter_Scripted owner)
+    {
+        return GetRuntimeInstance<State_Scripted_ExitAction_CustomExitAction, State_ModularCharacter_Scripted>(owner);
+    }
+    //=========================================================================
+    public override Base_Data_State GetData()
+    {
+        return _data;
+    }
+    #endregion
+}
+
+[System.Serializable]
+public class Data_Scripted_ExitAction_CustomExitAction : Base_Data_Scripted_Exit
+{
+    #region Fields
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public Data_Scripted_ExitAction_CustomExitAction() : base()
+    {
+    }
+    #endregion
+}
+
+public class State_Scripted_ExitAction_CustomExitAction : Base_State_Scripted_Exit
+{
+    #region Fields
+    private Data_Scripted_ExitAction_CustomExitAction _data;
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public State_Scripted_ExitAction_CustomExitAction() : base()
+    {
+        _data = null;
+    }
+    //=========================================================================
+    protected override void OnStart(State_ModularCharacter_Scripted owner)
+    {
+    }
+    //=========================================================================
+    protected override void OnEnter(Base_SO_State data)
+    {
+        _data = UnwrapData<Data_Scripted_ExitAction_CustomExitAction>(data);
+    }
+    //=========================================================================
+    public override void ReEnter()
+    {
+    }
+    //=========================================================================
+    public override void OnRecycle()
+    {
+    }
+    //=========================================================================
+    public override void FixedUpdate(float deltaTime, float timeScale = 1)
+    {
+    }
+    //=========================================================================
+    public override void Update(float deltaTime, float timeScale = 1)
+    {
+    }
+    //=========================================================================
+    protected override bool TryExit()
+    {
+        return true;
+    }
+    //=========================================================================
+    public override void Exit()
+    {
+    }
+    //=========================================================================
+    public override void Destroy()
+    {
+    }
+    #endregion
+}
+```
 
 
