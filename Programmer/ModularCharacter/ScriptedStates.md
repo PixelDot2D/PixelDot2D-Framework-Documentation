@@ -260,3 +260,123 @@ public class State_Scripted_ExitAction_CustomExitAction : Base_State_Scripted_Ex
 ```
 
 
+
+
+---
+
+## 3. Extending Gates
+
+Gates act as entry preconditions (`CanEnter`) that determine whether the controller is allowed to transition into a Scripted State.
+
+### How Background Evaluation & `CanEnter()` Work
+
+* **`UpdateBackgroundLogic(...)` Replaces `Update` / `FixedUpdate`:** Because a Gate must track conditions *before* its state becomes active (such as cooldown timers or coyote-time windows), standard `Update` and `FixedUpdate` methods are **sealed** on `Base_State_Scripted_Gate`. Instead, the framework provides a single, hyper-focused `UpdateBackgroundLogic(...)` hook that runs continuously on every `FixedUpdate` tick regardless of whether the owning state is active—leaving `CanEnter()` to perform a clean, lightweight check (e.g., `return _timer <= 0f;`).
+* **`CanEnter()` Execution Timing:** `CanEnter()` is evaluated immediately whenever `ChangeState` is called on the controller from any system, state, or external caller.
+* **`Reset()` Support:** Override `Reset()` to clear cooldowns or timers externally when another system resets the state (e.g., resetting an air-dash gate upon landing).
+* **Lifecycle & `using` Directives:** `Enter(Base_SO_State data)` (`UnwrapData<TData>`), `ReEnter()`, `OnRecycle()`, `Exit()` vs. `Destroy()`, and the combined `using` block follow the exact same conventions covered in [Extending Sub-Actions](#1-extending-sub-actions).
+
+```csharp
+using PixelDot2D.Core;
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.Utility;
+using PixelDot2D.ModularCharacter.Enums;
+using PixelDot2D.ModularCharacter.States.Scripted;
+using PixelDot2D.ModularCharacter.States.Scripted.Gates;
+using UnityEngine;
+
+[CreateAssetMenu
+(
+    fileName = "[Custom] Scripted Gate YourCustomGate",
+    menuName = GameStatics.M_MODULAR_CHARACTER_SCRIPTED_GATE_PATH + "/[Custom] YourCustomGate",
+    order = (int)Enum_GameIndexOrders.ModularCharacter_Scripted_Gate_Index
+)]
+public class SO_Scripted_Gate_CustomGate : Base_SO_Scripted_Gate
+{
+    #region Fields
+    [SerializeField] private Data_Scripted_Gate_CustomGate _data = new();
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public override Base_State_Scripted_Gate CreateRuntimeInstance(State_ModularCharacter_Scripted scriptedState)
+    {
+        return GetRuntimeInstance<State_Scripted_Gate_CustomGate, State_ModularCharacter_Scripted>(scriptedState);
+    }
+    //=========================================================================
+    public override Base_Data_State GetData()
+    {
+        return _data;
+    }
+    #endregion
+}
+
+[System.Serializable]
+public class Data_Scripted_Gate_CustomGate : Base_Data_Scripted_Gate
+{
+    #region Fields
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public Data_Scripted_Gate_CustomGate() : base()
+    {
+    }
+    #endregion
+}
+
+public class State_Scripted_Gate_CustomGate : Base_State_Scripted_Gate
+{
+    #region Fields
+    private Data_Scripted_Gate_CustomGate _data;
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public State_Scripted_Gate_CustomGate() : base()
+    {
+        _data = null;
+    }
+    //=========================================================================
+    protected override void OnStart(State_ModularCharacter_Scripted owner)
+    {
+    }
+    //=========================================================================
+    public override void Enter(Base_SO_State data)
+    {
+        _data = UnwrapData<Data_Scripted_Gate_CustomGate>(data);
+    }
+    //=========================================================================
+    public override void ReEnter()
+    {
+    }
+    //=========================================================================
+    public override void OnRecycle()
+    {
+    }
+    //=========================================================================
+    public override void UpdateBackgroundLogic(float deltaTime, Enum_ModularCharacterStateCategory currentState, float timeScale = 1)
+    {
+    }
+    //=========================================================================
+    public override bool CanEnter()
+    {
+        return true;
+    }
+    //=========================================================================
+    public override void Reset()
+    {
+    }
+    //=========================================================================
+    public override void Exit()
+    {
+    }
+    //=========================================================================
+    public override void Destroy()
+    {
+    }
+    #endregion
+}
+```
+
+
+
