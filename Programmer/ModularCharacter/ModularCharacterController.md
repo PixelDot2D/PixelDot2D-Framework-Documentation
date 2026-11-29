@@ -1,1 +1,271 @@
+# Modular Character Controller
+
+## Overview
+
+`ModularCharacterController` is a lightweight runtime C# class designed to do one thing well: **deterministic lifecycle orchestration and runtime character assembly/teardown**.
+
+It follows the **Open/Closed Principle**—open to extension, closed to modification. Rather than hardcoding game-specific mechanics inside the controller and duplicating that logic across every stat or character type, external modules and **Passives** inject gameplay rules directly through the controller's broker pipeline.
+
+For example, instead of writing hardcoded armor or elemental resistance formulas into your character code, a passive like [Stat Step Damage Scaling](../../Designer/ModularCharacter/PassiveExecutions.md#stat-step-damage-scaling) dynamically injects stepped mitigation or vulnerability for *any* stat and configuration at runtime. Because all behavioral rules live outside the controller, `ModularCharacterController` stays lean—allowing you to safely tear down a character's active state and rebuild it from a basic NPC into a multi-phase boss within the next frame.
+
+---
+
+## Core Public API
+
+`ModularCharacterController` exposes 50+ public methods so internal subsystems and passives can query and mutate character state without reflection or tight coupling. For everyday gameplay programming, focus on the core public-facing methods below.
+
+# Modular Character Controller
+
+## Overview
+
+`ModularCharacterController` is a lightweight runtime C# class designed to do one thing well: **deterministic lifecycle orchestration and runtime character assembly/teardown**.
+
+It follows the **Open/Closed Principle**—open to extension, closed to modification. Rather than hardcoding game-specific mechanics inside the controller and duplicating that logic across every stat or character type, external modules and **Passives** inject gameplay rules directly through the controller's broker pipeline.
+
+For example, instead of writing hardcoded armor or elemental resistance formulas into your character code, a passive like [Stat Step Damage Scaling](../../Designer/ModularCharacter/PassiveExecutions.md#stat-step-damage-scaling) dynamically injects stepped mitigation or vulnerability for *any* stat and configuration at runtime. Because all behavioral rules live outside the controller, `ModularCharacterController` stays lean—allowing you to safely tear down a character's active state and rebuild it from a basic NPC into a multi-phase boss within the next frame.
+
+---
+
+## Core Public API
+
+> [!NOTE]
+> `ModularCharacterController` exposes 50+ public methods so internal subsystems and passives can query and mutate state without tight coupling. The methods below cover standard gameplay usage. To extend passives, states, or mechanics, inspect the `ModularCharacterController` source directly—its internal methods include deep XML documentation with `<see cref="..."/>` cross-references pointing to every underlying subsystem.
+
+### 1. Lifecycle & Execution Drivers
+
+#### `controller.Init(IModularCharacter character, ModularCharacterBluePrint masterBlueprint)`
+Orchestrates the Cold Start setup of the controller, linking the `IModularCharacter` interface and hardware components (`Rigidbody2D`, `SpriteRenderer`) to the Master Blueprint, initializing internal dictionaries, and entering the default parking state. *(Ensure the default state exists in the Master Blueprint to prevent initialization failure.)*
+
+#### `controller.FixedUpdate(float deltaTime, float timeScale)`
+The physics and state-machine driver. Must be called inside your character's `FixedUpdate` loop. Executes the active state tick, flushes deferred state/blueprint queues, and ticks active passives.
+
+#### `controller.Update(float deltaTime, float timeScale)`
+The frame-rate driver. Must be called inside your character's `Update` loop.
+
+#### `controller.Exit()`
+Shuts down and "parks" the controller by clearing all active states while retaining the `_masterBlueprint` reference. While parked, `Update` and `FixedUpdate` exit early (meaning any queued mutations will not run), allowing `ForceImmediate*` methods to be called safely before restoring the character via `ForceImmediateMasterBluePrintReInit()`.
+
+#### `controller.Destroy()`
+Performs final cleanup. Must be called when a character `GameObject` is destroyed (if characters are not pooled).
+
+---
+
+### 2. Master Blueprint & State Management
+
+> [!IMPORTANT]
+> **Deferred (`Queue*`) vs. Immediate (`ForceImmediate*`) Safety Contract:**
+> * **`Queue*` methods** schedule mutations to flush deterministically at the end of the current `FixedUpdate` tick. Always prefer `Queue*` methods when reacting to broker callbacks, combat events, or active state logic.
+> * **`ForceImmediate*` methods** mutate the active state dictionary immediately. Only invoke them when the controller is inactive/parked (`Exit()`), or from inside a passive's `FixedUpdate` (which runs strictly *after* the active state tick and deferred queue flush have settled). Calling them mid-tick from an active state or external callback can cause dictionary invalidation or desynchronized transitions.
+
+#### `controller.QueueMasterBluePrintSwap(ModularCharacterBluePrint blueprint)`
+Schedules a full character overhaul. Replaces the current Master Blueprint and flushes/re-initializes all active states during the deferred resolution phase of `FixedUpdate`.
+
+#### `controller.QueueMasterBluePrintReInit()`
+Queues a reset of the current Master Blueprint, clearing active state overrides and reverting to the baseline blueprint configuration at the end of `FixedUpdate`.
+
+#### `controller.ForceImmediateMasterBluePrintSwap(ModularCharacterBluePrint bluePrint)`
+Sets a new Master Blueprint (overriding the saved default) and immediately initializes its states. Use for inactive or pooled characters; use `QueueMasterBluePrintSwap` for active characters.
+
+#### `controller.ForceImmediateMasterBluePrintReInit()`
+Immediately exits the active state and re-initializes all state instances from the current Master Blueprint. Ideal for object pooling or resetting parked entities.
+
+#### `controller.ChangeMasterBlueprintState(Base_SO_ModularCharacter state)`
+Immediately overrides a state slot inside `_masterBluePrintStates` without waiting for the `FixedUpdate` deferred queue.
+
+#### `controller.ChangeState(Enum_ModularCharacterStateCategory category)`
+Transitions the controller into the target state category (used internally by states). Rejects the transition if the target state's `CanEnter` check returns `false`.
+
+#### `controller.ForceImmediateSetStatesWithoutBluePrint(params Base_SO_ModularCharacter[] newState)` *(2 Overloads)*
+Immediately injects ad-hoc, non-Master-Blueprint states into the active state dictionary, bypassing the deferred queue.
+
+#### `controller.ForceImmediateStateFallBack(Enum_ModularCharacterStateCategory state, Enum_RemoveStateType removeType)`
+Immediately removes an active state override or reverts the slot back to its Master Blueprint fallback, bypassing the deferred queue.
+
+#### `controller.GetStateFactory(Enum_ModularCharacterStateCategory category)`
+Returns the `Base_SO_ModularCharacter` factory currently occupying the active state category, or `null` if inactive. Use this when applying temporary state overrides (e.g., timed power-ups or gear) to verify whether your cached factory ID is still active before reverting—if the active factory ID no longer matches, a higher-priority state took over and your effect should clean up without overwriting it.
+
+#### `controller.GetStateName(Enum_ModularCharacterStateCategory state)`
+Returns the display name configured inside the active state's ScriptableObject.
+
+---
+
+### 3. Passives & Immunities
+
+> [!IMPORTANT]
+> **Never Pass Raw `0` to Flag Overloads:** In C#, the literal `0` implicitly converts to *any* enum type. Because methods like `QueueRemovePassives`, `HasPassiveType`, and `AddImmunities` provide multiple overloads accepting `Enum_SchoolFlags`, `Enum_MechanicFlags`, and `Enum_PassiveAuraFlags`, passing `0` makes the overload resolution ambiguous—either failing to compile or silently binding to an unintended overload and causing hard-to-track bugs. Always pass explicit `.None` enum values (e.g., `Enum_SchoolFlags.None`).
+
+
+#### `controller.QueueAddPassives(IModularCharacter applier, params Base_SO_Passive[] passives)`
+The singular gateway for applying passives. Queues uninitialized passives for the next `FixedUpdate` tick using a deterministic **"last-writer-wins"** rule for initial ownership when queued on the same frame. Once a passive is active, duplicate applications bypass the queue and route directly to the active instance to resolve stacking/refresh behavior. `applier` is optional (`null` is valid for environmental hazards).
+
+#### `controller.QueueRemovePassives(...)` *(8 Overloads)*
+Queues passive removal by flag criteria, direct `EntityId` reference, or `Base_SO_Passive` asset.
+
+#### `controller.ForceImmediateRemoveAllPassives()` *(2 Overloads)*
+Performs an immediate, unfiltered purge of all active passives, bypassing the removal queue and safety flags. Call `controller.Exit()` so no active logic ticks attempt to read the passive collection mid-purge.
+
+#### `controller.GetPassive(...)` *(2 Overloads)*
+Retrieves the active runtime passive instance by `Base_SO_Passive` or `EntityId` (returns `null` if inactive). Allows UI systems to read icons, descriptions, and durations directly without coupling the Passive Manager to UI code.
+
+#### `controller.GetPassiveCount()`
+Returns the total number of active passives currently on the character.
+
+#### `controller.HasPassive(EntityId passive)`
+Returns `true` if the passive is currently active or pending activation in the current frame's queue.
+
+#### `controller.HasPassiveType(...)` *(6 Overloads)*
+Checks whether the character has any active passive matching the specified flag criteria. Uses **AND** logic across flag categories and **OR** logic within a category (`None` acts as a wildcard for that category).
+
+#### `controller.AddImmunities(...)` *(2 Overloads)*
+Registers or refreshes school/mechanic flag immunities tied to a specific tracking `EntityId` source:
+* **Short-Circuit Delta Optimization:** If the tracking source already exists with identical flags, the call exits immediately with zero recalculation. If flags changed, it safely downgrades the old entry via `RemoveImmunities` before committing.
+* **Blank State Guard:** Aborts immediately if both `schoolFlags` and `mechanicFlags` are `None`.
+
+#### `controller.RemoveImmunities(EntityId source)`
+Unregisters an immunity source and rebuilds active immunity bitmasks via a non-destructive cache sweep (`|=`). If overlapping sources grant the same immunity (e.g., permanent boots + a temporary potion), removing the expired potion preserves the boots' immunity intact.
+
+#### `controller.ResetImmunities()`
+Destructively purges all immunity tracking nodes and resets `_schoolImmunities` and `_mechanicImmunities` to zero. Reserved strictly for full character rebuilds or teardown—never use for temporary status expiration.
+
+#### `controller.GetPassiveSchoolFlagImmunities()` / `controller.GetPassivesMechanicFlagImmunities()`
+Returns the active school or mechanic immunity bitmasks currently protecting the character.
+
+---
+
+### 4. Combat, Stats & Pipeline Routing
+
+#### `controller.DamageCharacter(DamageData data)`
+Routes incoming damage through the full state and passive broker pipeline (accounting for mitigation, vulnerability, iframes, and damage reactions) before mutating stats.
+
+#### `controller.GetDamage(ref DamageData data)`
+Evaluates outgoing damage through the character's active passive pipeline before dispatching it to a target.
+#### `controller.ModifyCurrentStat(float amount, Enum_Stat stat, Enum_SchoolFlags flags, IModularCharacter modifierSource)`
+The standard, interceptable channel for stat mutations—routing changes through pre-calculation and post-gain passive/state hooks.
+
+> [!TIP]
+> **When to Bypass `ModifyCurrentStat`:** States or passives may mutate stats directly via `IModularCharacter_GetStat(Enum_Stat)` *only* in two cases:
+> 1. **Infinite Feedback Loop Prevention:** Reactive passives (e.g., *"Gain Health when gaining Stamina"*) must mutate the target stat directly to prevent circular call stacks.
+> 2. **Absolute State Authority:** Core state mechanics (such as a jump state decrementing `Enum_Stat.Number_Of_Jumps`) mutate directly so external passives cannot corrupt movement invariants.
+
+#### `controller.ResetAllStatCurrentValues()`
+Restores all stat current values to their maximum limits while preserving active buffs, debuffs, and immunities. (Use `QueueMasterBluePrintSwap` for a full attribute reset.)
+
+---
+
+### 5. Spatial, Filters & Identity
+
+#### `controller.LookAt(...)` *(2 Overloads)*
+Flips the character's sprite along the X-axis to face a target position or entity.
+
+#### `controller.GetFilter(Enum_ModularCharacterFilter filter)` / `controller.AddToFilter(Enum_ModularCharacterFilter filter, params Enum_EditorLayers[] layers)` *(2 Overloads)*
+Reads or modifies runtime layer bitmask filters (Friendlies, Enemies, Obstacles).
+
+> [!WARNING]
+> **Filter Lifecycle Reset:** Runtime filters are bound to the active Master Blueprint. Any Master Blueprint swap, override, or re-initialization resets all custom runtime filter changes (`AddToFilter`, `RemoveFilter`, `OverrideFilter`) back to the blueprint's default layer masks.
+
+#### `controller.IsEqualTo(IModularCharacter otherCharacter)`
+Compares two character controllers using their internal framework-assigned entity IDs.
+
+
+
+
+---
+
+## Minimal Controller Setup (Testing & Isolation)
+
+To spin up an isolated `ModularCharacterController` for testing new states or custom character setups outside your main game loop, implement `IModularCharacter` using the minimal boilerplate below.
+
+> [!IMPORTANT]
+> **Mandatory Blueprint & Scene Requirements:**
+> * **Idle State Is Required:** While all other state categories in a [Character Blueprint](../../Designer/ModularCharacter/CharacterBlueprint.md) are optional, the **Idle** state category is mandatory—the controller uses it as the default parking and fallback state during `Init()`.
+> * **Core Managers in Scene:** If you use any pre-made player states included with the framework, place the **Core Managers** prefab (`PixelDot2D -> Core -> Prefabs -> Core Managers`) in your scene so input bindings resolve properly.
+> * **Two-Phase Initialization (`Awake` vs. `Start`):** Initialize `_stats.Init()` and instantiate `_controller = new()` in `Awake()`, then call `_controller.Init(...)` in `Start()`. This prevents `NullReferenceException` issues when external managers cache the controller reference during `Start()`, while avoiding race conditions with singletons/managers that finish waking up in `Awake()`.
+
+```csharp
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.Utility;
+using PixelDot2D.ModularCharacter;
+using PixelDot2D.ModularCharacter.Interfaces;
+using UnityEngine;
+
+public class ModularCharacterTemplate : MonoBehaviour, IModularCharacter
+{
+    #region Fields
+    [SerializeField] private ModularCharacterBluePrint _characterBlueprint = null;
+    [SerializeField] private Collider2D _CollisionCollider = null;
+    [SerializeField] private Rigidbody2D _rb = null;
+    [SerializeField] private SpriteRenderer _sr = null;
+    [SerializeField] private EnumToArrayOfClasses<Enum_Stat, Stat> _stats = new();
+    [SerializeField] private ModularCharacterController _controller;
+    #endregion
+
+    #region MonoBehaviour
+    //=========================================================================
+    private void OnDestroy()
+    {
+        _controller?.Destroy();
+    }
+    //=========================================================================
+    private void OnValidate()
+    {
+        _stats.Validate();
+    }
+    //=========================================================================
+    private void Awake()
+    {
+        _stats.Init();
+        _controller = new();
+    }
+    //=========================================================================
+    private void Start()
+    {
+        _controller.Init(this, _characterBlueprint);
+    }
+    //=========================================================================
+    private void Update()
+    {
+        _controller.Update(Time.deltaTime);
+    }
+    //=========================================================================
+    private void FixedUpdate()
+    {
+        _controller.FixedUpdate(Time.deltaTime);
+    }
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public Collider2D IModularCharacter_GetCollisionCollider()
+    {
+        return _CollisionCollider;
+    }
+    //=========================================================================
+    public ModularCharacterController IModularCharacter_GetController()
+    {
+        return _controller;
+    }
+    //=========================================================================
+    public GameObject IModularCharacter_GetOrigin()
+    {
+        return gameObject;
+    }
+    //=========================================================================
+    public Rigidbody2D IModularCharacter_GetRigidbody()
+    {
+        return _rb;
+    }
+    //=========================================================================
+    public SpriteRenderer IModularCharacter_GetSR()
+    {
+        return _sr;
+    }
+    //=========================================================================
+    public Stat IModularCharacter_GetStat(Enum_Stat stat)
+    {
+        return _stats[stat];
+    }
+    #endregion
+}
+```
+
 
