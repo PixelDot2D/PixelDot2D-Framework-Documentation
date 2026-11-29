@@ -268,4 +268,35 @@ public class ModularCharacterTemplate : MonoBehaviour, IModularCharacter
 }
 ```
 
+---
+
+## Registering New State Categories & Weights
+
+When adding a new custom state category to the framework, you must register it in two places so the controller can resolve state transitions deterministically:
+
+1. **Add the Enum Entry:** Open `Enum_ModularCharacterStateCategory.cs` and add your new category value.
+2. **Assign a Priority Weight:** Open `ModularCharacterController.cs`, search (`Ctrl + F`) for `_stateWeights`, and map your new category to an integer priority weight.
+
+### How State Priority Works
+
+When multiple states request entry on the same frame—or when an interrupt occurs mid-action—the controller compares `_stateWeights` to determine which state wins:
+
+* **Higher `int` = Higher Priority:** For example, if a character transitions from `Idle` (`-1000`) into `MainAttack` (`200`), and gets hit on the same frame by an attack requesting `Hitstun`, `Hitstun` must have a weight higher than `200` to interrupt the attack.
+* **`Idle` Must Remain the Lowest Weight:** `Enum_ModularCharacterStateCategory.Idle` (`-1000`) serves as the default parking and fallback state for the entire controller. Never lower another category below `Idle` or alter `Idle`'s baseline weight, as doing so will break fallback resolution.
+
+```csharp
+private static readonly Dictionary<Enum_ModularCharacterStateCategory, int> _stateWeights = new()
+{
+    { Enum_ModularCharacterStateCategory.Idle, -1000 },
+    { Enum_ModularCharacterStateCategory.Ascend, 0 },
+    { Enum_ModularCharacterStateCategory.Descend, 0 },
+    { Enum_ModularCharacterStateCategory.Movement, 1 },
+    { Enum_ModularCharacterStateCategory.Interact, 1 },
+    { Enum_ModularCharacterStateCategory.Aerial, 1 },
+    { Enum_ModularCharacterStateCategory.Dash, 100 },
+    { Enum_ModularCharacterStateCategory.MainAttack, 200 },
+};
+```
+
+
 
