@@ -38,6 +38,11 @@ Sub-Actions execute alongside the state's Main Action to handle secondary gamepl
 > * **Unwrapping Serialized Data:** Inside `Enter(Base_SO_State data)`, extract your typed configuration payload using `_data = UnwrapData<YourDataClass>(data);`. Because runtime instances are pooled, `Enter` only runs once on initial allocation—use `ReEnter()` for per-entry resets and `OnRecycle()` when an instance returns from the pool.
 > * **Evergreen Override Discovery:** The template below shows core lifecycle hooks. Type `override ` inside your `State_` class to trigger IDE autocomplete for every virtual pipeline hook exposed by the base class.
 
+> [!NOTE]
+> **`Exit()` vs. `Destroy()` Lifecycle:**
+> * **`Exit()`** runs every time the parent Scripted State transitions out to another state. The Sub-Action instance stays alive in memory (or returns to the pool during a blueprint swap)—use `Exit()` to clean up active gameplay effects, remove temporary modifiers, or reset per-use state.
+> * **`Destroy()`** runs **only once** when the owning `ModularCharacterController` itself is torn down (`controller.Destroy()`). Use `Destroy()` strictly for final reference cleanup or unsubscribing from external events when the character is permanently destroyed.
+
 ```csharp
 using PixelDot2D.Core;
 using PixelDot2D.Core.Enums;
@@ -130,10 +135,6 @@ public class State_Scripted_SubAction_CustomSubAction : Base_State_Scripted_SubA
 
 > [!NOTE]
 > **Combined `using` Directives:** The `using` statements above include every namespace required across all three classes (`SO_`, `Data_`, and `State_`) so you can paste the entire block into a single file and compile immediately. If you split each class into its own `.cs` file, your IDE will safely clean up any unused directives per file.
->
-> **`Exit()` vs. `Destroy()` Lifecycle:**
-> * **`Exit()`** runs every time the parent Scripted State transitions out to another state. The Sub-Action instance stays alive in memory (or returns to the pool during a blueprint swap)—use `Exit()` to clean up active gameplay effects, remove temporary modifiers, or reset per-use state.
-> * **`Destroy()`** runs **only once** when the owning `ModularCharacterController` itself is torn down (`controller.Destroy()`). Use `Destroy()` strictly for final reference cleanup or unsubscribing from external events when the character is permanently destroyed.
 
 ---
 
