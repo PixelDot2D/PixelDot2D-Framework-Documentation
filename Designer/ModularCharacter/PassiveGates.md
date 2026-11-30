@@ -48,9 +48,10 @@ Triggers its assigned Execution **once** immediately when the Passive is first a
 
 ### On Collision Stay
 
+Acts as a periodic spatial heartbeat rather than a one-time `OnTriggerEnter` check, repeatedly triggering its Execution at intervals while valid targets remain inside the collision area (ideal for auras such as Frost Aura or Healing Aura).
+
 <img width="851" height="538" alt="image" src="https://github.com/user-attachments/assets/f1a0bea1-d011-4914-8cfd-7d2f2f7c830b" />
 
-Acts as a periodic spatial heartbeat rather than a one-time `OnTriggerEnter` check, repeatedly triggering its Execution at intervals while valid targets remain inside the collision area (ideal for auras such as Frost Aura or Healing Aura).
 - **Internal Cooldown:** Interval (in seconds) between heartbeat pulses.
 - **Apply to Self:** When `true`, the gate also runs an independent heartbeat check targeting the passive's owner—allowing an Execution like `Apply Passive` to affect the caster as well.
 - **Collision:** Any Core Collision shape created via **Core -> Collision** in the Creation Hub (all shapes supported).
@@ -62,9 +63,10 @@ Acts as a periodic spatial heartbeat rather than a one-time `OnTriggerEnter` che
 
 ### On Damage Reaction
 
+Triggers when damage occurs—either before mitigation, after taking damage, or after dealing damage.
+
 <img width="847" height="562" alt="image" src="https://github.com/user-attachments/assets/569fc120-8061-461b-b47a-3ae96a5fc87a" />
 
-Triggers when damage occurs—either before mitigation, after taking damage, or after dealing damage.
 - **School Elements:** Required elemental/magical school flags on the damage (`None` allows any school).
 - **Entity Types:** Required Entity Type classification on the opposing character (`None` allows any entity type).
 - **Reaction Type:**
@@ -79,9 +81,10 @@ Triggers when damage occurs—either before mitigation, after taking damage, or 
 
 ### On Get Damage
 
+Triggers whenever the character calculates outgoing damage—ideal for conditional damage bonuses (such as bonus damage against Beasts or backstab multipliers).
+
 <img width="852" height="417" alt="image" src="https://github.com/user-attachments/assets/b564d4d6-3257-4552-b95c-fb14e71885af" />
 
-Triggers whenever the character calculates outgoing damage—ideal for conditional damage bonuses (such as bonus damage against Beasts or backstab multipliers).
 - **Entity Type:** Required Entity Type of the target receiving damage (`None` allows any entity type).
 - **School Flags:** Required school flags on the outgoing damage (`None` allows any school).
 - **Positional Requirement:** Spatial positioning required relative to the target (such as being behind the target).
@@ -90,11 +93,11 @@ Triggers whenever the character calculates outgoing damage—ideal for condition
 
 ### On Other Stat Change
 
-<img width="848" height="488" alt="image" src="https://github.com/user-attachments/assets/50f3750b-a8d7-4bc6-8771-3f6954d25b85" />
-
 Triggers whenever this character modifies a stat on **another** character (for example, triggering a bonus effect whenever this character heals an ally).
 
 > **Important:** This gate evaluates the *attempted* stat modification amount, regardless of whether the target's stat actually changed. For example, healing a full-health ally for `10` Health still registers as a valid `10`-point modification even though their health stayed capped.
+
+<img width="848" height="488" alt="image" src="https://github.com/user-attachments/assets/50f3750b-a8d7-4bc6-8771-3f6954d25b85" />
 
 - **School Flags:** Required school flags on the stat change (`None` allows any school).
 - **Stat To Watch:** The specific stat being modified on the other character (e.g., `Health`).
@@ -106,9 +109,10 @@ Triggers whenever this character modifies a stat on **another** character (for e
 
 ### On Stat Change Reaction
 
+Triggers whenever one of **this character's own stats** is about to change or finishes changing.
+
 <img width="851" height="411" alt="image" src="https://github.com/user-attachments/assets/43fce114-57ea-4ad6-b8d3-53d6e724b075" />
 
-Triggers whenever one of **this character's own stats** is about to change or finishes changing.
 - **Stat:** The character stat to monitor.
 - **School Flags:** Required school flags on the stat modification (`None` allows any school). For example, if a *Potion of Flaming Health* restores Health with the `Fire` school flag and this gate filters for `Fire`, the gate triggers.
 - **On Stat Change Type:**
@@ -119,9 +123,10 @@ Triggers whenever one of **this character's own stats** is about to change or fi
 
 ### Sequence Gate
 
+Triggers when the character transitions along a specific state-to-state sequence (for example, transitioning from `Idle` -> `Dash`).
+
 <img width="845" height="636" alt="image" src="https://github.com/user-attachments/assets/b5a0fb85-9f45-4c9c-8573-b2f2d27ae2bb" />
 
-Triggers when the character transitions along a specific state-to-state sequence (for example, transitioning from `Idle` -> `Dash`).
 - **From:** Array of valid previous State Categories. Leave empty to allow transitions from *any* previous state.
 - **To:** Array of valid destination State Categories. Leave empty to match *any* destination state. *(Note: Leaving both **From** and **To** empty prevents the gate from ever firing.)*
 - **Internal Cooldown:** Delay (in seconds) before the gate can fire again.
@@ -130,9 +135,10 @@ Triggers when the character transitions along a specific state-to-state sequence
 
 ### On State Entered
 
+Triggers after the character enters a designated State Category a specified number of times.
+
 <img width="845" height="403" alt="image" src="https://github.com/user-attachments/assets/b54ca690-d728-4078-af6b-86962e693421" />
 
-Triggers after the character enters a designated State Category a specified number of times.
 - **Category:** The State Category to count entries for.
 - **Number of Times Entered:** How many state entries are required before the gate fires.
 - **Internal Cooldown:** Delay (in seconds) after triggering before the gate can begin counting again. *Note: Entries occurring while the cooldown is active do not increment the counter.*
@@ -141,18 +147,20 @@ Triggers after the character enters a designated State Category a specified numb
 
 ### Timer Gate
 
+Triggers periodically on a fixed timer interval while the passive is active.
+
 <img width="846" height="362" alt="image" src="https://github.com/user-attachments/assets/ff04e4b2-03ad-4c1e-92c7-90e8a48ea348" />
 
-Triggers periodically on a fixed timer interval while the passive is active.
 - **Timer to Trigger Passive:** Interval duration (in seconds) between each trigger.
 
 ---
 
 ### While
 
+Repeatedly triggers at fixed intervals for as long as the character remains inside a specific State Category.
+
 <img width="852" height="390" alt="image" src="https://github.com/user-attachments/assets/a250a878-4524-4b07-a761-edbc1d2e561a" />
 
-Repeatedly triggers at fixed intervals for as long as the character remains inside a specific State Category.
 - **Category:** The State Category that must remain active.
 - **Intervals:** Time interval (in seconds) between triggers while inside that state.
 
