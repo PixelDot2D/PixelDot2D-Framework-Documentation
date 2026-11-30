@@ -41,6 +41,16 @@ Because the framework pools and reuses state instances across blueprint swaps an
 > * **Automatic Creation Hub Registration:** Keep the `GameStatics.M_MODULAR_CHARACTER_STATES_*_PATH` prefix in `[CreateAssetMenu]` and only replace the asset name string (for example, `"/[Custom] - Your Custom Concrete Dash Name"`). The framework's editor scanner will automatically pick up your class and surface it inside the **Advanced Creation Hub** (**Ctrl + E** or right-click in the Project window and select **PixelDot2D -> Open Advanced Creation Hub**).
 > * **Discovering All Lifecycle & Pipeline Hooks:** The template below only lists core lifecycle overrides. To keep the docs evergreen as new hooks are added, simply type `override ` inside your `State_` class to trigger IDE autocomplete for every virtual hook exposed by `Base_State_ModularCharacter` (such as damage interception, pre/post stat modification, and callbacks).
 
+> [!TIP]
+> **State Transition Requests (`ChangeState`):** Calling `m_Owner.ChangeState(...)` inside `FixedUpdate` or `Update` is a transition *request*, not a forced override. It returns a `bool` indicating whether the transition succeeded—if the target state's `CanEnter()` check returns `false` (or lacks priority), the current state remains active. Wrap transitions in an `if` check and `return` early so fallthrough checks only run when a transition is rejected:
+> ```csharp
+> if (shouldTransition && m_Owner.ChangeState(Enum_ModularCharacterStateCategory.Descend))
+> {
+>     return;
+> }
+> ```
+
+
 ```csharp
 
 using PixelDot2D.Core;
