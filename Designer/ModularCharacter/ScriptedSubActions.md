@@ -171,9 +171,10 @@ Detects valid entities inside a collision shape and assigns them as the characte
 
 ### Set Target On Damage Taken
 
+Automatically assigns the attacker as the character controller's active target whenever the character takes damage while in this state.
+
 <img width="902" height="346" alt="image" src="https://github.com/user-attachments/assets/7ab52edf-5ff2-4f1e-a8ac-bec6e7fe6a7f" />
 
-Automatically assigns the attacker as the character controller's active target whenever the character takes damage while in this state.
 - **Override If Already Has Target:** When `false`, keeps the character's existing target if one is already assigned. When `true`, always overwrites the active target with the new attacker.
 
 ---
