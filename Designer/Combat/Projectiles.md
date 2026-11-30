@@ -65,6 +65,8 @@ To add optional **Sleep** or **Formation** states, open the Creation Hub and nav
 - **Rotate Formation:** Rotates the entire formation layout to match the Virtual Transform's firing angle (for example, rotating 90 degrees when aiming straight up).
 - **Formation Points & Formation Parent:** Instead of typing coordinates manually, drag a prefab with child Transforms into **Formation Parent** at the top of the Inspector. The asset immediately snapshots all child positions into **Formation Points** and clears the prefab reference so you can delete the temporary prefab.
 
+---
+
 ### Movement State & Sequencer
 
 Select `Projectile_Movement_State` inside **Execution -> States**. Here you can configure **Duration**, **Disable When Off Screen**, and **Movement Pattern** (already pre-wired).
@@ -77,10 +79,14 @@ Click **Movement Pattern** to ping and open `Projectile_Sequence` inside the `Se
 - **Animation:** Animation clip to play during this step (requires the **Animation** Visual Behaviour).
 - **Movement Data:** Click **+** to add one or more `RB2DMovement` assets that play in order. Create new movement assets via **Creation Hub -> Core -> RB2D Movement** (all movement types except Blueprint are supported).
 
+---
+
 <img width="1145" height="770" alt="image" src="https://github.com/user-attachments/assets/de37e39c-5897-4828-96a7-5d5fe5755d7f" />
 
 - **Frames To Execute:** Specifies which animation frames trigger the recursive **Weapon**. If left empty, the recursive weapon fires every `FixedUpdate` (requires the **Animation** Visual Behaviour).
 - **Weapon:** Accepts a `Multi_Weapon` asset. Each outer index in the sequence can pair its own set of movements and animations with a different `Multi_Weapon` (or leave it empty).
+
+---
 
 ## Step 4: Configure Projectile Execution
 
@@ -102,6 +108,8 @@ Select the Projectile Execution asset to configure damage and multi-shot paramet
 - **Delay Between Multi Shots:** Time delay between consecutive shots in a burst.
 - **Spread:** Angle increment applied after the first shot. For example, a spread of `5` offsets subsequent shots by `5`, `-5`, `10`, `-10`, and so on.
 
+---
+
 ## Step 5: Configure Projectile Blueprint
 
 Select `Projectile_Blueprint` and expand **Projectile Object Data**:
@@ -111,9 +119,13 @@ Select `Projectile_Blueprint` and expand **Projectile Object Data**:
 - **Sprite:** The visual sprite rendered for the projectile.
 - **Collision:** Create a collision shape via **Creation Hub -> Combat -> Projectiles -> Collisions** and drag it into this slot.
 
+---
+
 <img width="1140" height="757" alt="image" src="https://github.com/user-attachments/assets/491d3ad5-b185-4117-a631-9ed46e67e313" />
 
 - **Visual Behaviour:** Create a visual behaviour asset via **Creation Hub -> Combat -> Projectiles -> Visual Behaviour** and assign it here:
+
+---
 
 <img width="1137" height="757" alt="image" src="https://github.com/user-attachments/assets/7f87c070-290d-4d30-8e1d-25d952d7b238" />
 
@@ -121,6 +133,8 @@ Select `Projectile_Blueprint` and expand **Projectile Object Data**:
   - **Continuous Rotation:** Spins the sprite continuously.
   - **Look At Velocity:** Rotates the sprite to face its current movement vector.
   - **Velocity Sprite Flip:** Flips the sprite on X, Y, or both axes based on movement direction.
+
+---
 
 ## Decoupled Damage & Standalone Usage
 
