@@ -180,6 +180,17 @@ Exits after a randomized duration in seconds.
 
 ---
 
+## On Damage Taken
+
+<img width="817" height="78" alt="image" src="https://github.com/user-attachments/assets/56e90168-b034-4a23-9fe9-b458c8928e9b" />
+
+Triggers a state exit when the character receives incoming damage. You can use this as a simple on-hit trigger (such as entering a Hitstun state) or to simulate per-state super armor by configuring a cumulative damage threshold. Tracked damage values automatically reset whenever the state exits or re-enters.
+
+- **Damage Threshold:** The cumulative amount of incoming damage required to trigger the state exit. Set to `0` to exit immediately on any hit, or set a positive value to absorb hits until the threshold is reached.
+- **Internal Cooldown Per Hit:** The minimum delay (in seconds) between hits that count toward the **Damage Threshold**. For example, if set to `2` and the character is hit 3 times within 1 second, only the first hit is counted. Set to `-1` (default) for no internal cooldown.
+
+---
+
 ## Input-Based Exit Actions
 
 ### Input Action
@@ -215,3 +226,5 @@ Monitors directional movement axes and exits when input presence matches the req
 Exits when a held keybind is released—commonly used for variable-height jumps where releasing the Jump button early cuts the jump short.
 - **Keybind:** The input binding to monitor for release.
 - **Release Grace Period:** Delay timer (in seconds) that begins counting down once the keybind is released; when it reaches `0` or less, the exit triggers `true`.
+
+
