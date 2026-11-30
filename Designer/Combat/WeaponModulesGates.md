@@ -14,11 +14,13 @@ To create an Execution Gate module:
 
 Execution Gates act as the firing condition and resource controller, determining when a weapon is allowed to trigger.
 
+---
+
 ### Ammo
 
-<img width="1057" height="641" alt="image" src="https://github.com/user-attachments/assets/a79ef406-d1bd-4ee9-88dc-0d70cf309ce9" />
-
 Manages ammunition counts, reload behaviors, and charge regeneration:
+
+<img width="1057" height="641" alt="image" src="https://github.com/user-attachments/assets/a79ef406-d1bd-4ee9-88dc-0d70cf309ce9" />
 
 - **Reload Mode:**
   - **Exhaust:** Automatically reloads only after all ammo is depleted.
@@ -34,20 +36,24 @@ Manages ammunition counts, reload behaviors, and charge regeneration:
 - **Ammo Consumption Rate:** How much ammo is consumed per single execution.
 - **Allow Cooldown While Executing:** When enabled, cooldown/recovery timers tick immediately during multi-shot bursts rather than waiting for the burst to finish.
 
+---
+
 ### Gate Charge
 
-<img width="1057" height="371" alt="image" src="https://github.com/user-attachments/assets/9a7002fe-73a8-4daa-80b5-cdc8e3583f86" />
-
 Holds execution until the player charges the weapon to full capacity:
+
+<img width="1057" height="371" alt="image" src="https://github.com/user-attachments/assets/9a7002fe-73a8-4daa-80b5-cdc8e3583f86" />
 
 - **Charge Time:** Time in seconds required to reach full charge while the execute flag is held active.
 - **Charge Decay:** Rate at which charge drains when the trigger is released before reaching full charge (`0` = no decay).
 
+---
+
 ### Cooldown
 
-<img width="1058" height="368" alt="image" src="https://github.com/user-attachments/assets/6bedb137-3db9-4359-96c9-4d905f2b5cbb" />
-
 Enforces a standard timer delay between executions:
+
+<img width="1058" height="368" alt="image" src="https://github.com/user-attachments/assets/6bedb137-3db9-4359-96c9-4d905f2b5cbb" />
 
 - **Cooldown:** Minimum delay in seconds between attacks.
 - **Allow Cooldown During Execution:** When enabled, the cooldown timer starts ticking immediately when execution begins rather than waiting for multi-shot bursts or hitbox durations to finish.
