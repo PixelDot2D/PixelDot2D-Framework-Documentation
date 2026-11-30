@@ -26,9 +26,10 @@ An empty guard asset with no configurable variables that unconditionally returns
 
 ### Orientation Collision Check
 
+Queries a directional sensor based on the character's current facing or world axis and checks whether its collision state matches the requirement (for example, preventing a Dash when pressed directly against a wall).
+
 <img width="1190" height="461" alt="image" src="https://github.com/user-attachments/assets/7c47b9a6-5875-4500-934a-7a416ffe4ef7" />
 
-Queries a directional sensor based on the character's current facing or world axis and checks whether its collision state matches the requirement (for example, preventing a Dash when pressed directly against a wall).
 - **Requires Collision:** When `true`, the gate passes only if the active sensor detects a collision; when `false`, it passes only if the active sensor detects *no* collision.
 - **Orientation Source:** Determines which orientation axis selects the sensor (`Use_Sprite_X`, `Use_Sprite_Y`, `Use_World_Axis_X`, or `Use_World_Axis_Y`).
 - **Positive / Negative:** Assign two Sensor assets created via **Core -> Sensors** (all shapes supported). For example, using `Use_Sprite_X`, an unflipped sprite queries the **Positive** sensor while a flipped sprite queries the **Negative** sensor.
@@ -39,9 +40,10 @@ Queries a directional sensor based on the character's current facing or world ax
 
 ### Single Sensor
 
+Evaluates a single Core Sensor regardless of character facing direction.
+
 <img width="1182" height="375" alt="image" src="https://github.com/user-attachments/assets/5730ea3b-19f8-4f61-8495-9cb555fc7cba" />
 
-Evaluates a single Core Sensor regardless of character facing direction.
 - **Requires Collision:** When `true`, passes only when a collision is detected; when `false`, passes only when no collision is detected.
 - **Sensor:** Any Sensor asset created via **Core -> Sensors**.
 
@@ -49,9 +51,9 @@ Evaluates a single Core Sensor regardless of character facing direction.
 
 ### Stat Requirement
 
-<img width="1180" height="406" alt="image" src="https://github.com/user-attachments/assets/78076f9d-6b26-4e51-96cb-a6d3a6d34525" />
-
 Blocks entry unless a target character stat satisfies a threshold comparison (for example, requiring Mana to enter a Dash or Stamina to enter a Sprint).
+
+<img width="1180" height="406" alt="image" src="https://github.com/user-attachments/assets/78076f9d-6b26-4e51-96cb-a6d3a6d34525" />
 
 > **Evaluation Order & Floor:** Internally, the check evaluates as **`Amount [Comparison Type] Current Stat`**. Additionally, character stats in the framework can never drop below `0`—so configuring a negative **Amount** with a comparison that expects the stat to be below `0` will always evaluate to `false`.
 
@@ -63,9 +65,9 @@ Blocks entry unless a target character stat satisfies a threshold comparison (fo
 
 ### State Gate
 
-<img width="1190" height="327" alt="image" src="https://github.com/user-attachments/assets/b828abc2-9786-4f8d-98c7-e4138ee6fc58" />
-
 Wraps one of the framework's dedicated **State Gate** assets (shared across both Coded States and Scripted States) to enforce stateful resource costs or dynamic cooldown rules.
+
+<img width="1190" height="327" alt="image" src="https://github.com/user-attachments/assets/b828abc2-9786-4f8d-98c7-e4138ee6fc58" />
 
 To create a State Gate asset:
 1. Press **Ctrl + E** or right-click in the Project window and select **PixelDot2D -> Open Advanced Creation Hub**.
@@ -79,9 +81,9 @@ To create a State Gate asset:
 
 ### Cooldown State Gate
 
-<img width="1178" height="896" alt="image" src="https://github.com/user-attachments/assets/22bfd4d0-69c8-4148-9b2d-f9acb91b01a9" />
-
 The **Cooldown** State Gate is more than a simple countdown timer—it combines **state-aware natural recovery** with **transition-based cooldown reduction rewards**. For example, in a classic setup, a player with a double-jump who performs **Jump -> Dash -> Jump** cannot dash again because natural cooldown recovery is paused while airborne, forcing them to land and wait out the full timer. With this system, you can keep natural cooldown recovery paused while airborne, grant a cooldown reduction when chaining **Dash -> Jump** mid-air so they can dash a second time, and trigger a full reset upon landing—creating fluid, engagement-rewarding movement instead of rigid cooldown locks.
+
+<img width="1178" height="896" alt="image" src="https://github.com/user-attachments/assets/22bfd4d0-69c8-4148-9b2d-f9acb91b01a9" />
 
 #### How Cooldown Recovery & Rewards Work
 1. **Natural Recovery:** While the cooldown is active (`>= 0`), it ticks down each frame by `deltaTime * timeScale`—**unless** the character is currently in one of the **Categories Not Allowed To Cooldown On** (for example, pausing Dash cooldown recovery while airborne in `Ascend` or `Descend` until the character touches the ground).
@@ -116,10 +118,10 @@ Unlike a standard **Stat Requirement** gate (which only checks whether a stat me
 ### Timed Gate
 
 While most Gates only evaluate entry conditions and leave exiting to Exit Actions, the framework's decoupled architecture allows a Gate to enforce both an entry lock and an active operational timer at the same time.
+The **Timed Gate** functions simultaneously as an **entry blocker** and an **active durational ceiling**:
 
 <img width="922" height="690" alt="image" src="https://github.com/user-attachments/assets/e59bd146-60a5-417c-8a38-537baf5dca27" />
 
-The **Timed Gate** functions simultaneously as an **entry blocker** and an **active durational ceiling**:
 1. **Duration:** Maximum active operational time (in seconds) allowed before the gate locks the state. While the parent state is active, this internal timer counts down.
 2. **State Change On Duration End:** Priority-ordered array of State Categories the controller attempts to transition into once **Duration** reaches `0`, immediately locking the state against further re-entry.
 3. **Categories To Reset Duration:** List of recovery State Categories that replenish the internal timer back to **Duration**. The gated state remains completely inaccessible until the character enters one of these states.
