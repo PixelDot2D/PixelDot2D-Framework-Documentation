@@ -207,7 +207,7 @@ A priority-ordered input router that maps keybinds to target states without hard
 
 - **Example (Jump -> Glide on One Button):** Add two entries bound to the **Jump** key—the first targeting `Ascend` (Jump) and the second targeting `Glide`. While the character has air-jump charges, `Ascend`'s Gates pass and the character jumps. Once jump charges hit `0`, `Ascend`'s Gates fail, so **Input Action** automatically falls through to the second entry and transitions into `Glide` using the same button.
 
-<img width="1057" height="787" alt="image" src="https://github.com/user-attachments/assets/d0d754aa-290c-498f-a579-cfe5a1a10769" />
+<img width="831" height="792" alt="image" src="https://github.com/user-attachments/assets/8418b9b4-ac27-4eb1-975b-d799063c1c95" />
 
 - **Frames Allowed To Read Input:** Optional array of animation frame indices during which input polling is enabled (leave empty to allow input on all frames). For example, adding `4` restricts dash-canceling so it can only trigger on frame `4` of an attack animation.
 - **Delay Before Reading Input:** Time (in seconds) after entering the state before input is polled. Values below `0` (default `-1`) disable the delay so input is read immediately.
