@@ -48,7 +48,7 @@ Shuts down and "parks" the controller by clearing all active states while retain
 #### `controller.Destroy()`
 Performs final cleanup. Must be called when a character `GameObject` is destroyed (if characters are not pooled).
 
-### `ModularCharacterController.GetModularCharacter(GameObject gameObject)`
+#### `ModularCharacterController.GetModularCharacter(GameObject gameObject)`
 Retrieves an `IModularCharacter` instance associated with the target `GameObject` via the internal pooling registry. Lifecycle tracking and destruction cleanup are handled automatically.
 
 > [!CAUTION]
