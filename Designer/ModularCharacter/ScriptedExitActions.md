@@ -90,9 +90,10 @@ To create an Exit Action asset:
 
 ### Distance To Target
 
+Evaluates the distance between the character and its active target—ideal for AI entering or exiting attack, chase, or retreat ranges.
+
 <img width="887" height="122" alt="image" src="https://github.com/user-attachments/assets/52fec046-4ba3-42b6-b7b9-18dbce57e6fc" />
 
-Evaluates the distance between the character and its active target—ideal for AI entering or exiting attack, chase, or retreat ranges.
 - **Comparison Type:**
   - `EqualTo`: Uses Unity's `Mathf.Approximately`. *Not recommended for continuous movement checks as floating-point precision can cause missed triggers.*
   - `LessThan` / `LessThanOrEqualTo`: Triggers when distance is below (or equal to) the threshold.
@@ -104,9 +105,10 @@ Evaluates the distance between the character and its active target—ideal for A
 
 ### On Collision
 
+Queries a Core Sensor and exits when its collision state matches the configured boolean.
+
 <img width="877" height="125" alt="image" src="https://github.com/user-attachments/assets/140723f6-f0e4-4800-9898-305c37756768" />
 
-Queries a Core Sensor and exits when its collision state matches the configured boolean.
 - **Exit on Collision:** When `true`, exits when the sensor detects a collision; when `false`, exits when the sensor detects *no* collision.
 - **Collision Check:** Any Sensor asset created via the Creation Hub under **Core -> Sensors** (all shapes supported).
 
@@ -116,9 +118,10 @@ Queries a Core Sensor and exits when its collision state matches the configured 
 
 ### Orientation Collision Check
 
+Performs a directional collision check that automatically selects between a positive or negative sensor based on the character's current facing or world axis.
+
 <img width="887" height="180" alt="image" src="https://github.com/user-attachments/assets/3d277dfc-3e70-4ab1-99d6-b8cc75daf4b8" />
 
-Performs a directional collision check that automatically selects between a positive or negative sensor based on the character's current facing or world axis.
 - **Orientation Source:** Determines which orientation value selects the active sensor (`Use_Sprite_X`, `Use_Sprite_Y`, `Use_World_Axis_X`, or `Use_World_Axis_Y`).
 - **Positive Sensor / Negative Sensor:** Assign two Sensor assets (created via **Core -> Sensors**). For example, when using `Use_Sprite_X`, an unflipped sprite (`flipX == false`) queries the **Positive Sensor**, while a flipped sprite (`flipX == true`) queries the **Negative Sensor**.
 
@@ -128,9 +131,10 @@ Performs a directional collision check that automatically selects between a posi
 
 ### Persistent Cooldown
 
+Maintains a persistent cooldown timer across state transitions so a state can automatically exit if re-entered before its cooldown finishes.
+
 <img width="1043" height="101" alt="image" src="https://github.com/user-attachments/assets/1b85485f-5860-45d8-aa98-51e1bfbbb522" />
 
-Maintains a persistent cooldown timer across state transitions so a state can automatically exit if re-entered before its cooldown finishes.
 - **Allow Cooldown During Same State:** When `true`, the timer continues ticking while inside this state; when `false`, the cooldown pauses while this state is active.
 - **Cooldown:** Cooldown duration in seconds. Starts ready by default and only begins cooling down once the state is entered and this exit triggers.
 
@@ -138,9 +142,10 @@ Maintains a persistent cooldown timer across state transitions so a state can au
 
 ### Stat Duration
 
+Drives a state's duration using a character stat rather than a hardcoded timer (for example, creating `Enum_Stat.DashDuration` so buffs or equipment can extend dash time).
+
 <img width="1055" height="181" alt="image" src="https://github.com/user-attachments/assets/cf53705d-b8d4-4f46-8ee6-1fbe0b49a317" />
 
-Drives a state's duration using a character stat rather than a hardcoded timer (for example, creating `Enum_Stat.DashDuration` so buffs or equipment can extend dash time).
 - **Stat:** The character stat read as the duration in seconds.
 - **Min Allowed:** Minimum fallback duration if the stat is `0` or lower (e.g., setting `0.1` guarantees the state still runs for at least `0.1s`).
 - **Countdown Rate:** Speed multiplier for the timer per `FixedUpdate` (`1` = real-time seconds, `< 1` = slower countdown, `> 1` = faster countdown).
@@ -150,9 +155,10 @@ Drives a state's duration using a character stat rather than a hardcoded timer (
 
 ### Stat Requirement
 
+Exits once a target character stat satisfies a comparison threshold (such as exiting a charging state when Mana reaches full, or exiting a sprint state when Stamina drops to `0`).
+
 <img width="1072" height="122" alt="image" src="https://github.com/user-attachments/assets/82d02a41-cb5b-4d7c-acd9-ee6e188530fe" />
 
-Exits once a target character stat satisfies a comparison threshold (such as exiting a charging state when Mana reaches full, or exiting a sprint state when Stamina drops to `0`).
 - **Stat:** The character stat to monitor.
 - **Comparison Type:** How the current stat value is compared against **Amount** (`LessThan`, `LessThanOrEqualTo`, `GreaterThan`, `GreaterThanOrEqualTo`, or `EqualTo`—avoid `EqualTo` for continuously changing stats).
 - **Amount:** The threshold value required to trigger the exit.
@@ -161,9 +167,10 @@ Exits once a target character stat satisfies a comparison threshold (such as exi
 
 ### Target Condition
 
+Exits based on whether the character controller currently has an active target—ideal for AI transitions between patrolling, chasing, and returning to idle.
+
 <img width="1043" height="118" alt="image" src="https://github.com/user-attachments/assets/630e256c-3703-4427-8cbf-881a4b27e0d7" />
 
-Exits based on whether the character controller currently has an active target—ideal for AI transitions between patrolling, chasing, and returning to idle.
 - **Exit on Target Null:**
   - When `true`: Exits when the active target is lost (`null`).
   - When `false`: Exits as soon as a valid target is acquired (`!= null`)—for example, pairing a `Set Target On Collision` Sub Action in an `Idle` or `Movement` patrol state with **Exit on Target Null = `false`** and **Blueprint To Swap To Without Overriding Master Config** to seamlessly transition an AI into its Chase blueprint upon spotting the player.
@@ -172,9 +179,10 @@ Exits based on whether the character controller currently has an active target�
 
 ### Timer
 
+Exits after a randomized duration in seconds.
+
 <img width="1077" height="137" alt="image" src="https://github.com/user-attachments/assets/59ced689-e7ca-4fef-9c63-cf62007ed779" />
 
-Exits after a randomized duration in seconds.
 - **Timer:** An array of durations (in seconds); one value is picked at random each time the state is entered.
 - **Tip — Randomized AI Patrols:** You can stack multiple **Timer** Exit Actions on the same state, each pointing to different target categories (such as one exiting to `Idle` and another exiting to `Movement`) with identical duration arrays (e.g., `5`, `10`, `15`). Because each exit rolls its own random duration on state entry, whichever rolls shorter triggers first—producing natural, unpredictable patrol pacing.
 
@@ -182,9 +190,9 @@ Exits after a randomized duration in seconds.
 
 ## On Damage Taken
 
-<img width="817" height="78" alt="image" src="https://github.com/user-attachments/assets/56e90168-b034-4a23-9fe9-b458c8928e9b" />
-
 Triggers a state exit when the character receives incoming damage. You can use this as a simple on-hit trigger (such as entering a Hitstun state) or to simulate per-state super armor by configuring a cumulative damage threshold. Tracked damage values automatically reset whenever the state exits or re-enters.
+
+<img width="817" height="78" alt="image" src="https://github.com/user-attachments/assets/56e90168-b034-4a23-9fe9-b458c8928e9b" />
 
 - **Damage Threshold:** The cumulative amount of incoming damage required to trigger the state exit. Set to `0` to exit immediately on any hit, or set a positive value to absorb hits until the threshold is reached.
 - **Internal Cooldown Per Hit:** The minimum delay (in seconds) between hits that count toward the **Damage Threshold**. For example, if set to `2` and the character is hit 3 times within 1 second, only the first hit is counted. Set to `-1` (default) for no internal cooldown.
@@ -195,10 +203,11 @@ Triggers a state exit when the character receives incoming damage. You can use t
 
 ### Input Action
 
-<img width="1057" height="787" alt="image" src="https://github.com/user-attachments/assets/d0d754aa-290c-498f-a579-cfe5a1a10769" />
-
 A priority-ordered input router that maps keybinds to target states without hardcoded `if/else` chains. Multiple entries can share the **exact same keybind** to create emergent, context-sensitive abilities:
 - **Example (Jump -> Glide on One Button):** Add two entries bound to the **Jump** key—the first targeting `Ascend` (Jump) and the second targeting `Glide`. While the character has air-jump charges, `Ascend`'s Gates pass and the character jumps. Once jump charges hit `0`, `Ascend`'s Gates fail, so **Input Action** automatically falls through to the second entry and transitions into `Glide` using the same button.
+- 
+<img width="1057" height="787" alt="image" src="https://github.com/user-attachments/assets/d0d754aa-290c-498f-a579-cfe5a1a10769" />
+
 - **Frames Allowed To Read Input:** Optional array of animation frame indices during which input polling is enabled (leave empty to allow input on all frames). For example, adding `4` restricts dash-canceling so it can only trigger on frame `4` of an attack animation.
 - **Delay Before Reading Input:** Time (in seconds) after entering the state before input is polled. Values below `0` (default `-1`) disable the delay so input is read immediately.
 - **States to Read Input For:** Priority-ordered array of input bindings (evaluated top to bottom):
@@ -211,9 +220,10 @@ A priority-ordered input router that maps keybinds to target states without hard
 
 ### Input Direction
 
+Monitors directional movement axes and exits when input presence matches the requirement (for example, exiting `Idle` into `Movement` as soon as directional input is pressed, or exiting `Movement` back to `Idle` when input stops).
+
 <img width="1063" height="97" alt="image" src="https://github.com/user-attachments/assets/cc213817-cd97-49a5-82c0-9082b7643514" />
 
-Monitors directional movement axes and exits when input presence matches the requirement (for example, exiting `Idle` into `Movement` as soon as directional input is pressed, or exiting `Movement` back to `Idle` when input stops).
 - **Axis Filter:** Which axes to inspect (`X_Axis`, `Y_Axis`, `Both` requiring both X and Y active, or `Any` requiring either X or Y active).
 - **Input Requirement:** Whether the exit triggers when directional input is active (`Any Active Input`) or completely released (`No Input`).
 
@@ -221,9 +231,10 @@ Monitors directional movement axes and exits when input presence matches the req
 
 ### Input Release
 
+Exits when a held keybind is released—commonly used for variable-height jumps where releasing the Jump button early cuts the jump short.
+
 <img width="1077" height="68" alt="image" src="https://github.com/user-attachments/assets/ce5142fd-d394-4f4b-821b-7831b66cf35c" />
 
-Exits when a held keybind is released—commonly used for variable-height jumps where releasing the Jump button early cuts the jump short.
 - **Keybind:** The input binding to monitor for release.
 - **Release Grace Period:** Delay timer (in seconds) that begins counting down once the keybind is released; when it reaches `0` or less, the exit triggers `true`.
 
