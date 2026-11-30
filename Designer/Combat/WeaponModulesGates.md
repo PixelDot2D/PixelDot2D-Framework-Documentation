@@ -67,11 +67,13 @@ Enforces a standard timer delay between executions:
 > [!IMPORTANT]
 > Shared components require the **Shared Character** setup, which bridges decoupled systems—such as combat, inventory, damageables, weapons, and currency—into a unified character without coupling their underlying assemblies. In order to use any of the items below, you **must** use the Shared system.
 
+---
+
 ### Item Requirement
 
-<img width="1112" height="873" alt="image" src="https://github.com/user-attachments/assets/93868d24-5e37-450a-9399-839a7a6342ab" />
-
 An Execution Gate that requires and consumes items from the character's inventory before permitting weapon execution (e.g., consuming arrows for a bow or reagents for a spell).
+
+<img width="1112" height="873" alt="image" src="https://github.com/user-attachments/assets/93868d24-5e37-450a-9399-839a7a6342ab" />
 
 #### Variables
 * **Requirement UI Description:** The text returned for UI tooltips and weapon descriptions (e.g., `"Requires 1 Arrow"` or `"Requires 1 Ammo"`). Because this gate supports an array of valid items ordered by priority, descriptions are authored manually rather than auto-generated—giving designers full control over how multi-item requirements are worded.
