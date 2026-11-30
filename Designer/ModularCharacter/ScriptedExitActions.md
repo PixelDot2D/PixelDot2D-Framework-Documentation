@@ -204,8 +204,9 @@ Triggers a state exit when the character receives incoming damage. You can use t
 ### Input Action
 
 A priority-ordered input router that maps keybinds to target states without hardcoded `if/else` chains. Multiple entries can share the **exact same keybind** to create emergent, context-sensitive abilities:
+
 - **Example (Jump -> Glide on One Button):** Add two entries bound to the **Jump** key—the first targeting `Ascend` (Jump) and the second targeting `Glide`. While the character has air-jump charges, `Ascend`'s Gates pass and the character jumps. Once jump charges hit `0`, `Ascend`'s Gates fail, so **Input Action** automatically falls through to the second entry and transitions into `Glide` using the same button.
-- 
+
 <img width="1057" height="787" alt="image" src="https://github.com/user-attachments/assets/d0d754aa-290c-498f-a579-cfe5a1a10769" />
 
 - **Frames Allowed To Read Input:** Optional array of animation frame indices during which input polling is enabled (leave empty to allow input on all frames). For example, adding `4` restricts dash-canceling so it can only trigger on frame `4` of an attack animation.
