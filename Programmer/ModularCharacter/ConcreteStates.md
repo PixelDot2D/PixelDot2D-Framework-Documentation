@@ -130,6 +130,10 @@ public class State_ModularCharacter_CustomConcreteClass : Base_State_ModularChar
     //=========================================================================
     public override void FixedUpdate(float deltaTime, float timeScale = 1)
     {
+        if (true)
+        {
+            m_Owner.ChangeState(Enum_ModularCharacterStateCategory.Descend);
+        }
     }
     //=========================================================================
     public override void Update(float deltaTime, float timeScale = 1)
