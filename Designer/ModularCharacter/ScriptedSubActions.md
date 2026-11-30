@@ -18,9 +18,10 @@ To create a Sub Action asset:
 
 ### Afk Animation Trigger
 
+Plays a randomized idle/AFK animation after a random delay—similar to classic games where a character sits down or looks around when left idle. Each trigger automatically adds the chosen `SO_Animation`'s playback length to the next wait timer so animations never cut each other off.
+
 <img width="898" height="712" alt="image" src="https://github.com/user-attachments/assets/ce8dcc36-a3fb-4b47-9b4d-cd6dac7c98ed" />
 
-Plays a randomized idle/AFK animation after a random delay—similar to classic games where a character sits down or looks around when left idle. Each trigger automatically adds the chosen `SO_Animation`'s playback length to the next wait timer so animations never cut each other off.
 - **Time to Trigger:** An array of wait durations (in seconds). When triggered, the system picks a random element from this array and adds the selected animation's duration before scheduling the next trigger (e.g., a `20s` interval + a `5s` animation waits `25s` before the next roll).
 - **Animations to Pick From:** An array of `SO_Animation` assets selected from at random when the timer fires.
 
@@ -28,9 +29,10 @@ Plays a randomized idle/AFK animation after a random delay—similar to classic 
 
 ### Animation Chain
 
+Plays a multi-step sequence of animations when entering the state, automatically looping the final animation in the chain (for example, transitioning from `Descend` -> `Run` plays a landing `Roll` animation once and then seamlessly loops `Run`).
+
 <img width="898" height="676" alt="image" src="https://github.com/user-attachments/assets/bc166672-3eb0-42e6-8a5b-768a5e8a390f" />
 
-Plays a multi-step sequence of animations when entering the state, automatically looping the final animation in the chain (for example, transitioning from `Descend` -> `Run` plays a landing `Roll` animation once and then seamlessly loops `Run`).
 - **Chain Dictionary:** Maps a **Previous State Category** key to an ordered array of animations. Every animation in the array plays sequentially, and the final entry loops automatically.
 - **Fallback Animations:** An ordered array of animations played if the previous state is not found in the dictionary—or whenever you want a fixed chain (such as `Roll` -> `Run`) to play regardless of which state the character came from (leave the dictionary empty in that case).
 
@@ -38,9 +40,10 @@ Plays a multi-step sequence of animations when entering the state, automatically
 
 ### Apply Gravity
 
+Applies continuous downward acceleration along the Y velocity axis.
+
 <img width="906" height="612" alt="image" src="https://github.com/user-attachments/assets/01f36612-df73-4e2a-9888-f1ddf7e2fcfc" />
 
-Applies continuous downward acceleration along the Y velocity axis.
 - **Gravity Stat:** The character stat read as the base gravity strength.
 - **Acceleration Rate:** Controls how quickly downward velocity builds (`1` = standard speed, `> 1` = faster acceleration, `< 1` = floatier acceleration).
 - **Max Gravity:** The terminal velocity cap for downward Y speed.
@@ -52,9 +55,10 @@ Applies continuous downward acceleration along the Y velocity axis.
 
 ### Apply Vertical Impulse
 
+Applies an instantaneous upward or vertical velocity impulse along the Y axis (such as jumping).
+
 <img width="896" height="361" alt="image" src="https://github.com/user-attachments/assets/8c0a8c2b-58a5-45f6-a7b9-484248ded170" />
 
-Applies an instantaneous upward or vertical velocity impulse along the Y axis (such as jumping).
 - **Target Stat:** The character stat used as the base impulse force.
 - **Multiplier:** Direct multiplier applied to the **Target Stat**.
 
@@ -62,9 +66,10 @@ Applies an instantaneous upward or vertical velocity impulse along the Y axis (s
 
 ### Axis Look At Sprite
 
+Aligns the character's internal world movement axis to match the visual flip direction of its sprite. For example, if a sprite is facing left and X-axis alignment is enabled, the internal X axis flips from `1` to `-1` so forward movement travels left—allowing AI characters to automatically move in the direction they are facing.
+
 <img width="903" height="406" alt="image" src="https://github.com/user-attachments/assets/42d08125-f99a-4635-8839-d1e1e120fc86" />
 
-Aligns the character's internal world movement axis to match the visual flip direction of its sprite. For example, if a sprite is facing left and X-axis alignment is enabled, the internal X axis flips from `1` to `-1` so forward movement travels left—allowing AI characters to automatically move in the direction they are facing.
 - **Look At Axis X:** Matches the internal horizontal world axis (`1` or `-1`) to the sprite's horizontal flip.
 - **Look At Axis Y:** Matches the internal vertical world axis (`1` or `-1`) to the sprite's vertical flip.
 
@@ -72,9 +77,10 @@ Aligns the character's internal world movement axis to match the visual flip dir
 
 ### Flip Axis On Timer
 
+Periodically flips the character's internal world axis on a randomized timer—useful for patrolling AI that turns left/right or moves up/down at intervals.
+
 <img width="901" height="447" alt="image" src="https://github.com/user-attachments/assets/fd129f41-86c6-4a37-b181-1cf5e54eaf1a" />
 
-Periodically flips the character's internal world axis on a randomized timer—useful for patrolling AI that turns left/right or moves up/down at intervals.
 - **Axis to Flip:** Chooses which axis to invert (`Right` flips horizontal left/right; `Up` flips vertical up/down).
 - **Timer:** An array of durations (in seconds) picked at random between each axis flip.
 
@@ -82,9 +88,10 @@ Periodically flips the character's internal world axis on a randomized timer—u
 
 ### Flip World Axis On Collision
 
+Queries a Sensor and flips the character's internal world axis when a collision condition is met—ideal for AI patrol turnarounds at walls or platform ledges.
+
 <img width="905" height="492" alt="image" src="https://github.com/user-attachments/assets/bc9a3a80-15cc-4c61-a177-484e4d9702ab" />
 
-Queries a Sensor and flips the character's internal world axis when a collision condition is met—ideal for AI patrol turnarounds at walls or platform ledges.
 - **Flip on Collision:** When `true`, flips the axis when the sensor detects a collision (e.g., hitting a wall). When `false`, flips when the sensor detects *no* collision (e.g., a downward-angled forward sensor stepping off a ledge and seeing no ground).
 - **Axis to Flip:** Chooses whether to flip the horizontal (`Right`) or vertical (`Up`) world axis.
 - **Positive Check:** Checks the sensor along the positive direction when the character's internal world axis is `1`.
@@ -95,27 +102,30 @@ Queries a Sensor and flips the character's internal world axis when a collision 
 
 ### Play Random Animation
 
+Picks and plays a single random animation from a list whenever the state is entered (for example, alternating between left-handed and right-handed attack animations).
+
 <img width="900" height="422" alt="image" src="https://github.com/user-attachments/assets/b7e16b40-6ea6-44ed-9e1e-192ed0ae5cb1" />
 
-Picks and plays a single random animation from a list whenever the state is entered (for example, alternating between left-handed and right-handed attack animations).
 - **Animations:** An unlimited array of animations chosen from randomly on state entry.
 
 ---
 
 ### Reduce Damage
 
+Applies an absolute damage reduction multiplier inside the damage pipeline. Standard damage-taken modifiers operate as an additive tug-of-war (where `-100%` damage taken can be canceled out by `+200%` damage taken, still dealing `100%` damage). This Sub Action bypasses that additive pool and directly scales final incoming damage efficiency.
+
 <img width="902" height="373" alt="image" src="https://github.com/user-attachments/assets/c4e941e9-4f47-4404-9a6b-9820129cff1c" />
 
-Applies an absolute damage reduction multiplier inside the damage pipeline. Standard damage-taken modifiers operate as an additive tug-of-war (where `-100%` damage taken can be canceled out by `+200%` damage taken, still dealing `100%` damage). This Sub Action bypasses that additive pool and directly scales final incoming damage efficiency.
 - **Reduction Amount:** A normalized scalar from `0.0` to `1.0` (`0.5` = `50%` damage reduction, `1.0` = `100%` damage reduction / full negation).
 
 ---
 
 ### Replenish Stat
 
+Fully restores a target stat to its maximum value upon entering the state—commonly used to reset air-jump charges when landing in `Idle` or `Movement`.
+
 <img width="907" height="457" alt="image" src="https://github.com/user-attachments/assets/9886dd26-23b4-4056-9d7d-9ac5cc7128e9" />
 
-Fully restores a target stat to its maximum value upon entering the state—commonly used to reset air-jump charges when landing in `Idle` or `Movement`.
 - **Stat:** The character stat to replenish.
 - **Categories to Replenish:** An array of State Categories that trigger the replenishment. This check is non-exclusive: if `Idle` is listed, transitioning from `Movement` -> `Idle` still refreshes the stat even if `Movement` never consumed it.
 
@@ -123,18 +133,20 @@ Fully restores a target stat to its maximum value upon entering the state—comm
 
 ### Set Animation
 
+Plays a single designated animation when entering the state.
+
 <img width="901" height="337" alt="image" src="https://github.com/user-attachments/assets/6cd71f8b-a2a0-43c0-9f0e-1ecc05b566da" />
 
-Plays a single designated animation when entering the state.
 - **Animation:** The `SO_Animation` asset played on state entry.
 
 ---
 
 ### Set Rotation
 
+Sets the character's transform rotation to a specific angle—useful for resetting tilt or spin introduced by dashes, slopes, or aerial movements.
+
 <img width="902" height="383" alt="image" src="https://github.com/user-attachments/assets/323fd27b-f3da-44c4-b4d2-6f8709dc16cd" />
 
-Sets the character's transform rotation to a specific angle—useful for resetting tilt or spin introduced by dashes, slopes, or aerial movements.
 - **Target Rotation:** The target angle to apply.
 - **Set on Enter:** Applies the target rotation when entering the state.
 - **Set on Exit:** Applies the target rotation when exiting the state (can be enabled alongside **Set on Enter**).
@@ -143,9 +155,10 @@ Sets the character's transform rotation to a specific angle—useful for resetti
 
 ### Set Target On Collision
 
+Detects valid entities inside a collision shape and assigns them as the character controller's active target.
+
 <img width="900" height="435" alt="image" src="https://github.com/user-attachments/assets/470c4f8f-ebd7-4d3a-a39b-675fdfb36a19" />
 
-Detects valid entities inside a collision shape and assigns them as the character controller's active target.
 - **Collision Shape:** Any shape created via the Creation Hub under **Core -> Collision**.
 
 <img width="1051" height="492" alt="image" src="https://github.com/user-attachments/assets/8e340a71-886e-45d2-a06d-bdef18f778b1" />
@@ -167,9 +180,10 @@ Automatically assigns the attacker as the character controller's active target w
 
 ### Set World Axis
 
+Explicitly resets or forces the character's internal world orientation axis (`1` = default positive right/up, `-1` = inverted left/down).
+
 <img width="895" height="408" alt="image" src="https://github.com/user-attachments/assets/1fa905de-94da-45d8-8cab-cc034162d488" />
 
-Explicitly resets or forces the character's internal world orientation axis (`1` = default positive right/up, `-1` = inverted left/down).
 - **Set on Enter:** Applies the configured world axis when entering the state.
 - **Set on Exit:** Applies the configured world axis when exiting the state.
 - **World Space:** The X and Y axis signs (`1` or `-1`) to apply.
@@ -178,9 +192,10 @@ Explicitly resets or forces the character's internal world orientation axis (`1`
 
 ### Sprite Look At Axis
 
+Forces the character's sprite flip direction to follow its internal world axis—ideal for AI characters whose movement logic drives the world axis directly.
+
 <img width="901" height="367" alt="image" src="https://github.com/user-attachments/assets/fa9f965d-70df-4d55-b84b-a75d52bad444" />
 
-Forces the character's sprite flip direction to follow its internal world axis—ideal for AI characters whose movement logic drives the world axis directly.
 - **Look At Axis X:** Aligns the sprite's horizontal flip with the X world axis.
 - **Look At Axis Y:** Aligns the sprite's vertical flip with the Y world axis (can be enabled alongside X).
 
@@ -188,18 +203,20 @@ Forces the character's sprite flip direction to follow its internal world axis�
 
 ### Sprite Look At Target
 
+Orients the character's sprite toward or away from the controller's active target. Does nothing if the current target is `null`.
+
 <img width="897" height="358" alt="image" src="https://github.com/user-attachments/assets/962eeab9-301f-4860-bd89-b3cc01d62225" />
 
-Orients the character's sprite toward or away from the controller's active target. Does nothing if the current target is `null`.
 - **Look At Target:** When `true`, faces the sprite toward the active target; when `false`, faces the sprite away from the target.
 
 ---
 
 ### State Stat Shift
 
+Modifies a character stat (positively or negatively) upon entering and/or remaining inside a state. Because this routes through the standard stat modification pipeline rather than bypassing it, any active passives, school rules, or stat multipliers apply automatically—for example, a mana-charging state granting `+1` Mana per tick becomes `+1.5` Mana per tick if the character has a `+50%` Mana modifier passive, while draining `Jump` after `0.25s` when transitioning from `Idle` -> `Descend` creates data-driven **Coyote Time** with zero hardcoded timer logic.
+
 <img width="901" height="591" alt="image" src="https://github.com/user-attachments/assets/984545fb-d073-4fec-a722-0133a020af66" />
 
-Modifies a character stat (positively or negatively) upon entering and/or remaining inside a state. Because this routes through the standard stat modification pipeline rather than bypassing it, any active passives, school rules, or stat multipliers apply automatically—for example, a mana-charging state granting `+1` Mana per tick becomes `+1.5` Mana per tick if the character has a `+50%` Mana modifier passive, while draining `Jump` after `0.25s` when transitioning from `Idle` -> `Descend` creates data-driven **Coyote Time** with zero hardcoded timer logic.
 - **Previous States To Trigger Stat Shift:** Optional array of State Categories that activate this shift when transitioned from. Leave empty to trigger regardless of the previous state.
 - **Target Stat:** The stat to manipulate.
 - **School Flags:** The elemental or magical school flags associated with this stat modification as it passes through the stat pipeline.
@@ -214,11 +231,11 @@ Modifies a character stat (positively or negatively) upon entering and/or remain
 
 ### Temporary Passive Scope
 
-<img width="901" height="457" alt="image" src="https://github.com/user-attachments/assets/c5cb32dc-d6ca-4193-9b13-09b7cf27a668" />
-
 Temporarily grants or suspends specific Passives while the character is in this state (for example, granting a Knockback or Parry passive only during a defensive stance).
 
 > **Initialization Note:** If used on a character's default starting `Idle` state, the initial state entry occurs right before starting passives are initialized, so the very first entry will be skipped. Every subsequent re-entry into the state will apply the scope normally.
+
+<img width="901" height="457" alt="image" src="https://github.com/user-attachments/assets/c5cb32dc-d6ca-4193-9b13-09b7cf27a668" />
 
 - **Passive Scope Mode:**
   - `Temporary Add`: Adds the listed passives when entering the state and removes them upon exiting.
@@ -231,9 +248,10 @@ Temporarily grants or suspends specific Passives while the character is in this 
 
 ### Input Animation Mapping
 
+Drives state animations directly from live directional input—for example, playing a hovering idle animation when no input is held (`0, 0`) and switching to a directional movement animation when input is pressed.
+
 <img width="901" height="565" alt="image" src="https://github.com/user-attachments/assets/8b755db8-e16b-425b-a198-c26223266039" />
 
-Drives state animations directly from live directional input—for example, playing a hovering idle animation when no input is held (`0, 0`) and switching to a directional movement animation when input is pressed.
 - **Ignore Y Input:** Masks out vertical input when evaluating direction keys.
 - **Ignore X Input:** Masks out horizontal input when evaluating direction keys.
 - **Input Direction Mapping (Dictionary):** Maps an X/Y direction key (e.g., `(1, 0)` for right, `(-1, 0)` for left, `(0, 0)` for neutral) to the `SO_Animation` played when that direction is active.
@@ -242,9 +260,10 @@ Drives state animations directly from live directional input—for example, play
 
 ### Sprite Face Input Direction
 
+Updates the sprite's facing direction based on directional input—ideal for mechanics like a steerable dash where the player can flip direction mid-dash.
+
 <img width="901" height="388" alt="image" src="https://github.com/user-attachments/assets/e673f20d-9789-41f1-9be0-7a80dfd6505d" />
 
-Updates the sprite's facing direction based on directional input—ideal for mechanics like a steerable dash where the player can flip direction mid-dash.
 - **Update Type (Flag Enum):** Controls which lifecycle phases update the sprite's facing direction (`Enter`, `Update`, `Exit`, `Everything`, or any combined flags).
 - **Update X:** Flips the sprite horizontally based on X input.
 - **Update Y:** Flips the sprite vertically based on Y input.
