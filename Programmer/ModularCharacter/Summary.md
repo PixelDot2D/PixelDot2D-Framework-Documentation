@@ -35,6 +35,6 @@ When extending `ModularCharacter` in code, you can author states using two disti
 * **Extending Passives:** Writing custom **Passive Gates**, **Passive Executions**, and **Passive Exits** to inject decoupled gameplay rules into any character.
 * **Cross-Assembly Enum Syncing:** Keeping `School`, `Mechanic`, and `Stat` flags synchronized across `ModularCharacter`, `Combat`, and `Shared`.
 
-
+---
 > [!NOTE]
 > **Assembly & Modularity:** **ModularCharacter** lives in its own isolated `.asmdef` and depends **only on Core** (`Core` has zero knowledge of `ModularCharacter`). If you only need `ModularCharacter`, you can safely delete the other sub-libraries from your project. However, because **Shared** bridges every sub-library together, removing any sub-library requires deleting the **Shared** folder as well.
