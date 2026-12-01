@@ -49,6 +49,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Summary](Designer/ModularCharacter/Summary.md)
   * [Character Blueprint](Designer/ModularCharacter/CharacterBlueprint.md)
   * [States](Designer/ModularCharacter/States.md)
+  * [Interact State](Designer/ModularCharacter/InteractState.md)
   * [Scripted Main Actions](Designer/ModularCharacter/ScriptedMainActions.md)
   * [Scripted Sub Actions](Designer/ModularCharacter/ScriptedSubActions.md)
   * [Scripted Exit Actions](Designer/ModularCharacter/ScriptedExitActions.md)
