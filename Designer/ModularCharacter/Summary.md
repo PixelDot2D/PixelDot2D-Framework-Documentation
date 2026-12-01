@@ -40,6 +40,8 @@ The framework includes demo setups showcasing both workflows side by side (locat
 > **Note:** Both `ClassicStyle` and `ScriptedInputBased` are configured around standard input-driven control—typically used for Players, though nothing stops you from feeding simulated input into them from an AI controller or custom driver if your game calls for it.
 
 
+---
+
 > [!NOTE]
 > **Assembly & Modularity:** **ModularCharacter** lives in its own isolated `.asmdef` and depends **only on Core** (`Core` has zero knowledge of `ModularCharacter`). If you only need `ModularCharacter`, you can safely delete the other sub-libraries from your project. However, because **Shared** bridges every sub-library together, removing any sub-library requires deleting the **Shared** folder as well.
 
