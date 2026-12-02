@@ -111,7 +111,7 @@ Automatically executes a ledge mantle when the left or right **Wall Ledge Climb 
 
 Configures objects that characters can grab, push, and pull across the scene—such as blocks, crates, or boulders.
 
-To inspect a pre-configured example, open the demo scene at **PixelDot2D -> ModularCharacter -> Demos -> ModularCharacter Demo** and locate **Level Layout -> Layer - Interactable -> Pushables** in the Hierarchy. Each pushable object uses the `Behaviour_IInteractableState_PushableObject` component with its ScriptableObject data, collider, and anchor points pre-assigned. You can prefab this setup and swap out the ScriptableObject asset for different object weights and behaviors.
+To inspect a pre-configured example, open the demo scene at **PixelDot2D -> ModularCharacter -> Demos -> ModularCharacter Demo** and locate **Level Layout -> Layer - Interactable -> Pushables** in the Hierarchy. Each pushable object uses the `Behaviour_IInteractableState_PushableObject` component with its ScriptableObject data, collider, and RigidBody2D. You can prefab this setup and swap out the ScriptableObject asset for different object weights and behaviors.
 
 <img width="1236" height="711" alt="image" src="https://github.com/user-attachments/assets/ca1c7342-1545-4583-b651-205a614675a1" />
 
