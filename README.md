@@ -61,7 +61,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Prefabs and Templates](Designer/ModularCharacter/PrefabsAndTemplates.md)
 * **Items**
   * [Summary](Designer/Items/Summary.md)
-  * [Items Creation](Designer/Items/ItemsCreation.md)
+  * [Items Blueprint](Designer/Items/ItemsBlueprint.md)
   * [Crafting](Designer/Items/Crafting.md)
   * [Drop Tables](Designer/Items/DropTables.md)
   * [Merchant](Designer/Items/Merchant.md)
