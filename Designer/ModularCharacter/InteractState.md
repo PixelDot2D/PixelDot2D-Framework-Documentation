@@ -47,7 +47,7 @@ The framework provides two built-in interactable configurations: **Climbable Wal
 
 Configures surfaces that characters can grab, climb, wall-kick off, and mantle over.
 
-To inspect a pre-configured example, open the demo scene at **PixelDot2D -> ModularCharacter -> Demos -> ModularCharacter Demo** and locate **Level Layer -> Layer - Interactable -> Climbables** in the Hierarchy. Each climbable object uses the `Behaviour_IInteractableState_ClimbableWall` component with its ScriptableObject data, collider, and anchor points pre-assigned. You can prefab this setup and swap out the ScriptableObject asset for different wall surfaces.
+To inspect a pre-configured example, open the demo scene at **PixelDot2D -> ModularCharacter -> Demos -> ModularCharacter Demo** and locate **Level Layout -> Layer - Interactable -> Climbables** in the Hierarchy. Each climbable object uses the `Behaviour_IInteractableState_ClimbableWall` component with its ScriptableObject data, collider, and anchor points pre-assigned. You can prefab this setup and swap out the ScriptableObject asset for different wall surfaces.
 
 <img width="1541" height="337" alt="image" src="https://github.com/user-attachments/assets/71bc73c5-dfe4-4958-b137-92491d7ac5cd" />
 
@@ -106,4 +106,23 @@ Automatically executes a ledge mantle when the left or right **Wall Ledge Climb 
 - **Positional Offset When Setting Player Position:** Relative landing offset applied upon entering the ledge climb. Rather than lerping or using physics movement, the character instantly teleports to the final landing position while the animation's sprite frames are offset from the pivot to visualize the pull-up motion—avoiding collider snagging and ensuring consistent alignment across every ledge.
 
 ---
+
+### Push Object
+
+Configures objects that characters can grab, push, and pull across the scene—such as blocks, crates, or boulders.
+
+To inspect a pre-configured example, open the demo scene at **PixelDot2D -> ModularCharacter -> Demos -> ModularCharacter Demo** and locate **Level Layout -> Layer - Interactable -> Pushables** in the Hierarchy. Each pushable object uses the `Behaviour_IInteractableState_PushObject` component with its ScriptableObject data, collider, and anchor points pre-assigned. You can prefab this setup and swap out the ScriptableObject asset for different object weights and behaviors.
+
+<img width="1236" height="711" alt="image" src="https://github.com/user-attachments/assets/ca1c7342-1545-4583-b651-205a614675a1" />
+
+- **Movement Multiplier:** Multiplier applied to the character's base movement speed while pushing or pulling (e.g., `0.5` for slower/heavier objects, `1.0` for normal speed, `1.5` for lighter/faster objects).
+- **Idle Animation:** The `SO_Animation` played while gripping the object without moving.
+- **Push Animation:** The `SO_Animation` played while pushing the object forward.
+- **Pull Animation:** The `SO_Animation` played while pulling the object backward.
+- **Detect Trigger Colliders:** When enabled (`true`), overlap checks also detect trigger colliders to block movement; when `false`, trigger colliders are ignored.
+- **Collision Cache Size:** Maximum number of collider hits evaluated during overlap checks when verifying clear space ahead (default `2` so if the check detects the object's own collider first, it can still evaluate the next hit in the buffer).
+- **Collision Layers:** Physics layers that block movement when detected, preventing the pushable object from clipping through walls or sandwiching the character against obstacles.
+
+---
+
 
