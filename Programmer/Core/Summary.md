@@ -1,3 +1,7 @@
+
+
+---
+
 ## Standalone Architecture
 
 Core lives in its own isolated assembly and has **zero dependencies** on any other part of the framework. Every other sub-library (such as Modular Character, Combat, Items, and Shared) depends on Core, never the reverse.
