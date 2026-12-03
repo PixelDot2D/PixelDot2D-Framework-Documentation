@@ -24,7 +24,7 @@ Once created, you can also create the framework's two built-in interactables und
 
 The state asset assigned to a **Modular Character Blueprint** to detect and prioritize nearby interactables based on player intent.
 
-<img width="922" height="972" alt="image" src="https://github.com/user-attachments/assets/82f67525-bb8a-4ebc-aa68-90d8e9e809b6" />
+<img width="922" height="951" alt="image" src="https://github.com/user-attachments/assets/8dbcdd39-766a-46c7-8c67-b1501e7e70f5" />
 
 - **State Name:** Identifier returned when calling the controller's `GetStateName` method.
 - **From Animations:** Dictionary mapping a previous state to a specific entry animation. Can be left empty if the target world object drives animations directly (as used by the built-in framework interactables).
