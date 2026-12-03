@@ -1,6 +1,6 @@
 # Interact State
 
-The **Interact State** is a general-purpose handoff state designed to delegate control to world objects rather than requiring separate states for mechanics like climbing, pushing, or pulling. Its internal logic is intentionally thin—it uses a sensor to detect valid world objects and hands off its update loop directly to the detected interactable. Even fully scripted character blueprints provided by the framework use this state to allow inversion of control with the environment.
+The **Interact State** is a general-purpose handoff state designed to delegate control to world objects rather than requiring separate states for mechanics like climbing, pushing, or pulling. Its internal logic is intentionally thin—it uses Core's Custom Collision to detect valid world objects and hands off its update loop directly to the detected interactable. Even fully scripted character blueprints provided by the framework use this state to allow inversion of control with the environment.
 
 *(For details on building custom interactable objects and defining entry rejection rules, see the Programmer documentation.)*
 
@@ -22,7 +22,7 @@ Once created, you can also create the framework's two built-in interactables und
 
 ### Interact State
 
-The state asset assigned directly to a **Modular Character Blueprint** to manage interactable detection and control delegation.
+The state asset assigned to a **Modular Character Blueprint** to detect and prioritize nearby interactables based on player intent.
 
 <img width="787" height="913" alt="image" src="https://github.com/user-attachments/assets/fd8dc2d1-f8b1-430c-87d2-31efeba96c9a" />
 
@@ -31,9 +31,12 @@ The state asset assigned directly to a **Modular Character Blueprint** to manage
 - **Fallback Animation:** Default animation played if **From Animations** is empty or finds no matching entry. Can be left empty if the world object controls animations.
 - **State Category:** Must be set to **Interact** for concrete setups. For scripted setups, **Interact** is recommended, though any category is permitted.
 - **States to Read Input For:** Optional priority-ordered input bindings that can interrupt or override the interaction (such as jumping off a ladder or wall). Internally, this works identically to the [Input Action](ScriptedExitActions.md#input-action) exit action and can be left empty if not needed.
-- **Interactable Check:** A Core Sensor used to detect nearby interactables. This sensor can cover a generous area—individual world objects can still reject state entry based on custom rules (such as distance checks or requiring directional input toward a wall).
+- **Collision Shape:** A Core Collision Shape asset (all shape types supported) used to detect nearby `IInteractableState` world objects. Because individual interactables run their own internal entry checks (such as distance limits or directional input requirements) and safely reject entry if out of range, this shape can cover a generous area around the character (for example, roughly double the character's width).
+  - **Valid Layers:** Must include the layer your interactables use (default is **Interactable (11)**).
+  - **Collision Check Type:** Leave set to **Per Game Object**.
+  - **Obstacles:** Can be left at default.
 - **Auto Interact States:** Array of State Categories during which the sensor automatically polls for interactables every frame without requiring a manual interact button press. For example, adding **Descend** allows a falling character to automatically detect and grab onto climbable walls.
-- **Allowed Interactable States:** Filters which interactable sub-types this state permits (such as **Wall Climb** or **Pushing Objects**). If only **Pushing Objects** is selected, the character will ignore nearby climbable walls even if detected by the sensor.
+- **Allowed Interactable States:** Filters which interactable sub-types this state permits (such as **Wall Climb** or **Pushing Objects**). If only **Pushing Objects** is selected, the character will ignore nearby climbable walls even if detected by the Collision.
 
 ---
 
