@@ -146,6 +146,11 @@ public class DocumentationExamples : MonoBehaviour
 
     #region MonoBehaviour
     //=========================================================================
+    private void OnDestroy()
+    {
+        _movementManager?.Destroy();
+    }
+    //=========================================================================
     private void Awake()
     {
         _movementManager = new();
