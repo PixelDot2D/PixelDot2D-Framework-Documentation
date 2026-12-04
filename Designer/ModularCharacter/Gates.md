@@ -113,6 +113,35 @@ Unlike a standard **Stat Requirement** gate (which only checks whether a stat me
 
 ---
 
+---
+### Mechanic Flag Gate
+Evaluates active mechanic flags on the character to allow or deny state entry. This is useful for blocking movement during immobilization, or enforcing custom flags such as preventing a dash.
+
+<img width="750" height="477" alt="image" src="https://github.com/user-attachments/assets/b5a4baba-0d09-4d2b-a395-19afdd433a4d" />
+
+* **Mechanic Flags:** The flag(s) to evaluate against the character. Leaving this set to `None` always blocks entry when **Requires Flag** is enabled, or always allows entry when disabled.
+* **Requires Flag:** Determines the entry condition. When enabled (`true`), the character must have the specified flag(s) to enter; when disabled (`false`), the character must not have them.
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Hybrid Gates (Entry Guard + Active Duration)
 
 ### Timed Gate
