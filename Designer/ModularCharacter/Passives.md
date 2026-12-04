@@ -28,7 +28,7 @@ Every Passive follows the same three-part modular structure used throughout the 
 > While **Passive Exits** are completely self-contained and work with every Execution, **not every Passive Gate is compatible with every Passive Execution**. Combining an incompatible Gate and Execution will not throw console errors, but the Execution will simply never fire because it expects event data that only specific Gates provide.
 
 
-> [!IMPORTANT]
+> [!Warning]
 > **Configure Passive Flags Accurately:** The internal system relies entirely on **Aura Flags**, **School Flags**, and **Mechanic Flags** to identify what a passive does—it does not infer behavior from the execution module itself. Leaving these flags misconfigured or blank will cause unintended behavior across other systems:
 > * **Aura Flags:** Omitting **Permanent** flags allows standard or custom cleanse mechanics to strip passives that should be protected.
 > * **Mechanic Flags:** Omitting **Immobilize** (or other mechanic tags) causes mechanic gates, exits, and character immunities to ignore the passive completely.
