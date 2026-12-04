@@ -96,6 +96,7 @@ Use this quick-reference matrix when pairing **Passive Executions** with **Passi
 | **Stat Over Time** | **No Gate** only | Must use the **No Gate** asset. |
 | **Stat Stasis** | **On Stat Change Reaction Gate** only | Must set On Stat Change Type to **`On Pre Change`**. |
 | **Stat Step Damage Scaling** | **On Damage Reaction Gate** only | Must set Reaction Type to **`On Pre Damage Taken`**. |
+| **Stop Velocity** | **No Gate** only | Must use the **No Gate** asset. |
 | **Timed State Blueprint Revert** | **No Gate** only | Must use the **No Gate** asset. |
 
 
