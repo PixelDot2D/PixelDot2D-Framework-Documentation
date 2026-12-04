@@ -97,3 +97,7 @@ public class CustomRB2DMover : MonoBehaviour
 - **Automatic Animation Syncing:** When `_animationPlayer` is passed into `_movement.Init(...)`, the movement manager automatically switches animations whenever a sequence step changes:
   - Providing a 1-frame `Animation` asset (such as a static idle sprite) is fully valid and updates the `SpriteRenderer` to that frame.
   - Leaving a sequence step's **Animation** field empty leaves the last active animation untouched on the `SpriteRenderer`.
+
+
+> [!NOTE]
+> For instructions on creating and configuring **Movement Sequence Blueprints** in the Editor, see the [RB2D Movement Designer Documentation](../../Designer/Core/RB2DMover.md).
