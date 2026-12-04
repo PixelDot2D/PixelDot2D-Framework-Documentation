@@ -189,3 +189,7 @@ public class DocumentationExamples : MonoBehaviour
 
 **Extensibility by Design:** `RB2DMovementManager` is built to solve movement once across the entire codebase. Every time you add a new `Base_SO_RB2DMovement` module, every character, projectile, and system using the manager immediately gains access to that behavior—without modifying the core manager or refactoring existing movement classes.
 
+
+> [!NOTE]
+> For instructions on creating and configuring **Movement Sequence Blueprints** in the Editor, see the [RB2D Movement Designer Documentation](../../Designer/Core/RB2DMover.md).
+
