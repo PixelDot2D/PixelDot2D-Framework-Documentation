@@ -289,6 +289,21 @@ An autonomous timer Execution (ignores Gates) that monitors a hot-swapped state 
 - **States That Pause Timer:** State Categories that pause the revert countdown for a single transition when entered directly from **State to Watch** (e.g., pausing a jump-combo revert window while mid-air in `Ascend` or `Descend` so the countdown only runs once the character lands).
 - **States That Force Reset:** State Categories that immediately cancel the timer and revert the state back to the Master Blueprint on entry (for example, listing a `Stunned` state so getting hit immediately resets an active attack combo chain).
 
+---
+### Stop Velocity
+Zeroes out the character's velocity along the selected axes while active. 
+
+Assigning the **Immobilize** mechanic flag to this passive signals the state machine that the character is immobilized. When paired with the **Mechanic Flag Gate** and **Mechanic Flag Exit**, this prevents the character from entering or remaining in states such as moving, jumping, or dashing.
+
+<img width="742" height="367" alt="image" src="https://github.com/user-attachments/assets/09bbc0aa-eca1-4def-9883-b5223c8b3b47" />
+
+* **Stop X Velocity:** Zeroes out horizontal velocity when enabled; allows normal horizontal velocity when disabled.
+* **Stop Y Velocity:** Zeroes out vertical velocity when enabled; allows normal vertical velocity when disabled (useful in side-scrollers so an immobilized character can still fall and enter descend states).
+---
+
+
+
+
 
 
 
