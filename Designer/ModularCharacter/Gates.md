@@ -112,8 +112,6 @@ Unlike a standard **Stat Requirement** gate (which only checks whether a stat me
   - **Example:** If **Stat To Consume** is `Stamina`, **Required Amount To Enter** is `10`, and **Consume Amount On Enter** is `5`, the character must have at least `10` Stamina to enter the state, and entering will spend `5` Stamina.
 
 ---
-
----
 ### Mechanic Flag Gate
 Evaluates active mechanic flags on the character to allow or deny state entry. This is useful for blocking movement during immobilization, or enforcing custom flags such as preventing a dash.
 
