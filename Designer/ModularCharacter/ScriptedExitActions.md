@@ -198,6 +198,36 @@ Triggers a state exit when the character receives incoming damage. You can use t
 - **Internal Cooldown Per Hit:** The minimum delay (in seconds) between hits that count toward the **Damage Threshold**. For example, if set to `2` and the character is hit 3 times within 1 second, only the first hit is counted. Set to `-1` (default) for no internal cooldown.
 
 ---
+### Mechanic Flag Exit
+Evaluates active mechanic flags on the character to force a state exit. This is useful for interrupting actions upon immobilization, or enforcing custom flags (such as a `PreventDash` flag) to immediately cancel an active dash.
+
+<img width="743" height="195" alt="image" src="https://github.com/user-attachments/assets/c5d3cf5e-723b-451c-ad1a-4778f47a4322" />
+
+* **Mechanic Flags:** The flag(s) to evaluate against the character. Leaving this set to `None` always triggers an exit when **Requires Flag** is enabled, or never triggers an exit when disabled.
+* **Requires Flag:** Determines the exit condition. When enabled (`true`), the state exits if the character has the specified flag(s); when disabled (`false`), the state exits if the character does not have them.
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Input-Based Exit Actions
 
