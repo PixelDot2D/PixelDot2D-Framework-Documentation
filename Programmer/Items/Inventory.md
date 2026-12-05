@@ -252,7 +252,7 @@ inventory.GetInventorySize()
 To spin up a standalone `InventoryManager` in a scene and poll slot data for UI rendering, implement `IInventory` on a `MonoBehaviour` using the setup below.
 
 > [!NOTE]
-> **Stateless Backend Container:** `InventoryManager` is a blind storage engine—it has no concept of equipping or using items. For item consumption, equipment slots, and character stat integration, refer to [CharacterInventory](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/edit/main/Programmer/Items/CharacterInventory.md).
+> **Stateless Backend Container:** `InventoryManager` is a blind storage engine—it has no concept of equipping or using items. For item consumption, equipment slots, and character stat integration, refer to [CharacterInventory](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Programmer/Items/CharacterInventory.md).
 
 > [!WARNING]
 > **Inspector Manual Editing Rules:** Because `_inventory` is serialized for rapid drag-and-drop testing in the Inspector without runtime guards:
