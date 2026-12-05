@@ -113,6 +113,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [EquipmentManager](Programmer/Items/EquipmentManager.md)
   * [Item Categories](Programmer/Items/ItemCategories.md)
   * [Item Blueprint (`SO_ItemBlueprint`)](Programmer/Items/ItemBlueprint.md)
+  * [Item IDs (`Base_SO_ItemID`)](Programmer/Items/ItemIDs.md)
   * [Item Components](Programmer/Items/ItemComponents.md)
   * [Merchant](Programmer/Items/Merchant.md)
   * [Interfaces](Programmer/Items/Interfaces.md)
