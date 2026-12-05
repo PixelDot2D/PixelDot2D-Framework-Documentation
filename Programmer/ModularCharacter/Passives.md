@@ -104,6 +104,8 @@ The sections below walk through examples of extending the modular passive pipeli
 
 ### Custom Passive Gates
 
+A Gate controls **when** a passive triggers. Override the broker hook your gate listens to, evaluate your condition, and forward the call to `m_Execution` when the condition passes:
+
 ```csharp
 using PixelDot2D.Core;
 using PixelDot2D.Core.Enums;
@@ -162,6 +164,12 @@ public class State_ModularGate_CustomGate : Base_State_ModularGate
         _data = null;
     }
     //=========================================================================
+    public override void OnDamageTaken(DamageData damageData)
+    {
+        // Evaluate gate condition, then forward to m_Execution if met:
+        m_Execution.OnDamageTaken(damageData);
+    }
+    //=========================================================================
     protected override void DuplicateApplication()
     {
     }
@@ -214,7 +222,10 @@ public class State_ModularGate_CustomGate : Base_State_ModularGate
     }
     #endregion
 }
+
+
 ```
+> **Caution:** Gates only determine **when** a passive triggers—they do not run the effect themselves. Once your gate condition succeeds, you **must** forward the call to `m_Execution` (for example, calling `m_Execution.OnDamageTaken(damageData)` or triggering the relevant execution hook). If you omit forwarding to `m_Execution`, the passive's execution will never fire.
 
 ### Custom Passive Executions
 
@@ -272,7 +283,7 @@ public class State_ModularExecution_CustomExecution : Base_State_ModularExecutio
     //=========================================================================
     public State_ModularExecution_CustomExecution() : base()
     {
-
+        _data = null;
     }
     //=========================================================================
     public override void Destroy()
