@@ -229,7 +229,17 @@ public class State_ModularGate_CustomGate : Base_State_ModularGate
 
 ```
 
-> **Caution:** Gates only determine **when** a passive triggers—they do not run the effect themselves. Once your gate condition succeeds, you **must** forward the call to `m_Execution` (for example, calling `m_Execution.OnDamageTaken(damageData)` or triggering the relevant execution hook). If you omit forwarding to `m_Execution`, the passive's execution will never fire.
+> [!Caution]
+> Gates only determine **when** a passive triggers—they do not run the effect themselves. Once your gate condition succeeds, you **must** forward the call to `m_Execution` (for example, calling `m_Execution.OnDamageTaken(damageData)` or triggering the relevant execution hook). If you omit forwarding to `m_Execution`, the passive's execution will never fire.
+
+---
+
+> [!IMPORTANT]
+> **Gate & Execution Broker Compatibility (Zero Reflection):**
+>
+> The framework performs **zero reflection** and never attempts to guess or auto-wire what your custom passive listens to—everything routes through direct virtual broker callbacks to avoid runtime overhead.
+>
+> Because a Gate only triggers the specific broker method(s) it forwards to `m_Execution`, **your Gate and Execution are only compatible if they share the exact same broker callback(s)** (and matching reaction enum settings, where applicable). For example, if your custom Execution only overrides `OnDamageTaken(DamageData)`, it will only fire when paired with a Gate that explicitly forwards `m_Execution.OnDamageTaken(...)`—such as the built-in **On Damage Reaction Gate** configured to **On Damage Taken**. See the [Gate & Execution Compatibility Matrix](../../Designer/ModularCharacter/Passives.md#gate--execution-compatibility-matrix) for examples of how built-in Gates and Executions pair up.
 
 ---
 
@@ -466,5 +476,6 @@ public class State_ModularExit_CustomExit : Base_State_ModularExit
 
 
 ```
-> **Caution:** When your exit condition succeeds, you **must** call `m_Owner.RemoveSelfFromActivePassives()`. This routes the removal through the Passive Manager so the passive exits cleanly, notifies polling UI checks via `IsActive()`, and returns to the internal object pool.
+> [!Caution]
+> When your exit condition succeeds, you **must** call `m_Owner.RemoveSelfFromActivePassives()`. This routes the removal through the Passive Manager so the passive exits cleanly, notifies polling UI checks via `IsActive()`, and returns to the internal object pool.
 ---
