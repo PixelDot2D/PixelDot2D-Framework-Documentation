@@ -57,7 +57,7 @@ private void AddPassive(IModularCharacter applier, Base_SO_Passive passive)
         return;
     }
 
-    // Check appliedPassive.m_EntityID in your UI pipeline to handle duplicates or refreshes
+    // Check appliedPassive.m_EntityID in your UI pipeline to handle duplicates
     Sprite sprite = passiveData.m_Icon;
     string passiveName = appliedPassive.GetPassiveName();
     string passiveDescription = appliedPassive.GetDescription();
