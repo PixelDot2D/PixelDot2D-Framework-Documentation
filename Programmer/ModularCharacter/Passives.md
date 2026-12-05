@@ -33,9 +33,10 @@ Because your hosting character wraps `ModularCharacterController` (see [ModularC
 This lets your UI pipeline inspect `m_IsVisibleInUI`, check `m_EntityID` for duplicate or refresh handling, and bind directly to the active runtime passive without coupling the framework to your UI code:
 
 ```csharp
+
+using PixelDot2D.ModularCharacter;
 using PixelDot2D.ModularCharacter.Interfaces;
-using PixelDot2D.ModularCharacter.Passives;
-using UnityEngine;
+using PixelDot2D.ModularCharacter.Passives.States;
 
 //=========================================================================
 private void AddPassive(IModularCharacter applier, Base_SO_Passive passive)
