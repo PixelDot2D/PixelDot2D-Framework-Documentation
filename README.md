@@ -109,6 +109,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Crafting](Programmer/Items/Crafting.md)
   * [Drop Tables](Programmer/Items/DropTables.md)
   * [Inventory](Programmer/Items/Inventory.md)
+  *  [Character Inventory](Programmer/Items/CharacterInventory.md)
   * [Item Components](Programmer/Items/ItemComponents.md)
   * [Merchant](Programmer/Items/Merchant.md)
   * [Interfaces](Programmer/Items/Interfaces.md)
