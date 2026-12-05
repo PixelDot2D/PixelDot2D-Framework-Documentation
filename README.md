@@ -111,6 +111,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Inventory](Programmer/Items/Inventory.md)
   * [Character Inventory](Programmer/Items/CharacterInventory.md)
   * [EquipmentManager](Programmer/Items/EquipmentManager.md)
+  *  [Item Categories](Programmer/Items/ItemCategories.md)
   * [Item Components](Programmer/Items/ItemComponents.md)
   * [Merchant](Programmer/Items/Merchant.md)
   * [Interfaces](Programmer/Items/Interfaces.md)
