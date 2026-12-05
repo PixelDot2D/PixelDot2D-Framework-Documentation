@@ -103,3 +103,103 @@ characterInventory.HasGearSlotEquipped(int category)
 
 ---
 
+
+
+
+
+
+## Minimal CharacterInventory Setup (Testing & Isolation)
+
+To spin up a `CharacterInventory` bound to a character controller for testing item consumption, equipment slots, and UI gear polling, use the setup below.
+
+> [!IMPORTANT]
+> **Valid `ModularCharacterController` Required:** You must pass an initialized, non-null `ModularCharacterController` into `_inventory.Init(controller, _startingSize)` so item requirements and stat/passive effects can resolve properly. For a pre-wired character template and Demo Scene Pipeline Tester, refer to [InventoryManager](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Programmer/Items/Inventory.md#demo-scene-pipeline-tester).
+
+> [!WARNING]
+> **Inspector Manual Editing Rules:** Because `_inventory` is serialized for rapid drag-and-drop testing in the Inspector without runtime guards:
+> * Whenever you drag an item blueprint into an Inspector slot, you **must** manually set its stack count greater than `0`.
+> * Whenever you clear or delete an item from an Inspector slot, you **must** reset its stack count back to `0` to prevent unintended behavior.
+
+```csharp
+using PixelDot2D.Items.Components;
+using PixelDot2D.Items.Enums;
+using PixelDot2D.Items.Inventory;
+using PixelDot2D.ModularCharacter;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CharacterInventoryExample : MonoBehaviour
+{
+    #region Fields
+    public CharacterInventory m_CharacterInventory => _inventory;
+
+    [SerializeField] private CharacterInventory _inventory;
+    [SerializeField] private int _startingSize = 10;
+    [SerializeField] private bool _testUseItem = false;
+    [SerializeField] private int _inventorySlotToTest;
+    #endregion
+
+    #region MonoBehaviour
+    //=========================================================================
+    private void Start()
+    {
+        ModularCharacterController yourReference = new();
+
+        _inventory = new();
+        _inventory.Init(yourReference, _startingSize);
+    }
+    //=========================================================================
+    private void FixedUpdate()
+    {
+        if (_testUseItem)
+        {
+            _testUseItem = false;
+            TestUseItem();
+        }
+    }
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    private bool TestUseItem()
+    {
+        return _inventory.TryUseItem(_inventorySlotToTest);
+    }
+    #endregion
+}
+
+public class CharacterGearUIExample : MonoBehaviour
+{
+    #region Fields
+    [SerializeField] private CharacterInventoryExample _targetCharacterForUI;
+    private CharacterInventory _characterInventory => _targetCharacterForUI.m_CharacterInventory;
+    private Enum_ItemCategories _itemToDisplay;
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    private void DisplaySlotOnUI(SO_ItemBlueprint itemToDisplay)
+    {
+        if (itemToDisplay == null)
+        {
+            return;
+        }
+
+        Data_Item itemData = itemToDisplay.m_ItemData;
+
+        string itemName = itemData.m_Name;
+        string description = itemData.m_Description;
+        Sprite icon = itemData.m_Icon;
+        Enum_ItemQuality quality = itemData.m_ItemQuality;
+        Dictionary<Enum_Currency, uint> sellPrice = itemData.m_MerchantSellCost;
+    }
+    //=========================================================================
+    private void DisplayGear()
+    {
+        DisplaySlotOnUI(_characterInventory.GetEquippedItem(_itemToDisplay));
+    }
+    #endregion
+}
+```
+
+
