@@ -100,7 +100,7 @@ The sections below walk through examples of extending the modular passive pipeli
 >   - `Exit` / `OnExit` — Called when the passive turns off and returns to the internal pool. Use this for runtime state cleanup.
 >   - `Destroy` / `OnDestroy` — Called when the hosting `ModularCharacterController` is destroyed or torn down. Use this for final resource cleanup.
 > **(`Enter` vs. `OnEnter`):**
-> - **Why Method Prefixes Differ (`Enter` vs. `OnEnter`):** Executions and Exits inherit direct lifecycle methods (`Enter`, `ReEnter`, `Exit`, `Destroy`, `OnRecycle`), whereas Gates expose `protected override On*` hooks (`OnEnter`, `OnReEnter`, `OnExit`, `OnDestroy`, `Recycle`). This is intentional: `Base_State_ModularGate` wraps the core lifecycle internally so the execution always receives a fair, deterministic lifecycle, allowing your custom Gate subclass to focus strictly on its trigger condition.
+
 ---
 
 ### Custom Passive Gates
