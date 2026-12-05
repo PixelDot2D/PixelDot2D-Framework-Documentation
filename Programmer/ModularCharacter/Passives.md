@@ -99,7 +99,8 @@ The sections below walk through examples of extending the modular passive pipeli
 >   - `Reset` / `OnReset` — Called when an external system explicitly resets an active passive via `appliedPassive.Reset()` (retrieved via `_controller.GetPassive(...)`).
 >   - `Exit` / `OnExit` — Called when the passive turns off and returns to the internal pool. Use this for runtime state cleanup.
 >   - `Destroy` / `OnDestroy` — Called when the hosting `ModularCharacterController` is destroyed or torn down. Use this for final resource cleanup.
-
+> **(`Enter` vs. `OnEnter`):**
+> - **Why Method Prefixes Differ (`Enter` vs. `OnEnter`):** Executions and Exits inherit direct lifecycle methods (`Enter`, `ReEnter`, `Exit`, `Destroy`, `OnRecycle`), whereas Gates expose `protected override On*` hooks (`OnEnter`, `OnReEnter`, `OnExit`, `OnDestroy`, `Recycle`). This is intentional: `Base_State_ModularGate` wraps the core lifecycle internally so the execution always receives a fair, deterministic lifecycle, allowing your custom Gate subclass to focus strictly on its trigger condition.
 ---
 
 ### Custom Passive Gates
@@ -335,4 +336,123 @@ public class State_ModularExecution_CustomExecution : Base_State_ModularExecutio
 }
 ```
 
+### Custom Passive Exits
+
+An Exit controls **when** an active passive expires and cleans itself up. Override the broker or update hook your exit monitors, evaluate your expiration condition, and call `m_Owner.RemoveSelfFromActivePassives()` once met:
+
+```csharp
+using PixelDot2D.Core;
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.Utility;
+using PixelDot2D.ModularCharacter.Combat;
+using PixelDot2D.ModularCharacter.Passives.States;
+using PixelDot2D.ModularCharacter.Passives.States.Exits;
+using UnityEngine;
+
+[CreateAssetMenu
+(
+    fileName = "Modular Passive Exit Your Custom Exit",
+    menuName = GameStatics.M_MODULAR_CHARACTER_MODULAR_PASSIVES_EXIT_PATH + "/[Custom] Your Custom Exit",
+    order = (int)Enum_GameIndexOrders.ModularCharacter_Modular_Passives_Exit_Index
+)]
+public class SO_ModularExit_CustomExit : Base_SO_ModularExit
+{
+    #region Fields
+    [SerializeField] private Data_ModularExit_CustomExit _data = new();
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public override Base_State_ModularExit CreateRuntimeInstance(Base_State_Passive passive)
+    {
+        return GetRuntimeInstance<State_ModularExit_CustomExit, Base_State_Passive>(passive);
+    }
+    //=========================================================================
+    public override Base_Data_State GetData()
+    {
+        return _data;
+    }
+    #endregion
+}
+
+[System.Serializable]
+public class Data_ModularExit_CustomExit : Base_Data_ModularExit
+{
+    #region nonMonoBehaviour
+    //=========================================================================
+    public Data_ModularExit_CustomExit() : base()
+    {
+    }
+    #endregion
+}
+
+public class State_ModularExit_CustomExit : Base_State_ModularExit
+{
+    #region Fields
+    private Data_ModularExit_CustomExit _data;
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public State_ModularExit_CustomExit() : base()
+    {
+        _data = null;
+    }
+    //=========================================================================
+    public override void Destroy()
+    {
+    }
+    //=========================================================================
+    public override void Enter(Base_SO_State data)
+    {
+        _data = UnwrapData<Data_ModularExit_CustomExit>(data);
+    }
+    //=========================================================================
+    public override void OnDamageTaken(DamageData damageData)
+    {
+        // Evaluate exit condition, then call this so the passive automatically removes and re-pools itself:
+        m_Owner.RemoveSelfFromActivePassives();
+    }
+    //=========================================================================
+    public override void Exit()
+    {
+    }
+    //=========================================================================
+    public override void FixedUpdate(float deltaTime, float timeScale = 1)
+    {
+    }
+    //=========================================================================
+    public override string GetExitCondition()
+    {
+        return string.Empty;
+    }
+    //=========================================================================
+    public override void OnDuplicateApplication()
+    {
+    }
+    //=========================================================================
+    public override void OnRecycle()
+    {
+    }
+    //=========================================================================
+    public override void ReEnter()
+    {
+    }
+    //=========================================================================
+    public override void Reset()
+    {
+    }
+    //=========================================================================
+    public override void Update(float deltaTime, float timeScale = 1)
+    {
+    }
+    //=========================================================================
+    protected override void OnStart(Base_State_Passive owner)
+    {
+    }
+    #endregion
+}
+```
+
+> **Caution:** When your exit condition succeeds, you **must** call `m_Owner.RemoveSelfFromActivePassives()`. This routes the removal through the Passive Manager so the passive exits cleanly, notifies polling UI checks via `IsActive()`, and returns to the internal object pool.
 
