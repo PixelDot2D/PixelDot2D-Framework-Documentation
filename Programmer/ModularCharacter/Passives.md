@@ -81,23 +81,23 @@ The sections below walk through examples of extending the modular passive pipeli
 
 
 
-
 > **Important — Extension Conventions & Passive Lifecycle Contract:**
 >
-> All modular passive extensions (Gates, Exits, and Effects) share the following Creation Hub, pooling, and runtime lifecycle rules:
+> All modular passive extensions (Gates, Exits, and Executions) share the following Creation Hub, pooling, and runtime lifecycle rules:
 >
-> - **Automatic Creation Hub Registration:** Keeping `GameStatics.*_PATH` in `[CreateAssetMenu]` and changing the strings with any `[Custom]` wording automatically exposes your custom assets inside the **Advanced Creation Hub** without extra editor wiring.
+> - **Automatic Creation Hub Registration:** Keeping `GameStatics.*_PATH` in `[CreateAssetMenu]` and prefixing your `menuName` with `[Custom]` automatically exposes your custom assets inside the **Advanced Creation Hub** without extra editor wiring.
 > - **Zero-Setup Pooling (`GetRuntimeInstance`):** Calling `GetRuntimeInstance<TState, TPassive>(passive)` inside `CreateRuntimeInstance(...)` automatically wires your custom state into the framework's internal object pool, recycling pipeline, and memory management—no manual pool setup is required.
 > - **Tooltip Description Methods:** Every runtime state class exposes description hooks (`GetDescription()`, `GetAfterDescriptionText()`, etc.). Inspect the framework's built-in passives to see how dynamic strings are assembled, or simply return `string.Empty` if your UI pipeline generates descriptions externally.
+> - **Why Method Prefixes Differ (`Enter` vs. `OnEnter`):** Executions inherit direct lifecycle methods (`Enter`, `ReEnter`, `Exit`, `Destroy`, `OnRecycle`), whereas Gates and Exits expose `protected override On*` hooks (`OnEnter`, `OnReEnter`, `OnExit`, `OnDestroy`, `Recycle`). This is intentional: the base Gate and Exit classes wrap the core lifecycle internally so the execution always receives a fair, deterministic lifecycle, allowing your custom Gate or Exit subclass to focus strictly on its trigger or exit condition.
 > - **Runtime Lifecycle & Pooling Hooks:**
 >   - `OnStart(Base_State_Passive owner)` — Called once when the runtime instance is first instantiated.
->   - `OnEnter(Base_SO_State data)` — Called on initial allocation into the pool. Use this to unwrap data (`UnwrapData<TData>(data)`), allocate buffers, and cache references.
->   - `Recycle()` — Called when a pooled instance is prepped to return. **Note:** This does not mean the passive is active yet—passives are queued until the end of the `FixedUpdate` tick. If an edge-case call such as `ForceImmediateRemoveAllPassives()` clears passives before the queue flushes, a recycled instance may be aborted before `OnReEnter()` ever runs.
->   - `OnReEnter()` — Called whenever the passive becomes active and begins running—firing both on initial activation and every subsequent activation from the pool.
->   - `DuplicateApplication()` — Called when an already-active passive is reapplied. Note that `m_Applier` follows a **last-writer-wins** rule and updates across initial allocation, `Recycle()`, and `DuplicateApplication()`.
->   - `OnReset()` — Called when an external system explicitly resets an active passive via `appliedPassive.Reset()` (retrieved via `_controller.GetPassive(...)`).
->   - `OnExit()` — Called when the passive turns off and returns to the internal pool. Use this for runtime state cleanup.
->   - `OnDestroy()` — Called when the hosting `ModularCharacterController` is destroyed or torn down. Use this for final resource cleanup.
+>   - `Enter` / `OnEnter` — Called on initial allocation into the pool. Use this to unwrap data (`UnwrapData<TData>(data)`), allocate buffers, and cache references.
+>   - `OnRecycle` / `Recycle` — Called when a pooled instance is prepped to return. **Note:** This does not mean the passive is active yet—passives are queued until the end of the `FixedUpdate` tick. If an edge-case call such as `ForceImmediateRemoveAllPassives()` clears passives before the queue flushes, a recycled instance may be aborted before `ReEnter` / `OnReEnter` ever runs.
+>   - `ReEnter` / `OnReEnter` — Called whenever the passive becomes active and begins running—firing both on initial activation and every subsequent activation from the pool.
+>   - `OnDuplicateApplication` / `DuplicateApplication` — Called when an already-active passive is reapplied. Note that `m_Applier` follows a **last-writer-wins** rule and updates across initial allocation, recycling, and duplicate applications.
+>   - `Reset` / `OnReset` — Called when an external system explicitly resets an active passive via `appliedPassive.Reset()` (retrieved via `_controller.GetPassive(...)`).
+>   - `Exit` / `OnExit` — Called when the passive turns off and returns to the internal pool. Use this for runtime state cleanup.
+>   - `Destroy` / `OnDestroy` — Called when the hosting `ModularCharacterController` is destroyed or torn down. Use this for final resource cleanup.
 
 ---
 
