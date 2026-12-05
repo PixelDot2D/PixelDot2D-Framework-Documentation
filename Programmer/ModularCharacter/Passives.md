@@ -81,3 +81,138 @@ The sections below walk through examples of extending the modular passive pipeli
 
 
 
+
+> **Important — Extension Conventions & Passive Lifecycle Contract:**
+>
+> All modular passive extensions (Gates, Exits, and Effects) share the following Creation Hub, pooling, and runtime lifecycle rules:
+>
+> - **Automatic Creation Hub Registration:** Keeping `GameStatics.*_PATH` in `[CreateAssetMenu]` and changing the strings with any `[Custom]` wording automatically exposes your custom assets inside the **Advanced Creation Hub** without extra editor wiring.
+> - **Zero-Setup Pooling (`GetRuntimeInstance`):** Calling `GetRuntimeInstance<TState, TPassive>(passive)` inside `CreateRuntimeInstance(...)` automatically wires your custom state into the framework's internal object pool, recycling pipeline, and memory management—no manual pool setup is required.
+> - **Tooltip Description Methods:** Every runtime state class exposes description hooks (`GetDescription()`, `GetAfterDescriptionText()`, etc.). Inspect the framework's built-in passives to see how dynamic strings are assembled, or simply return `string.Empty` if your UI pipeline generates descriptions externally.
+> - **Runtime Lifecycle & Pooling Hooks:**
+>   - `OnStart(Base_State_Passive owner)` — Called once when the runtime instance is first instantiated.
+>   - `OnEnter(Base_SO_State data)` — Called on initial allocation into the pool. Use this to unwrap data (`UnwrapData<TData>(data)`), allocate buffers, and cache references.
+>   - `Recycle()` — Called when a pooled instance is prepped to return. **Note:** This does not mean the passive is active yet—passives are queued until the end of the `FixedUpdate` tick. If an edge-case call such as `ForceImmediateRemoveAllPassives()` clears passives before the queue flushes, a recycled instance may be aborted before `OnReEnter()` ever runs.
+>   - `OnReEnter()` — Called whenever the passive becomes active and begins running—firing both on initial activation and every subsequent activation from the pool.
+>   - `DuplicateApplication()` — Called when an already-active passive is reapplied. Note that `m_Applier` follows a **last-writer-wins** rule and updates across initial allocation, `Recycle()`, and `DuplicateApplication()`.
+>   - `OnReset()` — Called when an external system explicitly resets an active passive via `appliedPassive.Reset()` (retrieved via `_controller.GetPassive(...)`).
+>   - `OnExit()` — Called when the passive turns off and returns to the internal pool. Use this for runtime state cleanup.
+>   - `OnDestroy()` — Called when the hosting `ModularCharacterController` is destroyed or torn down. Use this for final resource cleanup.
+
+---
+
+### Custom Passive Gates
+
+```csharp
+using PixelDot2D.Core;
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.Utility;
+using PixelDot2D.ModularCharacter.Passives.States;
+using PixelDot2D.ModularCharacter.Passives.States.Gates;
+using UnityEngine;
+
+[CreateAssetMenu
+(
+    fileName = "Modular Passive Gate Your Custom Gate",
+    menuName = GameStatics.M_MODULAR_CHARACTER_MODULAR_PASSIVES_GATE_PATH + "/[Custom] Your Custom Gate",
+    order = (int)Enum_GameIndexOrders.ModularCharacter_Modular_Passives_Gate_Index
+)]
+public class SO_ModularGate_CustomGate : Base_SO_ModularGate
+{
+    #region Fields
+    [SerializeField] private Data_ModularGate_CustomGate _data = new();
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public override Base_State_ModularGate CreateRuntimeInstance(Base_State_Passive passive)
+    {
+        return GetRuntimeInstance<State_ModularGate_CustomGate, Base_State_Passive>(passive);
+    }
+    //=========================================================================
+    public override Base_Data_State GetData()
+    {
+        return _data;
+    }
+    #endregion
+}
+
+[System.Serializable]
+public class Data_ModularGate_CustomGate : Base_Data_ModularGate
+{
+    #region nonMonoBehaviour
+    //=========================================================================
+    public Data_ModularGate_CustomGate() : base()
+    {
+    }
+    #endregion
+}
+
+public class State_ModularGate_CustomGate : Base_State_ModularGate
+{
+    #region Fields
+    private Data_ModularGate_CustomGate _data;
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public State_ModularGate_CustomGate() : base()
+    {
+        _data = null;
+    }
+    //=========================================================================
+    protected override void DuplicateApplication()
+    {
+    }
+    //=========================================================================
+    protected override string GetAfterDescriptionText()
+    {
+        return string.Empty;
+    }
+    //=========================================================================
+    protected override string GetDescription()
+    {
+        return string.Empty;
+    }
+    //=========================================================================
+    protected override void OnDestroy()
+    {
+    }
+    //=========================================================================
+    protected override void OnEnter(Base_SO_State data)
+    {
+        _data = UnwrapData<Data_ModularGate_CustomGate>(data);
+    }
+    //=========================================================================
+    protected override void OnExit()
+    {
+    }
+    //=========================================================================
+    protected override void OnFixedUpdate(float deltaTime, float timeScale)
+    {
+    }
+    //=========================================================================
+    protected override void OnReEnter()
+    {
+    }
+    //=========================================================================
+    protected override void OnReset()
+    {
+    }
+    //=========================================================================
+    protected override void OnStart(Base_State_Passive owner)
+    {
+    }
+    //=========================================================================
+    protected override void OnUpdate(float deltaTime, float timeScale)
+    {
+    }
+    //=========================================================================
+    protected override void Recycle()
+    {
+    }
+    #endregion
+}
+```
+
+
