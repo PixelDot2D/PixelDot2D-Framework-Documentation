@@ -53,16 +53,17 @@ This macro generates a dedicated folder containing empty **Gate**, **Execution**
 
 Once you create a Passive Blueprint (either via **Build Passive Matrix** or manually under **ModularCharacter -> Passives**), inspect the asset to configure its UI metadata, immunity flags, and lifecycle modules:
 
-<img width="888" height="636" alt="image" src="https://github.com/user-attachments/assets/e207eba0-5aa0-4ebf-b1ba-94abfe0f0dbe" />
+<img width="973" height="588" alt="image" src="https://github.com/user-attachments/assets/0a011820-cff5-4f20-b6d8-12ee6e9a9af1" />
 
 - **Icon:** Sprite reference exposed for UI systems (such as buff/debuff bars or tooltips).
 - **Passive Name:** Display name pulled by UI systems when rendering the passive.
-- **Aura Flags:** Classifies the passive's aura behavior (e.g., `Buff`, `Debuff`, `Permanent Buff`, `Permanent Debuff`).
-  - *Note:* Passives flagged as **Permanent** are protected by the internal Passive Manager and will not be stripped by standard removal/cleanse calls unless explicitly forced.
-- **School Flags:** Elemental or magical school tags (e.g., `Fire`, `Frost`, `Shadow`) checked by Character Blueprint **School Immunities** and passive immunity filters.
-- **Mechanic Flags:** Gameplay mechanic tags (e.g., `Slow`, `Stun`, `DoT`, `HoT`) checked by Character Blueprint **Mechanic Immunities** and passive immunity filters.
-- **Gate:** The **Passive Gate** ScriptableObject that controls when this passive triggers.
-- **Exit:** The **Passive Exit** ScriptableObject that determines when this passive expires and removes itself.
+- **Is Visible In UI:** Enable if the passive should be displayed by your UI pipeline; disable for hidden or internal passives (such as knockback effects) so programmers intercepting passive additions can filter them out before rendering.
+- **Aura Flags:** Classifies the passive's aura behavior (e.g., Buff, Debuff, Permanent Buff, Permanent Debuff).
+  > **Note:** Passives flagged as Permanent are protected by the internal Passive Manager and will not be stripped by standard removal/cleanse calls unless explicitly forced.
+- **School Flags:** Elemental or magical school tags (e.g., Fire, Frost, Shadow) checked by Character Blueprint School Immunities and passive immunity filters.
+- **Mechanic Flags:** Gameplay mechanic tags (e.g., Slow, Stun, DoT, HoT) checked by Character Blueprint Mechanic Immunities and passive immunity filters.
+- **Gate:** The Passive Gate ScriptableObject that controls when this passive triggers.
+- **Exit:** The Passive Exit ScriptableObject that determines when this passive expires and removes itself.
 
 > **Why Is There No Execution Slot on the Passive Blueprint?**
 > The **Passive Execution** asset is slotted directly inside the **Passive Gate** rather than on the Passive Blueprint itself—because the Gate owns and triggers the Execution whenever its conditions are met.
