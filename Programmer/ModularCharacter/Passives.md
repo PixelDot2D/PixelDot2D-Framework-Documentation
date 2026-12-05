@@ -65,6 +65,8 @@ private void AddPassive(IModularCharacter applier, Base_SO_Passive passive)
 
     bool isActive = appliedPassive.IsActive();
 }
+
+
 ```
 
 > **Important:** Do not snapshot `IsActive()`, `GetDescription()`, or `GetExitCondition()` once on application—your UI must **poll and refresh** these values while displaying the passive. Because passive exit conditions can depend on dynamic gameplay events (such as entering a state X times or taking Fire damage from a Beast) rather than a simple timer, `IsActive()` lets the framework notify your UI when the passive has finished so your UI can disable or clean up the element automatically.
@@ -79,7 +81,7 @@ The framework intentionally avoids hardcoded, bespoke passives—all built-in pa
 
 The sections below walk through examples of extending the modular passive pipeline.
 
-
+---
 
 > **Important — Extension Conventions & Passive Lifecycle Contract:**
 >
@@ -226,9 +228,16 @@ public class State_ModularGate_CustomGate : Base_State_ModularGate
 
 
 ```
+
 > **Caution:** Gates only determine **when** a passive triggers—they do not run the effect themselves. Once your gate condition succeeds, you **must** forward the call to `m_Execution` (for example, calling `m_Execution.OnDamageTaken(damageData)` or triggering the relevant execution hook). If you omit forwarding to `m_Execution`, the passive's execution will never fire.
 
+---
+
 ### Custom Passive Executions
+
+An Execution defines **what** the passive actually does when triggered by a Gate. It has direct access to the Passive Manager, the hosting `ModularCharacterController`, all broker hooks, and—for certain callbacks—external references such as the attacking `IModularCharacter` when taking damage.
+
+> **Tip:** Inspect the built-in passives included with the framework to see how existing executions leverage these built-in references.
 
 ```csharp
 using PixelDot2D.Core;
@@ -334,6 +343,8 @@ public class State_ModularExecution_CustomExecution : Base_State_ModularExecutio
     }
     #endregion
 }
+
+
 ```
 
 ### Custom Passive Exits
@@ -452,7 +463,8 @@ public class State_ModularExit_CustomExit : Base_State_ModularExit
     }
     #endregion
 }
+
+
 ```
-
 > **Caution:** When your exit condition succeeds, you **must** call `m_Owner.RemoveSelfFromActivePassives()`. This routes the removal through the Passive Manager so the passive exits cleanly, notifies polling UI checks via `IsActive()`, and returns to the internal object pool.
-
+---
