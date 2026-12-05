@@ -11,5 +11,5 @@ When hosting `CharacterInventory` on physical world entities (such as players or
 ## Core Public API
 
 > [!NOTE]
-> `CharacterInventory` coordinates item usage, equipment state, and underlying storage access for a character. For general slot manipulation and transfer methods, refer to `InventoryManager.md` via `GetInventory()`.
+> `CharacterInventory` coordinates item usage, equipment state, and underlying storage access for a character. For general slot manipulation and transfer methods, refer to [InventoryManager](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Programmer/Items/Inventory.md).
 
