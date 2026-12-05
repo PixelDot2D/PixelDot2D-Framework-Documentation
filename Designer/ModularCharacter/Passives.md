@@ -55,9 +55,9 @@ Once you create a Passive Blueprint (either via **Build Passive Matrix** or manu
 
 <img width="973" height="588" alt="image" src="https://github.com/user-attachments/assets/0a011820-cff5-4f20-b6d8-12ee6e9a9af1" />
 
+- **Is Visible In UI:** Enable if the passive should be displayed by your UI pipeline; disable for hidden or internal passives (such as knockback effects) so programmers intercepting passive additions can filter them out before rendering.
 - **Icon:** Sprite reference exposed for UI systems (such as buff/debuff bars or tooltips).
 - **Passive Name:** Display name pulled by UI systems when rendering the passive.
-- **Is Visible In UI:** Enable if the passive should be displayed by your UI pipeline; disable for hidden or internal passives (such as knockback effects) so programmers intercepting passive additions can filter them out before rendering.
 - **Aura Flags:** Classifies the passive's aura behavior (e.g., Buff, Debuff, Permanent Buff, Permanent Debuff).
   > **Note:** Passives flagged as Permanent are protected by the internal Passive Manager and will not be stripped by standard removal/cleanse calls unless explicitly forced.
 - **School Flags:** Elemental or magical school tags (e.g., Fire, Frost, Shadow) checked by Character Blueprint School Immunities and passive immunity filters.
