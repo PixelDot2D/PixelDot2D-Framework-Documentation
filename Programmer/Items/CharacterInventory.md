@@ -104,9 +104,10 @@ characterInventory.HasGearSlotEquipped(int category)
 ---
 
 
-
-
-
+> [!NOTE]
+> **Built-in Save System Integration:** `CharacterInventory` comes pre-hooked to work out-of-the-box with Core's save system. To persist any `CharacterInventory` instance, implement `ISaveableAndLoadable` on your owning class and forward each interface method directly to `CharacterInventory.ISaveableAndLoadable_*`. This Automatically saves Equipped gear as well.
+> * **Item ID Requirement:** While items operate at runtime without a valid internal `ItemID`, a valid `ItemID` is mandatory for persistence. The framework never reads `ItemID` outside of saving/loading operations.
+> * **Required Scene Prefab:** Whenever saving or loading inventories, the **Item Library** prefab (`PixelDot2D -> Items -> Prefabs -> Item Library`) must be present in the scene so serialized IDs can resolve back to `SO_ItemBlueprint` assets.
 
 ## Minimal CharacterInventory Setup (Testing & Isolation)
 
