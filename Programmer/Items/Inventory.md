@@ -249,7 +249,7 @@ inventory.GetInventorySize()
 
 ## Minimal Inventory Setup (Testing & Isolation)
 
-To spin up a standalone `InventoryManager` in a scene for testing transfers, loot ingestion, or UI polling, implement `IInventory` on a `MonoBehaviour` using the minimal setup below.
+To spin up a standalone `InventoryManager` in a scene and poll slot data for UI rendering, implement `IInventory` on a `MonoBehaviour` using the setup below.
 
 > [!NOTE]
 > **Stateless Backend Container:** `InventoryManager` is a blind storage engine—it has no concept of equipping or using items. For item consumption, equipment slots, and character stat integration, refer to `CharacterInventory.md`.
@@ -260,11 +260,14 @@ To spin up a standalone `InventoryManager` in a scene for testing transfers, loo
 > * Whenever you clear or delete an item from an Inspector slot, you **must** reset its stack count back to `0` to prevent unintended behavior.
 
 ```csharp
+using PixelDot2D.Items.Components;
+using PixelDot2D.Items.Enums;
 using PixelDot2D.Items.Interfaces;
 using PixelDot2D.Items.Inventory;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class DocumentationExamples : MonoBehaviour, IInventory
+public class InventoryContainerExample : MonoBehaviour, IInventory
 {
     #region Fields
     [SerializeField] private InventoryManager _inventory;
@@ -288,7 +291,55 @@ public class DocumentationExamples : MonoBehaviour, IInventory
     }
     #endregion
 }
+
+public class InventoryUIExample : MonoBehaviour
+{
+    #region Fields
+    [SerializeField] private GameObject _containerObject;
+    private IInventory _targetInventory;
+    #endregion
+
+    #region MonoBehaviour
+    //=========================================================================
+    private void Start()
+    {
+        _targetInventory = _containerObject.GetComponent<IInventory>();
+    }
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    private void DisplaySlotOnUI(int slotIndex)
+    {
+        InventoryItem inventoryItem = _targetInventory.IInventory_GetInventory().GetInventoryItemSlot(slotIndex);
+
+        if (inventoryItem == null)
+        {
+            return;
+        }
+
+        SO_ItemBlueprint itemBlueprint = inventoryItem.GetItem();
+
+        if (itemBlueprint == null)
+        {
+            return;
+        }
+
+        int stackCount = inventoryItem.GetStackCount(itemBlueprint);
+        Data_Item itemData = itemBlueprint.m_ItemData;
+
+        string itemName = itemData.m_Name;
+        string description = itemData.m_Description;
+        Sprite icon = itemData.m_Icon;
+        Enum_ItemQuality quality = itemData.m_ItemQuality;
+        string currentStackCount = $"{stackCount}/{itemData.m_MaxStackCount}";
+        Dictionary<Enum_Currency, uint> sellPrice = itemData.m_MerchantSellCost;
+    }
+    #endregion
+}
 ```
+
+
 
 
 
