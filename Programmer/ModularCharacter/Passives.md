@@ -215,4 +215,112 @@ public class State_ModularGate_CustomGate : Base_State_ModularGate
 }
 ```
 
+### Custom Passive Executions
+
+```csharp
+using PixelDot2D.Core;
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.Utility;
+using PixelDot2D.ModularCharacter.Passives.States;
+using PixelDot2D.ModularCharacter.Passives.States.Executions;
+using UnityEngine;
+
+[CreateAssetMenu
+(
+    fileName = "Modular Passive Execution Your Custom Execution",
+    menuName = GameStatics.M_MODULAR_CHARACTER_MODULAR_PASSIVES_EXECUTION_PATH + "/[Custom] Your Custom Execution",
+    order = (int)Enum_GameIndexOrders.ModularCharacter_Modular_Passives_Execution_Index
+)]
+public class SO_ModularExecution_CustomExecution : Base_SO_ModularExecution
+{
+    #region Fields
+    [SerializeField] private Data_ModularExecution_CustomExecution _data = new();
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public override Base_State_ModularExecution CreateRuntimeInstance(Base_State_Passive passive)
+    {
+        return GetRuntimeInstance<State_ModularExecution_CustomExecution, Base_State_Passive>(passive);
+    }
+    //=========================================================================
+    public override Base_Data_State GetData()
+    {
+        return _data;
+    }
+    #endregion
+}
+
+[System.Serializable]
+public class Data_ModularExecution_CustomExecution : Base_Data_ModularExecution
+{
+    //=========================================================================
+    public Data_ModularExecution_CustomExecution() : base()
+    {
+
+    }
+}
+
+public class State_ModularExecution_CustomExecution : Base_State_ModularExecution
+{
+    #region Fields
+    private Data_ModularExecution_CustomExecution _data;
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public State_ModularExecution_CustomExecution() : base()
+    {
+
+    }
+    //=========================================================================
+    public override void Destroy()
+    {
+    }
+    //=========================================================================
+    public override void Enter(Base_SO_State data)
+    {
+        _data = UnwrapData<Data_ModularExecution_CustomExecution>(data);
+    }
+    //=========================================================================
+    public override void Exit()
+    {
+    }
+    //=========================================================================
+    public override void FixedUpdate(float deltaTime, float timeScale = 1)
+    {
+    }
+    //=========================================================================
+    public override string GetDescription()
+    {
+        return string.Empty;
+    }
+    //=========================================================================
+    public override void OnDuplicateApplication()
+    {
+    }
+    //=========================================================================
+    public override void OnRecycle()
+    {
+    }
+    //=========================================================================
+    public override void ReEnter()
+    {
+    }
+    //=========================================================================
+    public override void Reset()
+    {
+    }
+    //=========================================================================
+    public override void Update(float deltaTime, float timeScale = 1)
+    {
+    }
+    //=========================================================================
+    protected override void OnStart(Base_State_Passive owner)
+    {
+    }
+    #endregion
+}
+```
+
 
