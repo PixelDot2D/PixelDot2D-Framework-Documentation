@@ -101,11 +101,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [ModularCharacterController](Programmer/ModularCharacter/ModularCharacterController.md)
   * [Self-Contained (Concrete) States](Programmer/ModularCharacter/ConcreteStates.md)
   * [Composable Scripted States](Programmer/ModularCharacter/ScriptedStates.md)
-  *  [Passives](Programmer/ModularCharacter/Passives.md)
-  * [Passives - Gates](Programmer/ModularCharacter/PassivesGates.md)
-  * [Passives - Executions](Programmer/ModularCharacter/PassivesExecutions.md)
-  * [Passives - Exits](Programmer/ModularCharacter/PassivesExits.md)
-  * [Passives - Compatibility List](Programmer/ModularCharacter/PassivesCompatibilityList.md)
+  * [Passives](Programmer/ModularCharacter/Passives.md)
   * [StateGates](Programmer/ModularCharacter/StateGates.md)
   * [Interactables](Programmer/ModularCharacter/Interactables.md)
 * **Items**
