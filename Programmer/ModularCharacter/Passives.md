@@ -23,3 +23,49 @@ The passive system is strictly decoupled from any UI implementation so the frame
 > **Passive Name:** Life Steal
 > **Description:** After dealing damage, trigger the passive: Gain 25% of the damage as Health (with Shadow Affinity).
 
+
+
+
+## Intercepting Passives for UI Pipelines
+
+Because your hosting character wraps `ModularCharacterController` (see [ModularCharacterController.md](ModularCharacterController.md) for the minimal controller setup), you can route passive applications through a single wrapper method on your character.
+
+This lets your UI pipeline inspect `m_IsVisibleInUI`, check `m_EntityID` for duplicate or refresh handling, and bind directly to the active runtime passive without coupling the framework to your UI code:
+
+```csharp
+using PixelDot2D.ModularCharacter.Interfaces;
+using PixelDot2D.ModularCharacter.Passives;
+using UnityEngine;
+
+//=========================================================================
+private void AddPassive(IModularCharacter applier, Base_SO_Passive passive)
+{
+    _controller.QueueAddPassives(applier, passive);
+
+    Base_State_Passive appliedPassive = _controller.GetPassive(passive);
+
+    if (appliedPassive == null)
+    {
+        return;
+    }
+
+    Base_Data_Passive passiveData = appliedPassive.m_PassiveData;
+
+    if (!passiveData.m_IsVisibleInUI)
+    {
+        return;
+    }
+
+    // Check appliedPassive.m_EntityID in your UI pipeline to handle duplicates or refreshes
+    Sprite sprite = passiveData.m_Icon;
+    string passiveName = appliedPassive.GetPassiveName();
+    string passiveDescription = appliedPassive.GetDescription();
+    string exitCondition = appliedPassive.GetExitCondition();
+
+    bool isActive = appliedPassive.IsActive();
+}
+```
+
+> **Important:** Do not snapshot `IsActive()`, `GetDescription()`, or `GetExitCondition()` once on application—your UI must **poll and refresh** these values while displaying the passive. Because passive exit conditions can depend on dynamic gameplay events (such as entering a state X times or taking Fire damage from a Beast) rather than a simple timer, `IsActive()` lets the framework notify your UI when the passive has finished so your UI can disable or clean up the element automatically.
+
+
