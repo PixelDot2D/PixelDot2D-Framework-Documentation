@@ -296,6 +296,7 @@ public class InventoryUIExample : MonoBehaviour
 {
     #region Fields
     [SerializeField] private GameObject _containerObject;
+    [SerializeField] private InventorySlotUI[] _uiSlots;
     private IInventory _targetInventory;
     #endregion
 
@@ -304,27 +305,34 @@ public class InventoryUIExample : MonoBehaviour
     private void Start()
     {
         _targetInventory = _containerObject.GetComponent<IInventory>();
+        DisplayAllItems();
     }
     #endregion
 
     #region nonMonoBehaviour
     //=========================================================================
-    private void DisplaySlotOnUI(int slotIndex)
+    private void DisplayAllItems()
     {
-        InventoryItem inventoryItem = _targetInventory.IInventory_GetInventory().GetInventoryItemSlot(slotIndex);
+        InventoryManager inventory = _targetInventory.IInventory_GetInventory();
+        int inventoryCount = inventory.GetInventorySize();
 
-        if (inventoryItem == null)
+        for (int i = 0; i < inventoryCount; i++)
         {
+            DisplaySlotOnUI(inventory, i);
+        }
+    }
+    //=========================================================================
+    private void DisplaySlotOnUI(InventoryManager inventory, int slotIndex)
+    {
+        InventoryItem inventoryItem = inventory.GetInventoryItemSlot(slotIndex);
+
+        if (inventoryItem == null || inventoryItem.GetItem() == null)
+        {
+            _uiSlots[slotIndex].ClearSlot();
             return;
         }
 
         SO_ItemBlueprint itemBlueprint = inventoryItem.GetItem();
-
-        if (itemBlueprint == null)
-        {
-            return;
-        }
-
         int stackCount = inventoryItem.GetStackCount(itemBlueprint);
         Data_Item itemData = itemBlueprint.m_ItemData;
 
@@ -334,10 +342,27 @@ public class InventoryUIExample : MonoBehaviour
         Enum_ItemQuality quality = itemData.m_ItemQuality;
         string currentStackCount = $"{stackCount}/{itemData.m_MaxStackCount}";
         Dictionary<Enum_Currency, uint> sellPrice = itemData.m_MerchantSellCost;
+
+        _uiSlots[slotIndex].SetSlot(icon, itemName, description, quality, currentStackCount, sellPrice);
+    }
+    #endregion
+}
+
+public class InventorySlotUI : MonoBehaviour
+{
+    #region nonMonoBehaviour
+    //=========================================================================
+    public void SetSlot(Sprite icon, string itemName, string description, Enum_ItemQuality quality, string stackText, Dictionary<Enum_Currency, uint> sellPrice)
+    {
+    }
+    //=========================================================================
+    public void ClearSlot()
+    {
     }
     #endregion
 }
 ```
+
 
 
 
