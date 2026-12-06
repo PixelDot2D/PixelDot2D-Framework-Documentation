@@ -47,7 +47,7 @@ public class DocumentationExample : Base_SO_ItemID
     //=========================================================================
     public override int GetCategory()
     {
-        return (int)Enum_ItemCategories.Consumables_Flasks;
+        return (int)Enum_ItemCategories.YourCustomCategory;
     }
     //=========================================================================
     public override int GetID()
