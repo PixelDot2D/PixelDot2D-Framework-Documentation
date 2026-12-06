@@ -106,11 +106,11 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Interactables](Programmer/ModularCharacter/Interactables.md)
 * **Items**
   * [Summary](Programmer/Items/Summary.md)
-  * [Crafting](Programmer/Items/Crafting.md)
-  * [Loot Tables](Programmer/Items/LootTables.md)
   * [Inventory](Programmer/Items/Inventory.md)
   * [Character Inventory](Programmer/Items/CharacterInventory.md)
   * [EquipmentManager](Programmer/Items/EquipmentManager.md)
+  * [Crafting](Programmer/Items/Crafting.md)
+  * [Loot Tables](Programmer/Items/LootTables.md)
   * [Item Categories](Programmer/Items/ItemCategories.md)
   * [Item Blueprint](Programmer/Items/ItemBlueprint.md)
   * [Item IDs](Programmer/Items/ItemIDs.md)
