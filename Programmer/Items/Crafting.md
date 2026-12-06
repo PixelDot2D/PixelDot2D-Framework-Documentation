@@ -226,3 +226,7 @@ public class CraftingWindowUI : MonoBehaviour
 ```
 
 
+> [!NOTE]
+> **Headless Crafting Demo & Pipeline Tester:** A UI-less pipeline tester is included at **PixelDot2D -> Items -> Demos -> Crafting Station Demo**. It demonstrates how `CraftingStation` searches across multiple source containers under **Other Inventories** to craft the configured default recipe—allowing you to swap recipes, adjust required material counts, and tweak inventory setups directly in the Inspector for rapid testing.
+
+
