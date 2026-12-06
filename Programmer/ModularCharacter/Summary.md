@@ -1,5 +1,5 @@
 
-# Modular Character — Programmer Summary
+# Modular Character — Overview
 
 ## Architectural Vision
 
