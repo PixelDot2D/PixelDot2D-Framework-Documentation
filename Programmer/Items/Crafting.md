@@ -130,14 +130,16 @@ public class CraftingWindowUI : MonoBehaviour
 {
     #region Fields
     [SerializeField] private GameObject _stationObject;
-    [SerializeField] private CharacterInventory _playerInventory;
-    [SerializeField] private InventoryManager _nearbyChestInventory;
+    [SerializeField] private GameObject _playerObject;
+    [SerializeField] private GameObject _nearbyChestObject;
     [SerializeField] private Image[] _recipeSlotIcons;
     [SerializeField] private Text[] _recipeOutputCounts;
     [SerializeField] private Image[] _selectedIngredientIcons;
     [SerializeField] private Text[] _selectedIngredientCounts;
 
     private CraftingStation _craftingStation;
+    private InventoryManager _playerInventory;
+    private InventoryManager _nearbyChestInventory;
     private int _selectedRecipeSlot;
     #endregion
 
@@ -150,6 +152,16 @@ public class CraftingWindowUI : MonoBehaviour
             _craftingStation = stationProvider.ICraftingStation_GetCraftingStation();
             RefreshRecipeGrid();
             SelectRecipeSlot(0);
+        }
+
+        if (_playerObject.TryGetComponent(out IInventory playerInventoryProvider))
+        {
+            _playerInventory = playerInventoryProvider.IInventory_GetInventory();
+        }
+
+        if (_nearbyChestObject != null && _nearbyChestObject.TryGetComponent(out IInventory chestInventoryProvider))
+        {
+            _nearbyChestInventory = chestInventoryProvider.IInventory_GetInventory();
         }
     }
     #endregion
@@ -180,12 +192,10 @@ public class CraftingWindowUI : MonoBehaviour
     //=========================================================================
     public void OnCraftButtonClicked()
     {
-        bool crafted =
-        _craftingStation.TryCraftRecipe
-        (
+        bool crafted = _craftingStation.TryCraftRecipe(
             _selectedRecipeSlot,
             _playerInventory,
-            _playerInventory.GetInventory(),
+            _playerInventory,
             _nearbyChestInventory
         );
 
