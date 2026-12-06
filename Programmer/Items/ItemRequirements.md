@@ -31,7 +31,7 @@ using UnityEngine;
     menuName = GameStatics.M_ITEM_REQUIREMENT_PATH + "/[Custom] Custom Requirement",
     order = (int)Enum_GameIndexOrders.Item_Components
 )]
-public class SO_ItemComponent_CustomExample : Base_SO_ItemRequirement
+public class SO_ItemRequirement_CustomExample : Base_SO_ItemRequirement
 {
     #region Fields
     [SerializeField] private Enum_MechanicFlags _passiveRequirement;
