@@ -94,7 +94,6 @@ craftingStation.TryCraftRecipe(SO_ItemBlueprint item, CharacterInventory targetI
 The example below demonstrates hosting a `CraftingStation` on a scene object via `ICraftingStation`, populating UI recipe slots from the virtual grid, and executing a craft across both the player's inventory and a nearby storage chest.
 
 ```csharp
-using PixelDot2D.Items.Components;
 using PixelDot2D.Items.Crafting;
 using PixelDot2D.Items.Interfaces;
 using PixelDot2D.Items.Inventory;
@@ -177,10 +176,10 @@ public class CraftingWindowUI : MonoBehaviour
         {
             if (i < ingredients.Length)
             {
-                Data_Item ingredientData = ingredients[i].m_Item.m_ItemData;
+                Data_Item ingredientData = ingredients[i].m_Ingredient.m_ItemData;
                 _selectedIngredientIcons[i].sprite = ingredientData.m_Icon;
                 _selectedIngredientIcons[i].enabled = true;
-                _selectedIngredientCounts[i].text = ingredients[i].m_Amount.ToString();
+                _selectedIngredientCounts[i].text = ingredients[i].m_StackCountRequirement.ToString();
             }
             else
             {
