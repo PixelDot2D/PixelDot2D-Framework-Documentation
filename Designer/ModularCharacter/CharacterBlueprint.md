@@ -36,6 +36,8 @@ Stat-specific immunity arrays that neutralize incoming stat modifiers:
 
 The **Stats** array defines the base values for every stat defined in `Enum_Stat.cs`.
 
+- **Configuring Max vs. Current Values:** Because blueprints share the same underlying stat entry structure used on runtime characters, both **Max** and **Current** fields appear in the Inspector—however, **you only need to set the Max value**. The **Current** field is unused on the blueprint itself; when a character initializes (or whenever a blueprint reinitializes or swaps at runtime), **Current** is automatically set to match **Max**.
+
 ### Initial Setup
 If you create a Character Blueprint manually outside of the bulk creation tool, you must expand the **Stats** section and click the **Validate** checkbox in the Inspector to populate the stat entries.
 - If the array is incorrectly sized at runtime, the system logs an error message and falls back to default values for every stat.
