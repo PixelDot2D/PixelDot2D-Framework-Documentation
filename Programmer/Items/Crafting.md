@@ -191,7 +191,9 @@ public class CraftingWindowUI : MonoBehaviour
     //=========================================================================
     public void OnCraftButtonClicked()
     {
-        bool crafted = _craftingStation.TryCraftRecipe(
+        bool crafted =
+        _craftingStation.TryCraftRecipe
+        (
             _selectedRecipeSlot,
             _playerInventory,
             _playerInventory,
