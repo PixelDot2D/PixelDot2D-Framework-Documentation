@@ -139,20 +139,3 @@ public class LootTableExample : MonoBehaviour
 > Calling `ClearInventory` and `AdjustInventorySize` on `_targetInventory` is only used here to reset and match a dynamic container (such as a chest) for demonstration purposes. If you omit resizing—for example, when transferring rewards directly into a fixed-size player inventory—`TryMoveAllItems` safely transfers only what fits into the available slots.
 
 
-
-
-
-
-
-
-
-# Loot Table Processor
-
-The Drop Table system delegates compound probability math directly to the Unity Inspector rather than relying on weighted tables or item-quality awareness in code. Drop tables are structured as layered, blind containers (`SO_LootTable` -> `LootChanceGroup` -> `LootReward`) that can be diluted with filler items and stacked with rare jackpot pools—multiplying probabilities across each layer visually in the editor.
-
-Evaluation is driven by `LootTableProcessor`, a lightweight, reusable C# class that can be invoked from any gameplay system (such as enemies, chests, or destructibles) and natively integrates with the inventory architecture.
-
-> [!NOTE]
-> For Inspector configuration and stacking workflows, refer to the Designer documentation.
-
----
