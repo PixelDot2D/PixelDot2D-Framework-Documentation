@@ -107,7 +107,7 @@ Before configuring any modules, ensure your project meets these foundational req
 * **Items**
   * [Summary](Programmer/Items/Summary.md)
   * [Crafting](Programmer/Items/Crafting.md)
-  * [Loot Tables](Programmer/Items/DropTables.md)
+  * [Loot Tables](Programmer/Items/LootTables.md)
   * [Inventory](Programmer/Items/Inventory.md)
   * [Character Inventory](Programmer/Items/CharacterInventory.md)
   * [EquipmentManager](Programmer/Items/EquipmentManager.md)
