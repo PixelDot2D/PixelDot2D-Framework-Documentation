@@ -34,10 +34,12 @@ Select your `Base_SO_Sensor` asset in the Project window to configure its detect
 To use a Sensor in a custom MonoBehaviour, implement **`IVirtualTransform`**, create a runtime instance from your `Base_SO_Sensor` asset in `Awake()`, and query it in your gameplay methods:
 
 ```csharp
-using UnityEngine;
-using PixelDot2D.Core.Physics;
-using PixelDot2D.Core.Interfaces;
+using PixelDot2D.Core.Enums;
 using PixelDot2D.Core.Extensions;
+using PixelDot2D.Core.Interfaces;
+using PixelDot2D.Core.Physics;
+using PixelDot2D.ModularCharacter.Interfaces;
+using UnityEngine;
 
 public class CustomSensorDetector : MonoBehaviour, IVirtualTransform
 {
@@ -54,7 +56,7 @@ public class CustomSensorDetector : MonoBehaviour, IVirtualTransform
     //=========================================================================
     private void Awake()
     {
-        _doorLayerMask = 0.GetEditorLayerBitShifted(Enum_EditorLayers.Door);
+        _doorLayerMask = 0.GetEditorLayerBitShifted(Enum_EditorLayers.Interactable);
         _sensor = _sensorShape.CreateRuntimeInstance(this);
     }
     #endregion
@@ -68,7 +70,7 @@ public class CustomSensorDetector : MonoBehaviour, IVirtualTransform
     //=========================================================================
     public void TryInteractWithDoor()
     {
-        IDoor door = _sensor.TryGetType<IDoor>(_doorLayerMask);
+        IInteractableState door = _sensor.TryGetType<IInteractableState>(_doorLayerMask);
 
         if (door != null)
         {
