@@ -17,3 +17,7 @@ Core lives in its own isolated assembly and has **zero dependencies** on any oth
 Because of this structure:
 - You can delete every other folder in the framework and keep only **Core**—your project will still compile and run cleanly.
 - **Core does not include standalone demo scenes.** Instead, the other sub-libraries act as live, production-ready demonstrations of how a single Core foundation can power everything from complex character movement to multi-layered combat systems.
+
+
+> [!NOTE]
+> **Why Core Includes Code Snippets (Technical Designer Scope):** Unlike **Modular Character**, **Combat**, and **Items**—which wrap framework systems into codeless, ScriptableObject-driven workflows—**Core** provides the raw, unopinionated primitives those higher-level sub-libraries are built on. Because Core has no standalone demo scenes or pre-built gameplay prefabs, the pages in this section include minimal C# setup snippets geared toward technical designers who want to wire movement, collision, sensors, or anything else Core has to offer. Everywhere outside of Core in the Designer track, these same underlying systems are configured purely through the Inspector and ScriptableObject assets.
