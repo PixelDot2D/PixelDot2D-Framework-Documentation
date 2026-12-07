@@ -118,7 +118,6 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Item Requirements](Programmer/Items/ItemRequirements.md)
   * [Merchant](Programmer/Items/Merchant.md)
   * [Currency Ledger](Programmer/Items/Currency.md)
-  * [Interfaces](Programmer/Items/Interfaces.md)
 * **Shared**
   * [Summary](Programmer/Shared/Summary.md)
 
