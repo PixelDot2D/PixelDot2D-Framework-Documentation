@@ -36,8 +36,8 @@ Because `IInteractableState_CanEnter` executes inside your world object rather t
 The minimal example below implements a world object that validates occupancy, active character state, and collider proximity before taking control and moving the character to the right:
 
 ```csharp
-using PixelDot2D.Core;
-using PixelDot2D.Core.Combat;
+using PixelDot2D.Core.Extensions;
+using PixelDot2D.ModularCharacter;
 using PixelDot2D.ModularCharacter.Enums;
 using PixelDot2D.ModularCharacter.Interfaces;
 using PixelDot2D.ModularCharacter.States;
@@ -96,7 +96,7 @@ public class SimpleRightMoverInteractable : MonoBehaviour, IInteractableState
             return;
         }
 
-        Rigidbody2D rb = _player.m_Owner.GetRigidbody2D();
+        Rigidbody2D rb = _player.m_Owner.GetRB();
         rb.linearVelocity = Vector2.right * (_MOVE_SPEED * timeScale);
     }
 
