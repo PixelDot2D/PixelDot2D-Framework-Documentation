@@ -20,6 +20,33 @@ Below is how to implement the interactable interface and hook custom world mecha
 
 
 
+## Adding Custom Interactable Types (`Enum_ModularCharacterIInteractableStateType`)
+
+While every environmental interaction runs through the single `Enum_ModularCharacterStateCategory.Interact` state, individual world objects identify their specific interaction sub-type via `Enum_ModularCharacterIInteractableStateType`.
+
+To register a new interactable type, open `Enum_ModularCharacterIInteractableStateType.cs` inside the framework and append your custom entries:
+
+```diff
+namespace PixelDot2D.ModularCharacter.Enums
+{
+    public enum Enum_ModularCharacterIInteractableStateType
+    {
+        PushableObject,
+        ClimbableWall,
++       MiniGame,
+    }
+}
+```
+
+### Choosing Broad vs. Granular Types
+
+Because `Data_ModularCharacter_Interact.m_AllowedInteractableStates` filters which sub-types a character can enter at runtime, you can size your enum entries to match your progression design:
+
+* **Broad Categories:** Use a single shared tag (such as `MiniGame` or `Switch`) when every object of that kind shares the same interaction permissions across the game.
+* **Granular Progression Tags:** Split mechanics into dedicated entries (such as `ClimbableWall` or `HeavyPushable`) when you want to gate abilities behind upgrades—allowing you to [swap the character's State through its public API](ModularCharacterController.md#public-api) once the player unlocks that skill.
+
+
+
 
 
 
