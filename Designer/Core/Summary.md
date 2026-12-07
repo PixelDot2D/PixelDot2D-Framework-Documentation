@@ -21,3 +21,4 @@ Because of this structure:
 
 > [!NOTE]
 > **Why Core Includes Code Snippets (Technical Designer Scope):** Unlike **Modular Character**, **Combat**, and **Items**—which wrap framework systems into codeless, ScriptableObject-driven workflows—**Core** provides the raw, unopinionated primitives those higher-level sub-libraries are built on. Because Core has no standalone demo scenes or pre-built gameplay prefabs, the pages in this section include minimal C# setup snippets geared toward technical designers who want to wire movement, collision, sensors, or anything else Core has to offer. Everywhere outside of Core in the Designer track, these same underlying systems are configured purely through the Inspector and ScriptableObject assets.
+
