@@ -298,8 +298,8 @@ public class Data_Shared_ModularExecution_CustomSharedExecution : Base_Data_Modu
     [SerializeField] private bool _loseRandomItemInInventoryOnDamageTaken;
 
     public uint m_GoldToLoseOnDamageTaken => _goldToLoseOnDamageTaken;
-    public bool m_LoseRandomItemInInventoryOnDamageTaken => _loseRandomItemInInventoryOnDamageTaken;
     public float m_DurationOfWeaponOnDamageTaken => _durationOfWeaponOnDamageTaken;
+    public bool m_LoseRandomItemInInventoryOnDamageTaken => _loseRandomItemInInventoryOnDamageTaken;
     public SO_MultiWeaponizedModule_BluePrint m_WeaponToExecuteOnDamageTaken => _weaponToExecuteOnDamageTaken;
     #endregion
 
@@ -308,9 +308,9 @@ public class Data_Shared_ModularExecution_CustomSharedExecution : Base_Data_Modu
     public Data_Shared_ModularExecution_CustomSharedExecution() : base()
     {
         _goldToLoseOnDamageTaken = 1000;
-        _loseRandomItemInInventoryOnDamageTaken = true;
-        _weaponToExecuteOnDamgeTaken = null;
+        _weaponToExecuteOnDamageTaken = null;
         _durationOfWeaponOnDamageTaken = 1.0f;
+        _loseRandomItemInInventoryOnDamageTaken = true;
     }
     #endregion
 }
