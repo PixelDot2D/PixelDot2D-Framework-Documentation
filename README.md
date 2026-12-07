@@ -121,4 +121,6 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Currency Ledger](Programmer/Items/Currency.md)
 * **Shared**
   * [Summary](Programmer/Shared/Summary.md)
+  * [Shared Extension Guide](Programmer/Shared/SharedExtensionGuide.md)
+
 
