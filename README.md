@@ -102,7 +102,6 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Self-Contained (Concrete) States](Programmer/ModularCharacter/ConcreteStates.md)
   * [Composable Scripted States](Programmer/ModularCharacter/ScriptedStates.md)
   * [Passives](Programmer/ModularCharacter/Passives.md)
-  * [StateGates](Programmer/ModularCharacter/StateGates.md)
   * [Interact State & Inversion of Control](Programmer/ModularCharacter/InteractState.md)
 * **Items**
   * [Summary](Programmer/Items/Summary.md)
