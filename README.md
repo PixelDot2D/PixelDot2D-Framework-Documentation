@@ -122,5 +122,7 @@ Before configuring any modules, ensure your project meets these foundational req
 * **Shared**
   * [Summary](Programmer/Shared/Summary.md)
   * [Shared Extension Guide](Programmer/Shared/SharedExtensionGuide.md)
+  * [Mandatory Upkeep & Assembly Sync](Programmer/Shared/MandatoryUpkeep.md)
+
 
 
