@@ -63,6 +63,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Summary](Designer/Items/Summary.md)
   * [Items Blueprint](Designer/Items/ItemsBlueprint.md)
   * [Item Components](Designer/Items/ItemComponents.md)
+  * [Item Requirements](Designer/Items/ItemRequirements.md)
   * [Crafting](Designer/Items/Crafting.md)
   * [Drop Tables](Designer/Items/DropTables.md)
   * [Merchant](Designer/Items/Merchant.md)
