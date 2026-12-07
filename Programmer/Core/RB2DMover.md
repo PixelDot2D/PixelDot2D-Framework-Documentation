@@ -179,15 +179,171 @@ public class DocumentationExamples : MonoBehaviour
 * **Physics Tick (`FixedUpdate`):** Drive the manager inside Unity's `FixedUpdate()`, supplying your custom orientation axes (`up`, `right`), runtime speed scaling (`moveSpeedMultiplier`), and optional `timeScale`.
 
 
-## Events, Delegates & Source Documentation
 
-`RB2DMovementManager` is thoroughly documented with XML comments and cross-linked `<see cref="..."/>` tags throughout the source code. Open `RB2DMovementManager.cs` directly in your IDE to explore the full API, including:
 
-* **Target & Path Resolution Delegates:** Subscribe to delegates such as `m_GetTargetCoordinates` and `m_GetMultiPointPath` when running tracking, homing, or multi-point pathing movements. If a movement requests target data without a subscribed handler, the manager logs a clear error identifying the missing delegate.
-* **Sequence & Index Callbacks:** Hook into outer and inner index change delegates to react as movement sequences progress or transition between steps.
-* **Initialization Overloads & Overrides:** Explore alternative `Init(...)` overloads and other hooks tailored to different entity setups.
 
-**Extensibility by Design:** `RB2DMovementManager` is built to solve movement once across the entire codebase. Every time you add a new `Base_SO_RB2DMovement` module, every character, projectile, and system using the manager immediately gains access to that behavior—without modifying the core manager or refactoring existing movement classes.
+
+
+## Public API
+
+Below are the core public methods and delegates for driving `RB2DMovementManager`. For a deeper dive—or if you are building custom edge-case integrations and want to explore lower-level public hooks used internally across the framework—open `RB2DMovementManager.cs` directly in your IDE, where methods and members are documented with full XML comments and `<see cref="..."/>` cross-references.
+
+### Fields
+
+---
+```csharp
+public Vector2 m_OriginPoint;
+```
+> **Field.** A deterministic reference anchor used for relative spatial calculations. Stamping a fixed origin from an external source (such as a spawn point or fire point) lets the motor resolve bounded wandering, orbital paths, or formations without relying on global context or internal state memory.
+---
+
+
+
+
+### Configuration & Setup
+
+---
+```csharp
+public void SetBodyType(RigidbodyType2D bodyType);
+```
+> Updates the underlying `Rigidbody2D.bodyType` at runtime (for example, switching between `Dynamic` and `Kinematic` during scripted transitions).
+---
+```csharp
+public void SetInterpolation(RigidbodyInterpolation2D interpolation);
+```
+> Updates the underlying `Rigidbody2D.interpolation` mode at runtime.
+---
+```csharp
+public void SetAnimationPlayer(AnimationPlayer2D animationPlayer);
+```
+> Assigns or swaps the optional `AnimationPlayer2D` reference used to trigger movement-linked animations.
+---
+
+
+
+
+### Lifecycle & Sequence Execution
+
+---
+```csharp
+public void Init(Rigidbody2D rb, RigidbodyInterpolation2D Interpolation = RigidbodyInterpolation2D.Interpolate, RigidbodyType2D bodyType = RigidbodyType2D.Dynamic, AnimationPlayer2D animationPlayer = null);
+```
+> Initializes the manager with its target `Rigidbody2D`, sets `gravityScale` to `0.0f`, configures interpolation and body type defaults, binds an optional `AnimationPlayer2D`, and resets internal sequence indices and movement state pools.
+---
+```csharp
+public void Enter(Vector2 originPoint, Base_SO_MovementSequence movementSequence);
+public void Enter(Base_SO_MovementSequence movementSequence); // (2 Overloads)
+```
+> Immediately halts any active movement sequence and starts executing `movementSequence` with zero frame latency, stamping `originPoint` as the spatial reference anchor (`m_OriginPoint`). Use this at startup or mid-lifecycle to hot-swap movement patterns in response to AI state changes or timers. The single-parameter overload defaults `originPoint` to the `Rigidbody2D`'s current world position.
+---
+```csharp
+public void Destroy();
+```
+> Executes a hard cleanup of all pooled movement states, internal references, and subscribed event/delegate handlers. Always call this in your host component's `OnDestroy()` when using non-pooled entities so external references are released for garbage collection.
+---
+
+
+
+
+
+
+
+### Delegates & Events
+
+---
+```csharp
+public delegate (bool isValidCoordinates, Vector2 coordinates) GetCoordinatesDelegate();
+public event GetCoordinatesDelegate m_GetTargetCoordinates;
+```
+> Decoupled spatial query that supplies world-space target coordinates instead of a `GameObject` reference, eliminating empty placeholder transforms. Returning `(false, Vector2.zero)` acts as a safe validation boundary that halts tracking cleanly if a target is destroyed or out of range mid-frame.
+---
+
+```csharp
+public delegate Vector2[] GetMultiGameObjectPath();
+public event GetMultiGameObjectPath m_GetMultiPointPath;
+```
+> Supplies a fixed-size array of world-space waypoints for multi-point pathing movement modules. Do not resize or mutate an array after returning it; if you need to cycle between different paths, pre-allocate a jagged array (`Vector2[][]`) and return the active sub-array by index:
+>
+> ```csharp
+> public Vector2[] GetPathToFollow()
+> {
+>     _currentJaggedArrayIndex++;
+>     _currentJaggedArrayIndex = _currentJaggedArrayIndex.ClampOverflow(0, _followPoints.Length - 1);
+>
+>     return _followPoints[_currentJaggedArrayIndex];
+> }
+> ```
+---
+
+```csharp
+public delegate void OnOuterIndexChange(int outerIndex, int innerIndex);
+public event OnOuterIndexChange m_OnOuterIndexChange;
+```
+> Invoked when entering a sequence and each time the outer sequence layer increments. If the outer sequence size is `1`, this fires only once on entry.
+---
+```csharp
+public delegate void OnInnerIndexChange(int outerIndex, int innerIndex);
+public event OnInnerIndexChange m_OnInnerIndexChange;
+```
+> Invoked when entering a sequence and each time the inner sequence step increments. Unlike `m_OnOuterIndexChange`, an inner layer of size `1` fires again each time the sequence advances into a new outer layer.
+---
+
+
+
+
+
+
+### Core Execution & Physics Tick
+
+---
+```csharp
+public void FixedUpdate(float deltaTime, Vector2 worldSpaceUp, Vector2 worldSpaceRight, Vector2 speedMultiplier, float timeScale);
+```
+> Drives the nested sequencing engine, updates localized step timers, and ticks the active movement module. Because `RB2DMovementManager` is decoupled from `MonoBehaviour`, call this manually from your host controller's `FixedUpdate` to retain deterministic execution order.
+>
+> * **Basis Injection (`worldSpaceUp`, `worldSpaceRight`):** Injects custom orientation vectors (such as `(-1f, 0f)` for a left-facing sprite flip) without relying on `Transform` rotation. Incoming values are normalized via `Mathf.Sign` to prevent fractional scaling artifacts.
+> * **Dual Speed Scaling (`speedMultiplier`):** Multiplies against the ScriptableObject's `m_MoveSpeed`. Setting an asset axis to `1.0f` lets `speedMultiplier` inject runtime character stats or variance, while passing `Vector2.one` defers completely to fixed asset speeds; setting either side to `0.0f` locks that axis.
+> * **Local Time Dilation (`timeScale`):** Scales progression independently of Unity's global `Time.timeScale` for localized slow-motion fields or speed bursts.
+---
+
+
+
+
+
+
+
+### Spatial Basis & Orientation
+
+---
+```csharp
+public Vector2 GetTransformRight();
+```
+> Returns a normalized, orientation-safe local "Right" vector derived trigonometrically from the `Rigidbody2D` rotation combined with the injected horizontal direction multiplier. Use this when extending movement modules instead of reading Unity's `Transform.right` directly, allowing 2D entities to flip horizontally via `-1` without modifying `localScale.x` or corrupting the physical transform matrix.
+---
+```csharp
+public Vector2 GetTransformUp();
+```
+> Returns a normalized, orientation-safe local "Up" vector (`-sin, cos`) perpendicular to the `Rigidbody2D` rotation and scaled by the injected vertical multiplier. Decouples vertical movement math from Unity's `Transform.up` for inverted gravity or custom orientation fields.
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 > [!NOTE]
