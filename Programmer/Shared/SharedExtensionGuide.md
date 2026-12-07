@@ -210,7 +210,27 @@ namespace PixelDot2D.Shared
 
 
 
+
 Notice how `CompleteCharacter` holds no domain logic of its own—it simply routes calls while keeping the isolated sub-libraries completely blind to one another, which is why the `Shared` assembly stays so lightweight.
+
+
+
+
+> [!CAUTION]
+> **Memory Cleanup for Non-Pooled Characters (`ForceRemoveCharacterOnDestroy`)**
+> The PixelDot2D Framework is architected around object pooling and recycling for persistent runtime entities such as characters and projectiles. If your project destroys character instances at runtime instead of pooling them, you must explicitly evict their cached profile during teardown (e.g., inside `OnDestroy()`):
+>
+> ```csharp
+> SharedAssemblyValidator.ForceRemoveCharacterOnDestroy(this);
+> ```
+>
+> * **Why It Matters:** `SharedAssemblyValidator` holds a static reference-keyed lookup table (`_allValidCharacters`). Failing to evict destroyed characters retains strong references to their interfaces and prevents garbage collection.
+> * **Reference Identity Rule:** Pass `this` (the concrete `MonoBehaviour` or C# host instance implementing all five interfaces) or one of its co-hosted interface references. Do **not** pass `gameObject`—a `GameObject` is a separate object with a distinct memory address and will fail the reference-equality check.
+
+
+
+
+
 
 ## Cross-Assembly Extension Example
 
