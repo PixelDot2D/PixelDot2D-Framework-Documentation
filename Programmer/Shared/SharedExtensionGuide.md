@@ -293,14 +293,14 @@ public class Data_Shared_ModularExecution_CustomSharedExecution : Base_Data_Modu
 {
     #region Fields
     [SerializeField] private uint _goldToLoseOnDamageTaken;
-    [SerializeField] private SO_MultiWeaponizedModule_BluePrint _weaponToExecuteOnDamgeTaken;
+    [SerializeField] private SO_MultiWeaponizedModule_BluePrint _weaponToExecuteOnDamageTaken;
     [SerializeField] private float _durationOfWeaponOnDamageTaken;
     [SerializeField] private bool _loseRandomItemInInventoryOnDamageTaken;
 
     public uint m_GoldToLoseOnDamageTaken => _goldToLoseOnDamageTaken;
     public bool m_LoseRandomItemInInventoryOnDamageTaken => _loseRandomItemInInventoryOnDamageTaken;
     public float m_DurationOfWeaponOnDamageTaken => _durationOfWeaponOnDamageTaken;
-    public SO_MultiWeaponizedModule_BluePrint m_WeaponToExecuteOnDamageTaken => _weaponToExecuteOnDamgeTaken;
+    public SO_MultiWeaponizedModule_BluePrint m_WeaponToExecuteOnDamageTaken => _weaponToExecuteOnDamageTaken;
     #endregion
 
     #region nonMonoBehaviour
