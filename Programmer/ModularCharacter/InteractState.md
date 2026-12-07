@@ -185,8 +185,8 @@ public class SimpleRightMoverInteractable : MonoBehaviour, IInteractableState
     private bool IsPlayerInTheRightState(Base_State_ModularCharacter_Player player)
     {
         return
-            player.m_Owner.m_CurrentState == Enum_ModularCharacterStateCategory.Idle ||
-            player.m_Owner.m_CurrentState == Enum_ModularCharacterStateCategory.Movement;
+        player.m_Owner.m_CurrentState == Enum_ModularCharacterStateCategory.Idle ||
+        player.m_Owner.m_CurrentState == Enum_ModularCharacterStateCategory.Movement;
     }
     #endregion
 }
