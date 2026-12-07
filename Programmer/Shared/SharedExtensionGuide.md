@@ -295,11 +295,11 @@ public class Data_Shared_ModularExecution_CustomSharedExecution : Base_Data_Modu
     [SerializeField] private uint _goldToLoseOnDamageTaken;
     [SerializeField] private SO_MultiWeaponizedModule_BluePrint _weaponToExecuteOnDamageTaken;
     [SerializeField] private float _durationOfWeaponOnDamageTaken;
-    [SerializeField] private bool _loseRandomItemInInventoryOnDamageTaken;
+    [SerializeField] private bool _loseItemInInventoryOnDamageTaken;
 
     public uint m_GoldToLoseOnDamageTaken => _goldToLoseOnDamageTaken;
     public float m_DurationOfWeaponOnDamageTaken => _durationOfWeaponOnDamageTaken;
-    public bool m_LoseRandomItemInInventoryOnDamageTaken => _loseRandomItemInInventoryOnDamageTaken;
+    public bool m_LoseItemInInventoryOnDamageTaken => _loseItemInInventoryOnDamageTaken;
     public SO_MultiWeaponizedModule_BluePrint m_WeaponToExecuteOnDamageTaken => _weaponToExecuteOnDamageTaken;
     #endregion
 
@@ -310,7 +310,7 @@ public class Data_Shared_ModularExecution_CustomSharedExecution : Base_Data_Modu
         _goldToLoseOnDamageTaken = 1000;
         _weaponToExecuteOnDamageTaken = null;
         _durationOfWeaponOnDamageTaken = 1.0f;
-        _loseRandomItemInInventoryOnDamageTaken = true;
+        _loseItemInInventoryOnDamageTaken = true;
     }
     #endregion
 }
@@ -365,7 +365,7 @@ public class State_Shared_ModularExecution_CustomSharedExecution : Base_State_Mo
         _currentTime = _data.m_DurationOfWeaponOnDamageTaken;
         _validCharacterData.m_Currency.ICurrency_GetCurrency().RemoveCurrency(Enum_Currency.Gold, _data.m_GoldToLoseOnDamageTaken);
 
-        if (_data.m_LoseRandomItemInInventoryOnDamageTaken)
+        if (_data.m_LoseItemInInventoryOnDamageTaken)
         {
             int stackCount;
             InventoryManager inventory = _validCharacterData.m_Inventory.IInventory_GetInventory();
@@ -440,6 +440,7 @@ public class State_Shared_ModularExecution_CustomSharedExecution : Base_State_Mo
     }
     #endregion
 }
+
 ```
 
 
