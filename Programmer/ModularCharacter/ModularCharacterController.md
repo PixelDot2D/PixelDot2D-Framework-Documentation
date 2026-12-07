@@ -12,22 +12,6 @@ For example, instead of writing hardcoded armor or elemental resistance formulas
 
 ## Core Public API
 
-`ModularCharacterController` exposes 50+ public methods so internal subsystems and passives can query and mutate character state without reflection or tight coupling. For everyday gameplay programming, focus on the core public-facing methods below.
-
-# Modular Character Controller
-
-## Overview
-
-`ModularCharacterController` is a lightweight runtime C# class designed to do one thing well: **deterministic lifecycle orchestration and runtime character assembly/teardown**.
-
-It follows the **Open/Closed Principle**—open to extension, closed to modification. Rather than hardcoding game-specific mechanics inside the controller and duplicating that logic across every stat or character type, external modules and **Passives** inject gameplay rules directly through the controller's broker pipeline.
-
-For example, instead of writing hardcoded armor or elemental resistance formulas into your character code, a passive like [Stat Step Damage Scaling](../../Designer/ModularCharacter/PassiveExecutions.md#stat-step-damage-scaling) dynamically injects stepped mitigation or vulnerability for *any* stat and configuration at runtime. Because all behavioral rules live outside the controller, `ModularCharacterController` stays lean—allowing you to safely tear down a character's active state and rebuild it from a basic NPC into a multi-phase boss within the next frame.
-
----
-
-## Core Public API
-
 > [!NOTE]
 > `ModularCharacterController` exposes 50+ public methods so internal subsystems and passives can query and mutate state without tight coupling. The methods below cover standard gameplay usage. To extend passives, states, or mechanics, inspect the `ModularCharacterController` source directly—its internal methods include deep XML documentation with `<see cref="..."/>` cross-references pointing to every underlying subsystem.
 
