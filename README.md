@@ -1,6 +1,6 @@
 # PixelDot2D Framework Documentation
 
-Official documentation for the PixelDot2D modular Unity framework.
+Official documentation for the PixelDot2D modular Unity framework (available on the [Unity Asset Store](https://assetstore.unity.com/packages/tools/utilities/pixeldot2d-core-framework-370674))..
 
 > [!IMPORTANT]
 > **Documentation Overhaul (Work in Progress)**
