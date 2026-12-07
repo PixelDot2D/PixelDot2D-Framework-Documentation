@@ -15,8 +15,7 @@ The **Merchant Manager** (`MerchantManager`) is a standalone, engine-agnostic C#
 Instantiate `MerchantManager` during your host component's initialization lifecycle (`Awake` or `Start`) and assign its starting `SO_MerchantTable` via `UpdateMerchantTable(...)`:
 
 ```csharp
-using PixelDot2D.Items;
-using PixelDot2D.Items.ScriptableObjects;
+using PixelDot2D.Items.Merchant;
 using UnityEngine;
 
 public class MerchantHostExample : MonoBehaviour
