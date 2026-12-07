@@ -72,6 +72,13 @@ public Combat.DamageData IWeaponizable_GetDamage(Combat.DamageData damageData)
 
 
 
+---
+
+## Pre-Wired Out of the Box
+
+All cross-assembly translation is already pre-wired and ready for production out of the box. Unless you add custom fields to `DamageData` or `DamageReport`, **expanding `Enum_SchoolFlags` or `Enum_EntityType` requires only mirroring the enum entries**—no edits to `DamageBridgeExtensions.cs` or any translation upkeeps are necessary.
+
+For a full example of how lightweight and direct the cross-assembly wiring is in practice, see the [Complete Character Template](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Programmer/Shared/SharedExtensionGuide.md#complete-character-template).
 
 
 
