@@ -1,1 +1,434 @@
+# Shared Extension Guide
+
+To extend the `Shared` assembly, your hosting class must satisfy the **Complete Character** contract. Below is a reusable template (`CompleteCharacter`) demonstrating how to wire `ModularCharacter`, `Combat`, and `Items` together into a unified entity without creating cross-assembly dependencies.
+
+
+
+
+
+## Architectural Rules
+
+> [!IMPORTANT]
+> **Pure C# Compatibility & Single-Instance Reference Rule**
+> Inheriting from `MonoBehaviour` in this template is strictly for Unity scene convenience—your hosting entity can be a plain C# class or a `MonoBehaviour`. However, **every required interface** (`IModularCharacter`, `IWeaponizable`, `IDamageable`, `IInventory`, and `ICurrency`) **must be implemented on that exact same hosting object instance**.
+> 
+> You cannot split these interfaces across separate classes or components—even via composition (for example, implementing `IModularCharacter` on `ClassA` while placing `IInventory` on a nested `ClassB` field inside `ClassA`). `SharedAssemblyValidator` tracks and pools characters by **direct object reference identity** (`ReferenceEquals` / `RuntimeHelpers.GetHashCode`) and casts that single root object to resolve sibling contracts. Because `ClassA` and `ClassB` occupy distinct memory addresses, splitting interfaces across separate objects will fail validation and break pooled lookups. You can still delegate internal logic to separate sub-classes, provided the single root object implements all five interfaces and forwards the calls.
+
+* **Minimal Entry-Point Subset:** The wrapper methods exposed in this template represent only a baseline entry point. Both `ModularCharacterController` and `CharacterInventory` expose dozens of additional lifecycle, runtime state-swapping, teardown/rebuild, item query, and UI helper methods directly on their underlying controllers.
+* **Initialization Order (`Awake` vs. `Start`):**
+  * **Stats Before Controller:** `_stats.Init()` must run before instantiating or initializing `ModularCharacterController`.
+  * **Early Controller Instantiation:** Instantiate `_characterController = new()` in `Awake()` so external managers can safely cache this entity's `IModularCharacter` contract without null references.
+  * **Delayed Cross-System Init:** Initialize `_inventory`, `_currency`, and `_characterController.Init(...)` in `Start()` to avoid race conditions with global managers that require a fully awake scene before cross-system processing begins.
+* **Non-Character Damage Routing:** Character-to-character damage reporting is processed internally. However, you must forward `IWeaponizable_OnSuccessfulDamageDone` to `_characterController.OnSuccessfulDamageDone(...)` so hits against raw `IDamageable` world targets (such as breakable crates or environmental props) still trigger your character's passives and lifesteal traits.
+* **Universal Targeting Pipeline:** `IWeaponizable_GetTargetCoordinates()` matches the exact `(bool isValidCoordinates, Vector2 coordinates)` tuple signature of `_characterController.GetHostileTargetsCenter()`, letting the top-level integration layer route target tracking between `ModularCharacter` and `Combat` without breaking `.asmdef` boundaries.
+
+## Complete Character Template
+
+```csharp
+using PixelDot2D.Combat.Interfaces;
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.Utility;
+using PixelDot2D.Items.Components;
+using PixelDot2D.Items.Enums;
+using PixelDot2D.Items.Interfaces;
+using PixelDot2D.Items.Inventory;
+using PixelDot2D.Items.Merchant;
+using PixelDot2D.ModularCharacter;
+using PixelDot2D.ModularCharacter.Enums;
+using PixelDot2D.ModularCharacter.Interfaces;
+using PixelDot2D.Shared.Extensions;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace PixelDot2D.Shared
+{
+    public class CompleteCharacter : MonoBehaviour,
+    IModularCharacter, IWeaponizable, IDamageable, IInventory, ICurrency
+    {
+        #region Fields
+        [Header("Modular Character")]
+        [SerializeField] private ModularCharacterBluePrint _characterBlueprint = null;
+        [SerializeField] private Rigidbody2D _rb = null;
+        [SerializeField] private SpriteRenderer _sr = null;
+        [SerializeField] private Collider2D _collisionCollider = null;
+        [SerializeField] private EnumToArrayOfClasses<Enum_Stat, Stat> _stats = new();
+
+        [Header("Inventory")]
+        [SerializeField] private int _inventorySize = 10;
+        [SerializeField] private CharacterInventory _inventory;
+
+        [Header("Currencies")]
+        [SerializeField] private Dictionary<Enum_Currency, uint> _startingCurrencies = new();
+        [SerializeField] private Currency _currency;
+
+        [Header("Debugging")]
+        [SerializeField] private ModularCharacterController _characterController;
+        #endregion
+
+        #region MonoBehaviour
+        //=========================================================================
+        private void OnDestroy()
+        {
+            _characterController?.Destroy();
+        }
+        //=========================================================================
+        private void OnValidate()
+        {
+            _stats.Validate();
+        }
+        //=========================================================================
+        private void Awake()
+        {
+            _stats.Init();
+            _characterController = new();
+        }
+        //=========================================================================
+        private void Start()
+        {
+            _inventory = new();
+            _inventory.Init(_characterController, _inventorySize);
+            _currency = new();
+            _currency.AddCurrency(_startingCurrencies, Enum_CurrencyMissingAction.Unlock);
+
+            _characterController.Init(this, _characterBlueprint);
+        }
+        //=========================================================================
+        private void Update()
+        {
+            _characterController.Update(Time.deltaTime);
+        }
+        //=========================================================================
+        private void FixedUpdate()
+        {
+            _characterController.FixedUpdate(Time.deltaTime);
+        }
+        #endregion
+
+        #region nonMonoBehaviour
+        //=========================================================================
+        public Collider2D IModularCharacter_GetCollisionCollider()
+        {
+            return _collisionCollider;
+        }
+        //=========================================================================
+        public ModularCharacterController IModularCharacter_GetController()
+        {
+            return _characterController;
+        }
+        //=========================================================================
+        public GameObject IModularCharacter_GetOrigin()
+        {
+            return gameObject;
+        }
+        //=========================================================================
+        public Rigidbody2D IModularCharacter_GetRigidbody()
+        {
+            return _rb;
+        }
+        //=========================================================================
+        public SpriteRenderer IModularCharacter_GetSR()
+        {
+            return _sr;
+        }
+        //=========================================================================
+        public Stat IModularCharacter_GetStat(Enum_Stat stat)
+        {
+            return _stats[stat];
+        }
+        //=========================================================================
+        public float IDamageable_TakeDamage(Combat.DamageData damageData)
+        {
+            DamageData converted = damageData.ToCharacterDamageData();
+
+            return _characterController.DamageCharacter(converted);
+        }
+        //=========================================================================
+        public void IWeaponizable_OnSuccessfulDamageDone(Combat.DamageReport damageReport)
+        {
+            _characterController.OnSuccessfulDamageDone(damageReport.ToCharacterDamageReport());
+        }
+        //=========================================================================
+        public Combat.DamageData IWeaponizable_GetDamage(Combat.DamageData damageData)
+        {
+            DamageData characterDamage = damageData.ToCharacterDamageData();
+            _characterController.GetDamage(ref characterDamage);
+
+            return characterDamage.ToCombatDamageData(damageData);
+        }
+        //=========================================================================
+        public Enum_SideScrollerFacingDirection IWeaponizable_GetFacingDirection()
+        {
+            return _characterController.GetFacingDirection();
+        }
+        //=========================================================================
+        public int IWeaponizable_GetObstacleLayers()
+        {
+            return _characterController.GetFilter(Enum_ModularCharacterFilter.Obstacles);
+        }
+        //=========================================================================
+        public int IWeaponizable_GetValidTargetLayers()
+        {
+            return _characterController.GetFilter(Enum_ModularCharacterFilter.Enemies);
+        }
+        //=========================================================================
+        public (bool isValidCoordinates, Vector2 coordinates) IWeaponizable_GetTargetCoordinates()
+        {
+            return _characterController.GetHostileTargetsCenter();
+        }
+        //=========================================================================
+        public Combat.Enums.Enum_EntityType IDamageable_GetEntityType()
+        {
+            return (Combat.Enums.Enum_EntityType)_characterBlueprint.m_CharacterAttributes.m_EntityType;
+        }
+        //=========================================================================
+        public bool AddItem(SO_ItemBlueprint item, int stackCount)
+        {
+            return _inventory.TryAddItem(item, stackCount);
+        }
+        //=========================================================================
+        public void TryUseItem(int inventorySlot)
+        {
+            _inventory.TryUseItem(inventorySlot);
+        }
+        //=========================================================================
+        public InventoryManager IInventory_GetInventory()
+        {
+            return _inventory.GetInventory();
+        }
+        //=========================================================================
+        public Currency ICurrency_GetCurrency()
+        {
+            return _currency;
+        }
+        #endregion
+    }
+}
+```
+
+
+
+
+
+
+Notice how `CompleteCharacter` holds no domain logic of its own—it simply routes calls while keeping the isolated sub-libraries completely blind to one another, which is why the `Shared` assembly stays so lightweight.
+
+## Cross-Assembly Extension Example
+
+Below is a complete custom modular passive execution (`SO_Shared_ModularExecution_CustomSharedExecution`) that bridges **ModularCharacter**, **Combat**, **Inventory**, and **Currency** inside a single state: whenever the character takes damage, it deducts gold, removes the first occupied item stack in the inventory, and fires a counter-attack weapon for a set duration.
+
+Because this extension uses the framework's standard flyweight/factory pattern (`SO_` / `Data_` / `State_`), you can place these scripts **outside** the core framework `.asmdef` folders just like any other custom extension—as long as you validate the character via `SharedAssemblyValidator`.
+
+### Key Integration Rules
+
+* **Creation Hub Auto-Discovery:** Using `GameStatics.M_MODULAR_CHARACTER_MODULAR_PASSIVES_EXECUTION_PATH` (or whichever `GameStatics.*_PATH` constant matches your target category) with `/[Shared]` and the corresponding `Enum_GameIndexOrders.*` order in `[CreateAssetMenu]` automatically registers your custom asset inside the **Advanced Creation Hub** (`Ctrl + E` or right-click in the Project window -> **PixelDot2D -> Open Advanced Creation Hub**).
+* **Mandatory Validation in `Enter`:** Call `SharedAssemblyValidator.IsCharacterValid(m_Owner.m_Character)` during `Enter` to retrieve the pooled `Shared_ValidCharacterData` profile. Error logging is handled internally by the validator; if `_validCharacterData.m_Character == null`, exit early.
+* **Dominant Origin Reference:** Always treat `m_Character` (`IModularCharacter`) as the dominant root interface. Whenever a sub-system (such as `WeaponManager.Init`) requires a `Transform` or `GameObject` origin reference, pass `_validCharacterData.m_Character.IModularCharacter_GetOrigin().transform`.
+
+```csharp
+using PixelDot2D.Combat.Weapons;
+using PixelDot2D.Combat.Weapons.Modules;
+using PixelDot2D.Core;
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.Utility;
+using PixelDot2D.Items.Enums;
+using PixelDot2D.Items.Inventory;
+using PixelDot2D.ModularCharacter;
+using PixelDot2D.ModularCharacter.Passives.States;
+using PixelDot2D.ModularCharacter.Passives.States.Executions;
+using PixelDot2D.Shared;
+using UnityEngine;
+
+[CreateAssetMenu
+(
+    fileName = "[Shared] Modular ModularExecution YourCustomExecution",
+    menuName = GameStatics.M_MODULAR_CHARACTER_MODULAR_PASSIVES_EXECUTION_PATH + "/[Shared] ModularExecution YourCustomExecution",
+    order = (int)Enum_GameIndexOrders.ModularCharacter_Modular_Passives_Execution_Index
+)]
+public class SO_Shared_ModularExecution_CustomSharedExecution : Base_SO_ModularExecution
+{
+    #region Fields
+    [SerializeField] private Data_Shared_ModularExecution_CustomSharedExecution _data = new();
+    #endregion
+
+    #region MonoBehaviour
+    //=========================================================================
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public override Base_State_ModularExecution CreateRuntimeInstance(Base_State_Passive passive)
+    {
+        return GetRuntimeInstance<State_Shared_ModularExecution_CustomSharedExecution, Base_State_Passive>(passive);
+    }
+    //=========================================================================
+    public override Base_Data_State GetData()
+    {
+        return _data;
+    }
+    #endregion
+}
+
+[System.Serializable]
+public class Data_Shared_ModularExecution_CustomSharedExecution : Base_Data_ModularExecution
+{
+    #region Fields
+    [SerializeField] private uint _goldToLoseOnDamageTaken;
+    [SerializeField] private SO_MultiWeaponizedModule_BluePrint _weaponToExecuteOnDamgeTaken;
+    [SerializeField] private float _durationOfWeaponOnDamageTaken;
+    [SerializeField] private bool _loseRandomItemInInventoryOnDamageTaken;
+
+    public uint m_GoldToLoseOnDamageTaken => _goldToLoseOnDamageTaken;
+    public bool m_LoseRandomItemInInventoryOnDamageTaken => _loseRandomItemInInventoryOnDamageTaken;
+    public float m_DurationOfWeaponOnDamageTaken => _durationOfWeaponOnDamageTaken;
+    public SO_MultiWeaponizedModule_BluePrint m_WeaponToExecuteOnDamageTaken => _weaponToExecuteOnDamgeTaken;
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public Data_Shared_ModularExecution_CustomSharedExecution() : base()
+    {
+        _goldToLoseOnDamageTaken = 1000;
+        _loseRandomItemInInventoryOnDamageTaken = true;
+        _weaponToExecuteOnDamgeTaken = null;
+        _durationOfWeaponOnDamageTaken = 1.0f;
+    }
+    #endregion
+}
+
+public class State_Shared_ModularExecution_CustomSharedExecution : Base_State_ModularExecution
+{
+    #region Fields
+    private float _currentTime;
+    private WeaponManager _weapon;
+    private Shared_ValidCharacterData _validCharacterData;
+    private Data_Shared_ModularExecution_CustomSharedExecution _data;
+
+    private const float _PARKED = -1.0f;
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public State_Shared_ModularExecution_CustomSharedExecution() : base()
+    {
+        _data = null;
+        _currentTime = _PARKED;
+    }
+    //=========================================================================
+    public override string GetDescription()
+    {
+        return string.Empty;
+    }
+    //=========================================================================
+    public override void ReEnter()
+    {
+        _currentTime = _PARKED;
+    }
+    //=========================================================================
+    public override void Reset()
+    {
+    }
+    //=========================================================================
+    public override void OnRecycle()
+    {
+    }
+    //=========================================================================
+    public override void OnDuplicateApplication()
+    {
+    }
+    //=========================================================================
+    protected override void OnStart(Base_State_Passive owner)
+    {
+    }
+    //=========================================================================
+    public override void OnDamageTaken(DamageData damageData)
+    {
+        _currentTime = _data.m_DurationOfWeaponOnDamageTaken;
+        _validCharacterData.m_Currency.ICurrency_GetCurrency().RemoveCurrency(Enum_Currency.Gold, _data.m_GoldToLoseOnDamageTaken);
+
+        if (_data.m_LoseRandomItemInInventoryOnDamageTaken)
+        {
+            int stackCount;
+            InventoryManager inventory = _validCharacterData.m_Inventory.IInventory_GetInventory();
+
+            for (int i = 0; i < inventory.GetInventorySize(); i++)
+            {
+                stackCount = inventory.GetStackCount(i);
+
+                if (stackCount > 0)
+                {
+                    inventory.RemoveItem(i);
+                    break;
+                }
+            }
+        }
+    }
+    //=========================================================================
+    public override void Enter(Base_SO_State data)
+    {
+        _data = UnwrapData<Data_Shared_ModularExecution_CustomSharedExecution>(data);
+
+        if (_data == null)
+        {
+            return;
+        }
+
+        _validCharacterData = SharedAssemblyValidator.IsCharacterValid(m_Owner.m_Character);
+
+        if (_validCharacterData.m_Character == null)
+        {
+            return;
+        }
+
+        _weapon = new();
+        _weapon.Init
+        (
+            _validCharacterData.m_Weaponizable,
+            _validCharacterData.m_Character.IModularCharacter_GetOrigin().transform,
+            _data.m_WeaponToExecuteOnDamageTaken.m_BluePrints.Length
+        );
+
+        _weapon.CreateWeapons(_data.m_WeaponToExecuteOnDamageTaken);
+    }
+    //=========================================================================
+    public override void Exit()
+    {
+    }
+    //=========================================================================
+    public override void Destroy()
+    {
+    }
+    //=========================================================================
+    public override void Update(float deltaTime, float timeScale = 1)
+    {
+    }
+    //=========================================================================
+    public override void FixedUpdate(float deltaTime, float timeScale = 1)
+    {
+        bool shouldExecute = _currentTime > _PARKED;
+
+        _weapon.FixedUpdate(deltaTime, shouldExecute, timeScale);
+
+        if (_currentTime > _PARKED)
+        {
+            _currentTime -= deltaTime * timeScale;
+
+            if (_currentTime <= 0.0f)
+            {
+                _currentTime = _PARKED;
+            }
+        }
+    }
+    #endregion
+}
+```
+
+
+
+
+
+
+
+
+
+
 
