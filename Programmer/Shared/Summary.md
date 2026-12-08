@@ -8,7 +8,7 @@ If you have already worked with or extended any other sub-library in the framewo
 
 In `Shared`, states and actions frequently bridge multiple systems at once—such as a `ModularCharacter` entering a combat-influenced state, accessing its inventory during combat for items, or taking damage through the combat pipeline. To guarantee these cross-system references exist without repeated `GetComponent` lookups or null-reference checks, `Shared` operates on the concept of a **Complete Character**.
 
-PixelDot2D considers a character "complete" when its Soruce implements all five core cross-system interfaces:
+PixelDot2D considers a character "complete" when its Source implements all five core cross-system interfaces:
 
 * **Modular Character (`ModularCharacter`):** Implements `IModularCharacter` to drive states, movement, and passives.
 * **Items & Economy (`Items`):** Implements `IInventory` and `ICurrency` for item storage, equipment, and currency transactions.
