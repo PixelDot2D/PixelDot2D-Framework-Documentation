@@ -129,4 +129,7 @@ Before configuring any modules, ensure your project meets these foundational req
 
 
 ---
-*Copyright 2026 - Present © PixelDot2D - All Rights Reserved | Contact: PixelDot2D@gmail.com*
+
+*Copyright © 2026–Present PixelDot2D. All Rights Reserved.*  
+*This copyright notice and all proprietary terms apply to this entire repository, including all documentation files, code snippets, diagrams, and assets contained herein.*  
+*Contact: PixelDot2D@gmail.com*
