@@ -198,3 +198,8 @@ Scripted States are modular ScriptableObjects—you do not need to duplicate an 
 
 Inspect the demo blueprints under `PixelDot2D/ModularCharacter/SO/Blueprints/ScriptedInputBased` to see this pattern in action: each variant blueprint points back to the shared states in `MasterScriptedInputStates`, reusing core states (such as Idle, Move, and Jump) while swapping out or adding only the specific states that make that character unique.
 
+
+
+> [!TIP]
+> **Why Non-Moving States (Like Idle) Still Have a Main Action:** When inspecting the pre-made blueprints, you will notice that even stationary states like **Idle** include a **Main Action** with movement set to `0` (or an input-driven wrapper). Rather than hardcoding `Idle` to forbid movement, every state uses the exact same unified structure—meaning any state can be repurposed to read directional input, apply subtle drift, or drive movement whenever your design calls for it.
+
