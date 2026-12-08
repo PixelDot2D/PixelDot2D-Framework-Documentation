@@ -130,6 +130,20 @@ Before configuring any modules, ensure your project meets these foundational req
 
 ---
 
-*Copyright © 2026–Present PixelDot2D. All Rights Reserved.*  
-*This copyright notice and all proprietary terms apply to this entire repository, including all documentation files, code snippets, diagrams, and assets contained herein.*  
-*Contact: PixelDot2D@gmail.com*
+# Proprietary License & Copyright Notice
+
+Copyright © 2026–Present PixelDot2D. All Rights Reserved.
+
+All PixelDot2D products, software frameworks, trademarks, and all documentation, text, code examples, architectural diagrams, and associated materials in this repository (`PixelDot2D-Framework-Documentation`) are the exclusive intellectual property of PixelDot2D.
+
+## Permitted Use
+- **Documentation Access:** You may view and reference this documentation for evaluating, learning, or developing projects with PixelDot2D products.
+- **Code Snippets:** Integration snippets provided in this documentation may be used strictly within projects licensed to use the corresponding PixelDot2D product(s) under the applicable Unity Asset Store End User License Agreement (EULA).
+
+## Restrictions
+- Unauthorized reproduction, redistribution, mirroring, scraping, or commercial resale of this documentation repository, its contents, or any PixelDot2D products is strictly prohibited without prior written permission from PixelDot2D.
+- Viewing or accessing this repository does not grant any ownership rights or software license to any PixelDot2D products.
+
+Contact: PixelDot2D@gmail.com
+
+
