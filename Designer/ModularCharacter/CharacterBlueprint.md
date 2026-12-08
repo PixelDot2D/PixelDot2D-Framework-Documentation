@@ -201,5 +201,5 @@ Inspect the demo blueprints under `PixelDot2D/ModularCharacter/SO/Blueprints/Scr
 
 
 > [!TIP]
-> **Why Non-Moving States (Like Idle) Still Have a Main Action:** When inspecting the pre-made blueprints, you will notice that even stationary states like **Idle** include a **Main Action** with movement set to `0` (or an input-driven wrapper). Rather than hardcoding `Idle` to forbid movement, every state uses the exact same unified structure—meaning any state can be repurposed to read directional input, apply subtle drift, or drive movement whenever your design calls for it.
+> **Why States in the Idle Category Still Have a Main Action:** When inspecting the pre-made blueprints, you will notice that even stationary states assigned to the **Idle** category include a **Main Action** with movement set to `0` (or an input-driven wrapper). Because **Idle** is simply a State Category rather than a restricted state type, every state uses the exact same unified structure—meaning you can freely repurpose any state to read directional input, apply subtle drift, or drive movement whenever your design calls for it.
 
