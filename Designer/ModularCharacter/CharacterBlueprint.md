@@ -96,7 +96,6 @@ You can add any number of states (from 1 upward), subject to two strict rules:
 
 <img width="932" height="1021" alt="image" src="https://github.com/user-attachments/assets/7d20209a-d269-4ba3-90a3-5ce72ce2fc28" />
 
----
 
 ---
 
@@ -122,10 +121,25 @@ From here, choose the matrix generator that matches your character setup:
 
 > **Note on `[Shared]` Macros:** You will also see `[Shared]` options in the Bulk Creation menu. Those macros generate blueprints built for the **Shared** character template (which acts as the decoupling bridge between `Combat` and `ModularCharacter`). Slotting a `[Shared]` blueprint into a standard Modular Character will log an error indicating an incompatible character type. See the **Shared** section of the documentation for setup details.
 
-### Creating Individual Blank States
-If you do not need an entire character matrix and only want to add a single new state to an existing blueprint, use the single-state macros in the same menu:
-- **Build Scripted Input State:** Creates a standalone input-driven Scripted State ready to configure.
-- **Build Scripted State:** Creates a standalone direct-movement Scripted State ready to configure.
+---
+### Building a Blueprint Piece-by-Piece (Individual Blank States)
+
+Creating a blueprint manually is not an all-or-nothing choice—you do not have to wire every state sub-asset by hand if you skip the full character matrix. You can create a blank **Character Blueprint** in your own folder (for example, `CustomBlueprint`) and generate pre-wired individual states one at a time:
+
+1. Create a folder for your character and create a blank **Character Blueprint** inside it.
+2. Open the Creation Hub (**Ctrl + E** or right-click in the Project window -> **PixelDot2D -> Open Advanced Creation Hub**) and navigate to **Macros -> ModularCharacter -> Bulk Creation**.
+3. Run either **Build Scripted Input State** (input-driven) or **Build Scripted State** (direct movement).
+
+<img width="1326" height="788" alt="image" src="https://github.com/user-attachments/assets/5b2460b8-556e-405f-a31e-674cb3dbfd69" />
+
+This generates a `ScriptedState` folder (which you can rename freely) containing the state, its pre-linked **Main Action**, and a **Movement Sequence** ready for your custom modules.
+
+<img width="765" height="305" alt="image" src="https://github.com/user-attachments/assets/4e483e10-7c2b-49a2-8023-1086169b8cac" />
+
+> [!NOTE]
+> **Manual Setup & Wiring Required:** Unlike the full Matrix macros, manually created blueprints and single-state macros require a few quick manual steps:
+> - **Populate Stats:** On your manually created Character Blueprint, expand the **Stats** section and click **Validate** so the stat entries auto-populate and are ready to fill in.
+> - **Attach & Categorize States:** Individual state macros do not automatically attach the new state to your Character Blueprint. After generating the state, drag it into your blueprint's **States** list and manually assign its **Category** (`Enum_ModularCharacterStateCategory`).
 
 
 
