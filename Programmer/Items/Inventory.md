@@ -334,6 +334,13 @@ public class InventoryUIExample : MonoBehaviour
 
         SO_ItemBlueprint itemBlueprint = inventoryItem.GetItem();
         int stackCount = inventoryItem.GetStackCount(itemBlueprint);
+
+        if (stackCount == 0)
+        {
+            _uiSlots[slotIndex].ClearSlot();
+            return;
+        }
+
         Data_Item itemData = itemBlueprint.m_ItemData;
 
         string itemName = itemData.m_Name;
