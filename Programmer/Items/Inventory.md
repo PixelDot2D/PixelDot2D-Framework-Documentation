@@ -371,6 +371,8 @@ public class InventorySlotUI : MonoBehaviour
 ```
 
 
+> [!TIP]
+> **Single-Check Empty Slot Detection & Ownership Safety:** `GetStackCount(SO_ItemBlueprint)` verifies blueprint entity-ID ownership before returning a count—safely returning `0` if the slot's blueprint is `null`, mismatched, or depleted. As a result, a single `stackCount == 0` check reliably detects empty or cleared slots without needing separate null checks on the blueprint. If you are polling by index rather than a cached `InventoryItem` reference, you can also call `inventory.GetStackCount(slotIndex)` directly for the same clamped, ownership-verified count in a single call.
 
 
 
