@@ -126,3 +126,7 @@ Before configuring any modules, ensure your project meets these foundational req
 
 
 
+
+
+---
+*Copyright 2026 - Present © PixelDot2D - All Rights Reserved | Contact: PixelDot2D@gmail.com*
