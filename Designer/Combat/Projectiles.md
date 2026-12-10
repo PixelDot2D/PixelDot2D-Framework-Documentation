@@ -38,6 +38,7 @@ The macro generates three empty folders for your weapon stages: `Aim`, `Gate`, a
 3. Expand the generated **Weapons** folder and select your weapon asset. Drag the newly created `Aim`, `Gate`, and `VT` assets into their slots (the **Execution** slot is already pre-wired).
 4. Select **Multi_Weapon** in the same folder. Your weapon is already hooked up here. The Weapon Manager uses `Multi_Weapon` to build attacks, allowing a single trigger to fire multiple mixed executions (projectiles, hitscans, and hitboxes) simultaneously.
 
+---
 ## Step 3: Configure Projectile States
 
 Expand the **Execution** folder to find `States`, `Sequencer`, and `Movements`. By default, `Projectile_Movement_State` is already created inside `States`.
@@ -46,6 +47,7 @@ To add optional **Sleep** or **Formation** states, open the Creation Hub and nav
 
 <img width="1140" height="776" alt="image" src="https://github.com/user-attachments/assets/ba5d8b81-428d-4d5d-ba3a-bbfc427292d5" />
 
+---
 ### Sleep State
 
 <img width="862" height="390" alt="image" src="https://github.com/user-attachments/assets/66526d37-f4fb-421c-847a-3665a38c9bc6" />
@@ -54,6 +56,7 @@ To add optional **Sleep** or **Formation** states, open the Creation Hub and nav
 - **First Projectile Sleeps:** When firing multiple shots, determines whether the first shot waits or launches immediately.
 - **Take Index Into Account:** When disabled, all shots sleep for the exact **Duration**. When enabled, each shot sleeps for `Duration * ShotIndex` (creating a staggered wave).
 
+---
 ### Formation State
 
 <img width="862" height="691" alt="image" src="https://github.com/user-attachments/assets/7722d284-1144-4280-a6a2-b19b7a565884" />
@@ -69,9 +72,17 @@ To add optional **Sleep** or **Formation** states, open the Creation Hub and nav
 
 ### Movement State & Sequencer
 
-Select `Projectile_Movement_State` inside **Execution -> States**. Here you can configure **Duration**, **Disable When Off Screen**, and **Movement Pattern** (already pre-wired).
+Select `Projectile_Movement_State` inside **Execution -> States**. This state drives the projectile's active lifetime and delegates pathing to the assigned **Movement Pattern**.
 
+<img width="823" height="400" alt="image" src="https://github.com/user-attachments/assets/f910f3a1-0c3a-4ec7-b310-af94df19cf9b" />
+
+- **Duration:** How long the movement state remains active before the projectile expires and returns to the pool.
+- **Disable When Off Screen:** Automatically disables and pools the projectile once its entire sprite leaves the camera's view. It checks all four corners of the sprite's world bounds rather than just its center point—so if even the tail end of a large projectile is still visible on screen, it stays alive until it has completely cleared the frame. *(Requires an **Orthographic** camera).*
+- **Movement Pattern:** The `Projectile_Sequence` asset that defines the projectile's movement steps, animations, and recursive weapon triggers (automatically pre-wired when using Bulk Creation).
+
+---
 Click **Movement Pattern** to ping and open `Projectile_Sequence` inside the `Sequencer` folder, then click **+** to add sequence steps:
+
 
 <img width="853" height="1102" alt="image" src="https://github.com/user-attachments/assets/ff283afc-8581-4594-8676-9541f2a4422e" />
 
