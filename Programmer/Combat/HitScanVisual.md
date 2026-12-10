@@ -33,6 +33,13 @@ Extend the framework's built-in 3-tier triad (`Base_SO_HitScanVisual`, `Base_Dat
 
 When implementing Option 1 outside the framework's `Base_State` hierarchy, your visual class is a standalone `MonoBehaviour` (or pooled object) rather than a `Base_State` subclass. Because `UnwrapData<TData>(...)` is a `protected` helper exclusive to `Base_State`, extract your serialized payload directly via `data.GetData() as Data_HitScanVisual_Custom` inside your visual's `Init(...)` method.
 
+
+
+> [!TIP]
+> **Creation Hub Auto-Discovery:** Keeping `GameStatics.M_HITSCAN_PATH` and `Enum_GameIndexOrders.HitScanVisual_Data_Index` inside `[CreateAssetMenu]` automatically registers your custom hitscan visual asset with the **Advanced Creation Hub** (`Ctrl + E`).
+
+
+
 ```csharp
 using PixelDot2D.Combat.Enums;
 using PixelDot2D.Combat.Visuals;
