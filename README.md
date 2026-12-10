@@ -98,8 +98,6 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Weapons - Aiming](Programmer/Combat/WeaponsAiming.md)
   * [Weapons - Gates](Programmer/Combat/WeaponsGates.md)
   * [Weapons - Execution](Programmer/Combat/WeaponsExecution.md)
-  * [Combat Sequencer](Programmer/Combat/CombatSequencer.md)
-  * [Example Template](Programmer/Combat/ExampleTemplate.md)
 * **Modular Character**
   * [Summary](Programmer/ModularCharacter/Summary.md)
   * [ModularCharacterController](Programmer/ModularCharacter/ModularCharacterController.md)
