@@ -30,7 +30,7 @@ To avoid reflection and keep runtime lookups instant, the virtual transform pipe
 > [!TIP]
 > **Editor Gizmo Best Practice:** Use `FixedUpdate` for your core update logic, and wrap debug drawing calls inside `#if UNITY_EDITOR` to visualize the virtual transform's position and finalized angles in the Scene view (as shown in the template below). Inspecting the framework's built-in virtual transform classes is also recommended for additional Gizmo drawing examples.
 
-
+---
 ### Step 1: Register the Enum Entry
 
 Open `Enum_WeaponizedModuleVirtualTransformType.cs` and add an entry for your custom virtual transform:
@@ -43,6 +43,7 @@ public enum Enum_WeaponizedModuleVirtualTransformType
 }
 ```
 
+---
 ### Step 2: Implement the `SO_`, `Data_`, and `State_` Classes
 
 Create your custom virtual transform using the three-part `SO_` / `Data_` / `State_` pattern. Keeping `GameStatics.M_WEAPONIZED_MODULE_VIRTUAL_TRANSFORM_TYPE_PATH` and `Enum_GameIndexOrders.Weaponized_VirtualTransform_Index` in `[CreateAssetMenu]` automatically registers your asset with the **Advanced Creation Hub** (`Ctrl + E`).
@@ -55,6 +56,8 @@ Create your custom virtual transform using the three-part `SO_` / `Data_` / `Sta
 > * **`CancelAllCurrentTasks()`:** Acts as a soft reset when execution is interrupted (e.g., resetting an active rotation sweep back to its baseline).
 > * **`GetFinalizedAngle()` & `GetPosition()`:** Combine your spatial offsets with `m_Owner.GetVirtualTransformPosition()`, `m_Owner.GetVirtualTransformRotation()`, and `m_Owner.GetAimingAngleManipulation()`, using `GetFacingRelativeAngle(...)` and `.ClampAngle()` to keep angles normalized.
 > * **Editor Gizmos (`#if UNITY_EDITOR`):** Use `Helper.DrawDebugCircle(...)`, `Helper.DrawDebugArrow(...)`, and `m_Owner.GetAimingAngleManipulationForEditorOnly()` inside `FixedUpdate` to preview both baseline and aim-manipulated vectors in the Scene view without triggering runtime execution logic.
+
+---
 
 ```csharp
 using PixelDot2D.Combat.Enums;
