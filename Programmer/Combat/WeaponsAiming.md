@@ -29,6 +29,7 @@ To avoid reflection and keep runtime lookups instant, the aiming pipeline relies
 > [!TIP]
 > **Editor Gizmo Best Practice:** Keep `GetAngleForEditorViewing()` completely free of state mutations so Gizmo rendering in `WeaponsVirtualTransform` never alters runtime behavior. Inspecting the framework's built-in aiming classes is also recommended for additional pattern and spread examples.
 
+---
 
 ### Step 1: Register the Enum Entry
 
@@ -42,6 +43,7 @@ public enum Enum_WeaponizedModuleAimingType
 }
 ```
 
+---
 ### Step 2: Implement the `SO_`, `Data_`, and `State_` Classes
 
 Create your custom aiming module using the three-part `SO_` / `Data_` / `State_` pattern. Keeping `GameStatics.M_WEAPONIZED_MODULE_AIMING_TYPE_PATH` and `Enum_GameIndexOrders.Weaponized_Aiming_Index` in `[CreateAssetMenu]` automatically registers your asset with the **Advanced Creation Hub** (`Ctrl + E`).
@@ -53,6 +55,10 @@ Create your custom aiming module using the three-part `SO_` / `Data_` / `State_`
 > * **`Exit()` vs. `Destroy()`:** `Exit` runs when the aiming module is parked during a weapon rebuild; `Destroy` runs when the hosting entity's `OnDestroy()` is called for final reference cleanup.
 > * **`CancelAllCurrentTasks()`:** Acts as a soft reset when execution is interrupted (e.g., resetting `_currentAngle` back to `_data.m_StartAngle`).
 > * **`GetAngleForEditorViewing()` vs. `GetAngleManipulation()`:** Return a read-only preview angle from `GetAngleForEditorViewing()` for Scene view Gizmo rendering without advancing indices or timers, and perform any step/sequence state progression inside `GetAngleManipulation()` when a shot actually fires.
+
+
+---
+
 
 ```csharp
 using PixelDot2D.Combat.Enums;
