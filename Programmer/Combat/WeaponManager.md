@@ -166,3 +166,136 @@ public void GetGateContextLongDescription(List<string> results);
 
 ---
 
+
+
+
+
+## Minimal Setup & Loadout Testing Example
+
+The example below includes all required `using` directives and works out of the box when copied and pasted into a new C# script. It provides a minimal setup for testing new weapon loadouts without writing extra code—allowing you to swap or stack any `SO_MultiWeaponizedModule_BluePrint` in Play Mode and tweak offsets, fire rates, or module values live in the Inspector.
+
+> [!IMPORTANT]
+> Ensure the required **Combat Managers** are present in your scene before running this script (`PixelDot2D -> Combat -> Prefabs -> Combat Managers`).
+
+```csharp
+using PixelDot2D.Combat;
+using PixelDot2D.Combat.Interfaces;
+using PixelDot2D.Combat.Weapons;
+using PixelDot2D.Combat.Weapons.Modules;
+using PixelDot2D.Core.Enums;
+using UnityEngine;
+
+public class DocumentationExample : MonoBehaviour, IWeaponizable
+{
+    #region Fields
+    [SerializeField] private SO_MultiWeaponizedModule_BluePrint _blueprint = null;
+    [SerializeField] private bool _shouldFire = false;
+    [SerializeField] private GameObject _optionalTarget = null;
+    [SerializeField] private Enum_SideScrollerFacingDirection _sideScrollerFacingDirection = Enum_SideScrollerFacingDirection.Right;
+
+    [Header("Hot-Swapping")]
+    [SerializeField] private bool _updateWeapon = false;
+    [SerializeField] private bool _addOnToWeapon = false;
+
+    private WeaponManager _manager;
+    #endregion
+
+    #region MonoBehaviour
+    //=========================================================================
+    private void Awake()
+    {
+        _manager = new();
+        _manager.Init(this, transform);
+
+        if (_blueprint != null)
+        {
+            _manager.CreateWeapons(_blueprint);
+        }
+    }
+    //=========================================================================
+    private void FixedUpdate()
+    {
+        _manager.FixedUpdate(Time.deltaTime, _shouldFire);
+
+        StackWeapons();
+        ReCreateWeapons();
+    }
+    //=========================================================================
+    private void OnDestroy()
+    {
+        _manager?.Destroy();
+    }
+    #endregion
+
+    #region Non-MonoBehaviour
+    //=========================================================================
+    private void ReCreateWeapons()
+    {
+        if (!_updateWeapon)
+        {
+            return;
+        }
+
+        _updateWeapon = false;
+
+        if (_blueprint == null)
+        {
+            return;
+        }
+
+        _manager.CreateWeapons(_blueprint);
+    }
+    //=========================================================================
+    private void StackWeapons()
+    {
+        if (!_addOnToWeapon)
+        {
+            return;
+        }
+
+        _addOnToWeapon = false;
+
+        if (_blueprint == null)
+        {
+            return;
+        }
+
+        _manager.AddWeapons(_blueprint);
+    }
+    //=========================================================================
+    public Enum_SideScrollerFacingDirection IWeaponizable_GetFacingDirection()
+    {
+        return _sideScrollerFacingDirection;
+    }
+    //=========================================================================
+    public DamageData IWeaponizable_GetDamage(DamageData damageData)
+    {
+        return damageData;
+    }
+    //=========================================================================
+    public void IWeaponizable_OnSuccessfulDamageDone(DamageReport damageReport)
+    {
+    }
+    //=========================================================================
+    public int IWeaponizable_GetObstacleLayers()
+    {
+        return 0;
+    }
+    //=========================================================================
+    public int IWeaponizable_GetValidTargetLayers()
+    {
+        return 0;
+    }
+    //=========================================================================
+    public (bool isValidCoordinates, Vector2 coordinates) IWeaponizable_GetTargetCoordinates()
+    {
+        if (_optionalTarget == null)
+        {
+            return (false, Vector2.zero);
+        }
+
+        return (true, _optionalTarget.transform.position);
+    }
+    #endregion
+}
+```
