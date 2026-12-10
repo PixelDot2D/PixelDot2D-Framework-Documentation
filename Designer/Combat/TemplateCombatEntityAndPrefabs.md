@@ -51,6 +51,8 @@ To generate the assets assigned to the entity's **Movement Patterns** field, use
 
 Each outer index in `Combat_Sequence` represents a phase or step in the entity's behavior:
 
+<img width="865" height="781" alt="image" src="https://github.com/user-attachments/assets/4ad83c59-0490-4e05-a4b2-50f4f7211156" />
+
 - **Index Name:** Designer-facing label to keep phases organized in the Inspector.
 - **Animation:** The animation clip played during this outer index.
 - **Movement Data:** An array of Core `RB2DMovement` assets played sequentially during this phase.
@@ -59,7 +61,6 @@ Each outer index in `Combat_Sequence` represents a phase or step in the entity's
 
 You can add as many movement steps inside each inner array and as many outer phases as needed—they always execute sequentially in order with no cap on array length.
 
-<img width="865" height="781" alt="image" src="https://github.com/user-attachments/assets/4ad83c59-0490-4e05-a4b2-50f4f7211156" />
 
 
 ## C# Wiring & Combat Interfaces
