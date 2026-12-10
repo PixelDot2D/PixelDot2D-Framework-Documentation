@@ -163,3 +163,190 @@ public void UpdateWeapon(Base_SO_WeaponizedModule_Execution newExecution);
 
 
 
+## Minimal Setup & Runtime Hot-Swapping Example
+
+The example below includes all required `using` directives and works out of the box when copied and pasted into a new C# script. It is designed to be lightweight and easy to use—ideal for quickly testing and prototyping individual weapon parts in isolation. Attach it to a `GameObject`, assign a baseline `SO_WeaponizedModule_BluePrint` in the Inspector, and toggle the hot-swap booleans during Play Mode to swap individual cogs at runtime.
+
+> [!IMPORTANT]
+> Ensure the required **Combat Managers** are present in your scene before running this script (`PixelDot2D -> Combat -> Prefabs -> Combat Managers`).
+
+
+```csharp
+using PixelDot2D.Combat;
+using PixelDot2D.Combat.Interfaces;
+using PixelDot2D.Combat.Weapons.Aiming;
+using PixelDot2D.Combat.Weapons.Execution;
+using PixelDot2D.Combat.Weapons.ExecutionGate;
+using PixelDot2D.Combat.Weapons.Modules;
+using PixelDot2D.Combat.Weapons.VirtualTransform;
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.Extensions;
+using PixelDot2D.Core.Interfaces;
+using UnityEngine;
+
+public class DocumentationExample : MonoBehaviour, IVirtualTransform, IWeaponizable
+{
+    #region Fields
+    [Header("Cannot be null, starting baseline.")]
+    [SerializeField] private SO_WeaponizedModule_BluePrint _blueprint = null;
+    [SerializeField] private bool _shouldFire = false;
+    [SerializeField] private GameObject _optionalTarget = null;
+    [SerializeField] private Enum_SideScrollerFacingDirection _facingDirection = Enum_SideScrollerFacingDirection.Right;
+
+    [Header("Hot-Swapping")]
+    [SerializeField] private bool _swapVirtualTransform = false;
+    [SerializeField] private Base_SO_WeaponizedModule_VirtualTransform _weaponizedModuleVirtualTransform = null;
+    [SerializeField] private bool _swapAiming = false;
+    [SerializeField] private Base_SO_WeaponizedModule_Aiming _weaponizedModuleAiming = null;
+    [SerializeField] private bool _swapGate = false;
+    [SerializeField] private Base_SO_WeaponizedModule_ExecutionGate _weaponizedModuleExecutionGate = null;
+    [SerializeField] private bool _swapExecution = false;
+    [SerializeField] private Base_SO_WeaponizedModule_Execution _weaponizedModuleExecution = null;
+
+    private WeaponizedModule _weaponizedModule;
+    #endregion
+
+    #region MonoBehaviour
+    //=========================================================================
+    private void Awake()
+    {
+        _weaponizedModule = new();
+        _weaponizedModule.Init(this, this);
+        _weaponizedModule.UpdateWeapon(_blueprint);
+    }
+    //=========================================================================
+    private void FixedUpdate()
+    {
+        _weaponizedModule.FixedUpdate(Time.deltaTime, _shouldFire);
+
+        SwapVT();
+        SwapAim();
+        SwapGate();
+        SwapExecution();
+    }
+    //=========================================================================
+    private void OnDestroy()
+    {
+        _weaponizedModule?.Destroy();
+    }
+    #endregion
+
+    #region Non-MonoBehaviour
+    //=========================================================================
+    private void SwapAim()
+    {
+        if (!_swapAiming)
+        {
+            return;
+        }
+
+        _swapAiming = false;
+
+        if (_weaponizedModuleAiming == null)
+        {
+            return;
+        }
+
+        _weaponizedModule.UpdateWeapon(_weaponizedModuleAiming);
+    }
+    //=========================================================================
+    private void SwapVT()
+    {
+        if (!_swapVirtualTransform)
+        {
+            return;
+        }
+
+        _swapVirtualTransform = false;
+
+        if (_weaponizedModuleVirtualTransform == null)
+        {
+            return;
+        }
+
+        _weaponizedModule.UpdateWeapon(_weaponizedModuleVirtualTransform);
+    }
+    //=========================================================================
+    private void SwapGate()
+    {
+        if (!_swapGate)
+        {
+            return;
+        }
+
+        _swapGate = false;
+
+        if (_weaponizedModuleExecutionGate == null)
+        {
+            return;
+        }
+
+        _weaponizedModule.UpdateWeapon(_weaponizedModuleExecutionGate);
+    }
+    //=========================================================================
+    private void SwapExecution()
+    {
+        if (!_swapExecution)
+        {
+            return;
+        }
+
+        _swapExecution = false;
+
+        if (_weaponizedModuleExecution == null)
+        {
+            return;
+        }
+
+        _weaponizedModule.UpdateWeapon(_weaponizedModuleExecution);
+    }
+    //=========================================================================
+    public float IVirtualTransform_GetRotation()
+    {
+        return transform.GetLocalRotation2D();
+    }
+    //=========================================================================
+    public Vector2 IVirtualTransform_GetWorldPosition()
+    {
+        return transform.position;
+    }
+    //=========================================================================
+    public Enum_SideScrollerFacingDirection IWeaponizable_GetFacingDirection()
+    {
+        return _facingDirection;
+    }
+    //=========================================================================
+    public DamageData IWeaponizable_GetDamage(DamageData damageData)
+    {
+        return damageData;
+    }
+    //=========================================================================
+    public void IWeaponizable_OnSuccessfulDamageDone(DamageReport damageReport)
+    {
+    }
+    //=========================================================================
+    public int IWeaponizable_GetObstacleLayers()
+    {
+        return 0;
+    }
+    //=========================================================================
+    public int IWeaponizable_GetValidTargetLayers()
+    {
+        return 0;
+    }
+    //=========================================================================
+    public (bool isValidCoordinates, Vector2 coordinates) IWeaponizable_GetTargetCoordinates()
+    {
+        if (_optionalTarget == null)
+        {
+            return (false, Vector2.zero);
+        }
+
+        return (true, _optionalTarget.transform.position);
+    }
+    #endregion
+}
+```
+
+
+
