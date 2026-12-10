@@ -83,7 +83,7 @@ public class SO_HitScanVisual_Custom : Base_SO_HitScanVisual
 public class Data_HitScanVisual_Custom : Base_Data_HitScanVisual
 {
     #region Fields
-    [SerializeField] private float _fadeDuration = 0.15f;
+    [SerializeField] private float _fadeDuration;
     #endregion
 
     #region Accessors
@@ -94,6 +94,7 @@ public class Data_HitScanVisual_Custom : Base_Data_HitScanVisual
     //=========================================================================
     public Data_HitScanVisual_Custom() : base()
     {
+        _fadeDuration = 0.15f;
     }
     #endregion
 }
@@ -146,5 +147,6 @@ public class CustomHitScanVisual : MonoBehaviour
     }
     #endregion
 }
+
 ```
 
