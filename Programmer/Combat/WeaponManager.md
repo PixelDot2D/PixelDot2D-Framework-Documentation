@@ -19,6 +19,17 @@ It consolidates multiple active weapons, overlapping weapon stacks, and unified 
 | Standard loadouts, multi-weapon stacking, swapping whole blueprints | **`WeaponManager`** |
 | Rogue-lite part upgrades, procedural weapons, or hot-swapping single cogs (e.g., swapping bullets for a laser mid-run) | **`WeaponizedModule`** *(see [WeaponizedModule](WeaponizedModule.md))* |
 
+
+
+---
+
+> [!IMPORTANT]
+> **Manual Cache Cleanup:** To keep hit detection and target validation fast at runtime, the combat system globally caches evaluated `IDamageable` targets and invalid-layer colliders across all weapon instances. If your game destroys scene objects (such as non-pooled destructibles) or performs level transitions, stale references will linger in memory until purged. Call `Base_State_WeaponizedModule_Execution.CleanCacheOfNulls()` (or `WeaponizedModule.CleanCacheOfNulls()`) **once** during scene transitions to clear destroyed references and reclaim memory across all combat systems.
+
+---
+
+
+
 ## Core Public API
 
 This section covers the primary top-level public API for `WeaponManager`. For the complete method surface and detailed architectural notes, inspect `WeaponManager.cs` and its inline XML documentation directly.
