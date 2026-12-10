@@ -23,3 +23,146 @@ It consolidates multiple active weapons, overlapping weapon stacks, and unified 
 
 This section covers the primary top-level public API for `WeaponManager`. For the complete method surface and detailed architectural notes, inspect `WeaponManager.cs` and its inline XML documentation directly.
 
+
+
+
+
+### Initialization & Loadout Management
+
+---
+```csharp
+public void Init(IWeaponizable source, Transform firePoint, int preWarmSize = _MIN_PRE_WARM_SIZE);
+```
+> Initializes the manager with its owning `IWeaponizable` source and a Unity `Transform` firepoint (automatically handling `IVirtualTransform` resolution internally). Pre-warms the internal `WeaponizedModule` pool to `preWarmSize` to prevent runtime allocations when equipping weapons.
+
+---
+```csharp
+public void CreateWeapons(SO_MultiWeaponizedModule_BluePrint weapons); // (2 Overloads)
+public void CreateWeapons(params SO_WeaponizedModule_BluePrint[] weapons);
+```
+> Fully disarms all currently active weapons and replaces the loadout with the provided blueprint(s). Internally, `WeaponManager` maintains a reusable pool with a high-water mark—shrinking a loadout simply moves the active count cursor without destroying existing `WeaponizedModule` instances, expanding the pool only when a new loadout exceeds its previous peak size.
+
+---
+```csharp
+public void AddWeapons(SO_MultiWeaponizedModule_BluePrint weapons); // (2 Overloads)
+public void AddWeapons(params SO_WeaponizedModule_BluePrint[] weapons);
+```
+> Stacks additional weapon blueprint(s) onto the **existing** active loadout without replacing it (such as adding an extra laser attachment to an already-equipped gun). Cancels active weapon tasks before appending the new blueprints to the active pool.
+
+---
+
+
+
+
+
+
+
+
+
+
+
+### Simulation & Execution
+
+---
+```csharp
+public bool FixedUpdate(float deltaTime, bool shouldTryExecute, float timeScale = 1.0f);
+```
+> Advances the temporal progression for all active weapons in the loadout. Even when `shouldTryExecute` is `false`, internal weapon systems (such as cooldown gates and aiming) continue updating normally.
+
+---
+```csharp
+public bool TryExecute();
+```
+> Manually requests an execution attempt across all active weapons in the loadout. Decoupled from `FixedUpdate` so external drivers can trigger firing intent on command.
+
+---
+
+---
+```csharp
+public bool ExecuteFirst();
+```
+> Iterates sequentially through all active weapons in the loadout and fires the first one whose gate permits execution. Returns `true` as soon as a weapon executes; otherwise returns `false`. Useful for priority-ordered attack chains where earlier slots act as primary attacks and later slots act as fallbacks while on cooldown.
+>
+> > [!TIP]
+> > **Sequential Combo / Round-Robin Pattern:** If your weapons use single-shot payloads (such as projectiles or hitscans) that complete in one frame and you omit `FixedUpdate` cooldown ticks, you can step through every weapon in order like a combo chain: call `ExecuteFirst()`, and if it returns `false` (all gates exhausted), call `ResetWeaponGates()` followed by `ExecuteFirst()` to loop back to the first weapon.
+
+---
+
+```csharp
+public bool ExecuteRandom();
+```
+> Attempts to fire a random weapon from the active loadout. If the chosen weapon fails to execute (such as being on cooldown), its index is shuffled out of the active candidate pool via an in-place Fisher-Yates swap so every remaining weapon is tried at most once with zero GC allocations. Returns `true` if any weapon executes; otherwise returns `false`.
+>
+> > [!TIP]
+> > **Shuffle-Bag Pattern (Random Without Replacement):** Just like `ExecuteFirst()`, omitting `FixedUpdate` cooldown ticks on single-shot weapons turns `ExecuteRandom()` into a zero-allocation shuffle bag. Each call fires a random unspent weapon until every weapon in the loadout has fired once (`false`), at which point you can call `ResetWeaponGates()` followed by `ExecuteRandom()` to start a fresh cycle.
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Lifecycle & State Control
+
+---
+```csharp
+public void Disarm();
+```
+> Disarms every active weapon in the loadout and resets the active weapon count to `0` while keeping the pre-warmed internal module pool intact for future `CreateWeapons` calls.
+
+---
+```csharp
+public void CancelAllWeaponTasks();
+```
+> Performs a soft reset across all active weapons by invoking `CancelAllCurrentTasks()` on each module, halting active sequences (such as multi-fire bursts) and resetting internal timers without disarming the loadout.
+
+---
+```csharp
+public void ResetWeaponGates();
+```
+> Invokes `ResetGate()` across every active weapon in the loadout (such as clearing cooldowns or refilling ammunition).
+
+---
+```csharp
+public void Destroy();
+```
+> Performs final lifecycle cleanup when the owning source object is destroyed, calling `Destroy()` on all pooled `WeaponizedModule` instances and clearing internal references.
+
+---
+
+
+
+
+
+### Diagnostics & UI Metrics
+
+---
+```csharp
+public string GetGateContextShortDescription(int index); // (2 Overloads)
+public void GetGateContextShortDescription(List<string> results);
+```
+> Retrieves concise string snapshots of active execution gate metrics (such as remaining ammo or cooldown) either for a specific weapon `index` (clamped safely to the active weapon count) or across all active weapons into a pre-allocated `List<string>` (zero-allocation).
+
+---
+```csharp
+public string GetGateContextLongDescription(int index); // (2 Overloads)
+public void GetGateContextLongDescription(List<string> results);
+```
+> Retrieves detailed, labeled string snapshots of active execution gate metrics either for a specific weapon `index` (clamped safely to the active weapon count) or across all active weapons into a pre-allocated `List<string>` (zero-allocation).
+>
+> > [!NOTE]
+> > Because `WeaponManager` can stack anywhere from `0` to `N` weapons simultaneously, reading individual gate strings by index is best suited for dynamic HUDs that inspect specific sub-weapons (such as tracking ammo on slot `0` and an auxiliary cooldown on slot `1`). If your stacked loadout represents a single cohesive weapon to the player, authoring custom UI descriptions directly in your game layer is often cleaner and entirely supported.
+
+---
+
