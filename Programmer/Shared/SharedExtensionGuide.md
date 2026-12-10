@@ -344,11 +344,13 @@ public class State_Shared_ModularExecution_CustomSharedExecution : Base_State_Mo
     //=========================================================================
     public override void ReEnter()
     {
+        _weapon.ResetWeaponGates();
         _currentTime = _PARKED;
     }
     //=========================================================================
     public override void Reset()
     {
+        _weapon.ResetWeaponGates();
     }
     //=========================================================================
     public override void OnRecycle()
@@ -415,10 +417,12 @@ public class State_Shared_ModularExecution_CustomSharedExecution : Base_State_Mo
     //=========================================================================
     public override void Exit()
     {
+        _weapon.CancelAllWeaponTasks();
     }
     //=========================================================================
     public override void Destroy()
     {
+        _weapon?.Destroy();
     }
     //=========================================================================
     public override void Update(float deltaTime, float timeScale = 1)
