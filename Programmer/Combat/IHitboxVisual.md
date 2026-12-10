@@ -60,7 +60,7 @@ When implementing Option 1 outside the framework's `Base_State` hierarchy, your 
 * **Position & Rotation Tracking:** `State_WeaponizedModule_Execution_HitBox` implements `IVirtualTransform`, allowing your visual to query `_hitBox.IVirtualTransform_GetWorldPosition()` and `_hitBox.IVirtualTransform_GetRotation()` in its own update loop until `IHitboxVisual_OnHitboxEnded()` is called.
 
 > [!TIP]
-> **Creation Hub Auto-Discovery:** Keeping `GameStatics.M_HIT_BOX_PATH` and `Enum_GameIndexOrders.HitBoxVisual_Data_Index` inside `[CreateAssetMenu]` automatically registers your custom hitscan visual asset with the **Advanced Creation Hub** (`Ctrl + E`).
+> **Creation Hub Auto-Discovery:** Keeping `GameStatics.M_HIT_BOX_PATH` and `Enum_GameIndexOrders.HitBoxVisual_Data_Index` inside `[CreateAssetMenu]` automatically registers your custom hitbox visual asset with the **Advanced Creation Hub** (`Ctrl + E`).
 
 
 ```csharp
