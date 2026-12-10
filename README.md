@@ -91,7 +91,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [ComponentCache](Programmer/Core/ComponentCache.md)
 * **Combat**
   * [Summary](Programmer/Combat/Summary.md)
-  * [Weapon Manager vs WeaponizedModule](Programmer/Combat/WeaponManagerVsWeaponizedModule.md)
+  * [WeaponizedModule](Programmer/Combat/WeaponizedModule.md)
   * [Weapons - Virtual Transform](Programmer/Combat/WeaponsVirtualTransform.md)
   * [Weapons - Aiming](Programmer/Combat/WeaponsAiming.md)
   * [Weapons - Gates](Programmer/Combat/WeaponsGates.md)
