@@ -159,7 +159,7 @@ public class State_WeaponizedModule_VirtualTransform_CustomVT : Base_State_Weapo
         //Automatically adds the offset from the data.
         Vector2 currentVTPosiiton = GetVirtualTransformPosition(_data);
 
-        return startPosition + currentVTPosition;
+        return startPosition + currentVTPosiiton;
     }
     //=========================================================================
     public override float GetFinalizedAngle()
