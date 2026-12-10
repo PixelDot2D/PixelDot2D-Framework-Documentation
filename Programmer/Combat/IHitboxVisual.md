@@ -64,8 +64,9 @@ using PixelDot2D.Combat.Enums;
 using PixelDot2D.Combat.Interfaces;
 using PixelDot2D.Combat.Visuals;
 using PixelDot2D.Combat.Weapons.Execution;
-using PixelDot2D.Core.Extensions;
+using PixelDot2D.Core;
 using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.Extensions;
 using PixelDot2D.Core.Utility;
 using UnityEngine;
 
