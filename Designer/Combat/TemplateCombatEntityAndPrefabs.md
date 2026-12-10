@@ -38,6 +38,8 @@ To generate the assets assigned to the entity's **Movement Patterns** field, use
 
 <img width="1132" height="752" alt="image" src="https://github.com/user-attachments/assets/2fb14087-d34f-4998-b204-c6b221233298" />
 
+---
+
 ### Generated Folder Structure
 
 <img width="408" height="167" alt="image" src="https://github.com/user-attachments/assets/f8817fac-9939-48c2-b4f6-5e4dbc5a7572" />
@@ -47,6 +49,7 @@ To generate the assets assigned to the entity's **Movement Patterns** field, use
 
 <img width="1135" height="766" alt="image" src="https://github.com/user-attachments/assets/425a3da6-bdc6-4523-b994-ac8a46307aac" />
 
+---
 ### Combat_Sequence Fields
 
 Each outer index in `Combat_Sequence` represents a phase or step in the entity's behavior:
@@ -62,7 +65,7 @@ Each outer index in `Combat_Sequence` represents a phase or step in the entity's
 You can add as many movement steps inside each inner array and as many outer phases as needed—they always execute sequentially in order with no cap on array length.
 
 
-
+---
 ## C# Wiring & Combat Interfaces
 
 `CombatEntityTemplate.cs` demonstrates the minimal C# setup required to run `Sequence_CombatManager` and implement the two core combat interfaces: `IWeaponizable` (for entities that attack) and `IDamageable` (for entities that receive hits).
