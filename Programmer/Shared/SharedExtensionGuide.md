@@ -234,9 +234,12 @@ Notice how `CompleteCharacter` holds no domain logic of its own—it simply rout
 
 ## Cross-Assembly Extension Example
 
-Below is a complete custom modular passive execution (`SO_Shared_ModularExecution_CustomSharedExecution`) that bridges **ModularCharacter**, **Combat**, **Inventory**, and **Currency** inside a single state: whenever the character takes damage, it deducts gold, removes the first occupied item stack in the inventory, and fires a counter-attack weapon for a set duration.
+You can extend any sub-library module (`ModularCharacter`, `Combat`, `Items`, or future additions) using the framework's standard flyweight/factory pattern (`SO_` / `Data_` / `State_`) inside your project's `.asmdef`. Because your custom scripts live outside the core framework assemblies, they can bridge multiple domains together while the sub-libraries themselves remain completely decoupled.
 
-Because this extension uses the framework's standard flyweight/factory pattern (`SO_` / `Data_` / `State_`), you can place these scripts **outside** the core framework `.asmdef` folders just like any other custom extension—as long as you validate the character via `SharedAssemblyValidator`.
+The only extra requirement for cross-assembly extensions is that the hosting entity must satisfy the **Complete Character** contract and resolve through `SharedAssemblyValidator`.
+
+Below is a complete custom modular passive execution (`SO_Shared_ModularExecution_CustomSharedExecution`) demonstrating this pattern across **ModularCharacter**, **Combat**, **Inventory**, and **Currency**: whenever the character takes damage, it deducts gold, removes the first occupied item stack in the inventory, and fires a counter-attack weapon for a set duration.
+
 
 ### Key Integration Rules
 
