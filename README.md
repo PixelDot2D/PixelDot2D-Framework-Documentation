@@ -93,6 +93,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Summary](Programmer/Combat/Summary.md)
   * [WeaponizedModule](Programmer/Combat/WeaponizedModule.md)
   * [WeaponManager](Programmer/Combat/WeaponManager.md)
+  * [Sequence CombatManager](Programmer/Combat/Sequence_CombatManager.md)
   * [Weapons - Virtual Transform](Programmer/Combat/WeaponsVirtualTransform.md)
   * [Weapons - Aiming](Programmer/Combat/WeaponsAiming.md)
   * [Weapons - Gates](Programmer/Combat/WeaponsGates.md)
