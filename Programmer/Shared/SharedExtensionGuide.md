@@ -448,6 +448,8 @@ public class State_Shared_ModularExecution_CustomSharedExecution : Base_State_Mo
 
 
 
+> [!NOTE]
+> **Combined `using` Directives:** The `using` statements above include every namespace required across all three classes (`SO_`, `Data_`, and `State_`) so you can paste the entire block into a single file and compile immediately. If you split each class into its own `.cs` file, your IDE will safely clean up any unused directives per file.
 
 
 
