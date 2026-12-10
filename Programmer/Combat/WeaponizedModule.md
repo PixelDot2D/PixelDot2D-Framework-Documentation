@@ -2,7 +2,7 @@
 
 `WeaponizedModule` is the lowest-level runtime orchestrator in the **PixelDot2D Combat** sub-library. It drives the underlying execution pipeline for a single weapon instance—coordinating gates, aiming, virtual transforms, and execution payloads directly.
 
-Unlike `WeaponManager` (which abstracts multi-weapon stacking and lifecycle boilerplate), `WeaponizedModule` shifts wiring and lifecycle management onto your custom code in exchange for granular, per-part runtime control.
+Unlike [`WeaponManager`](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Programmer/Combat/WeaponManager.md) (which abstracts multi-weapon stacking and lifecycle boilerplate), `WeaponizedModule` shifts wiring and lifecycle management onto your custom code in exchange for granular, per-part runtime control.
 
 ## Primary Use Cases
 
