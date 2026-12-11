@@ -109,7 +109,7 @@ using UnityEngine;
 public class WindZoneExample : MonoBehaviour
 {
     #region Fields
-    [SerializeField] private Vector2 _windForce = new Vector2(15f, 0f);
+    [SerializeField] private Vector2 _windForce = new(15f, 0f);
 
     private ComponentCache<IWindAffectable> _windCache;
     #endregion
@@ -119,17 +119,14 @@ public class WindZoneExample : MonoBehaviour
     private void Awake()
     {
         _windCache = new();
-        _windCache.Init(Enum_EditorLayers.Actors, Enum_EditorLayers.Interactable);
+        _windCache.Init(Enum_EditorLayers.Player, Enum_EditorLayers.Interactable);
     }
     //=========================================================================
     private void OnTriggerStay2D(Collider2D other)
     {
         IWindAffectable target = _windCache.TryGetT(other.gameObject);
 
-        if (target != null)
-        {
-            target.ApplyWindForce(_windForce);
-        }
+        target?.ApplyWindForce(_windForce);
     }
     //=========================================================================
     private void OnDestroy()
@@ -152,6 +149,7 @@ public interface IWindAffectable
 {
     public void ApplyWindForce(Vector2 force);
 }
+
 
 
 ```
