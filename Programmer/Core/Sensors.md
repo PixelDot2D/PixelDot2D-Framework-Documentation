@@ -98,28 +98,31 @@ using UnityEngine;
 public class DocumentationExample : MonoBehaviour, IVirtualTransform
 {
     #region Fields
-    [SerializeField] private Base_SO_Sensor _sensorShape = null;
+    [SerializeField] private Base_SO_Sensor _groundSensorShape = null;
     [SerializeField] private bool _isGrounded = false;
 
-    private Base_State_Sensor _sensor;
+    private Base_State_Sensor _groundSensor;
     #endregion
 
     #region MonoBehaviour
     //=========================================================================
     private void Awake()
     {
-        _sensor = _sensorShape.CreateRuntimeInstance(this);
+        _groundSensor = _groundSensorShape.CreateRuntimeInstance(this);
     }
     //=========================================================================
     private void FixedUpdate()
     {
-        _isGrounded = _sensor.HasCollision();
+        _isGrounded = _groundSensor.HasCollision();
 
         if (_isGrounded)
         {
-            IDoor door = _sensor.TryGetType<IDoor>(Enum_EditorLayers.Interactable);
+            IMovingPlatform platform = _groundSensor.TryGetType<IMovingPlatform>(Enum_EditorLayers.MovingPlatform);
 
-            door?.Open();
+            if (platform != null)
+            {
+                Vector2 platformVelocity = platform.GetVelocity();
+            }
         }
     }
     //=========================================================================
@@ -139,9 +142,10 @@ public class DocumentationExample : MonoBehaviour, IVirtualTransform
     #endregion
 }
 
-public interface IDoor
+public interface IMovingPlatform
 {
-    public void Open();
+    public Vector2 GetVelocity();
 }
+
 ```
 
