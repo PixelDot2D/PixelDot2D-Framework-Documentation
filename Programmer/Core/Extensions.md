@@ -132,7 +132,7 @@ public static Vector2 GetClosestSnappingPointForOther(this Collider2D c, Collide
 
 ## Minimal Usage Example
 
-All framework extension methods live under the `PixelDot2D.Core.Extensions` namespace. Import the namespace at the top of your script to call them directly on standard Unity components and C# primitives:
+All framework extension methods live under the `PixelDot2D.Core.Extensions` namespace.
 
 ```csharp
 using PixelDot2D.Core.Extensions;
