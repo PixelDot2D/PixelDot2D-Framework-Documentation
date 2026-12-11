@@ -7,7 +7,7 @@ The system handles hardware hot-swapping automatically: whether a player uses a 
 ## Core Architecture
 
 * **Polling-Based Evaluation (`IsKeybindBeingUsed`):** Gameplay systems query `KeybindManager` directly using `(Enum_PlayerKeybinds, Enum_InputState)` (e.g., pressed this frame, held, or released this frame) rather than subscribing to fragmented input events.
-* **Explicit Hardware Registration:** All physical or virtual input sources (such as `InputSource_Keyboard` or `InputSource_Gamepad`) must be explicitly registered inside `KeybindManager.Init()`. Unregistered hardware sources are intentionally ignored.
+* **Explicit Hardware Registration:** `InputSource_Keyboard` and `InputSource_Gamepad` are pre-wired out of the box. Any custom physical or virtual input sources you create later must be explicitly registered inside `KeybindManager.Init()` in `KeybindManager.cs`—unregistered hardware sources are intentionally ignored.
 * **"No Magic" Explicit Mapping:** Keybind profiles are manually mapped in code rather than discovered via reflection. This eliminates runtime allocation overhead and prevents accidental cross-contamination between contexts (such as an in-game `Jump` bind unintentionally triggering a UI toggle).
 * **Built-In Save System Integration (`ISaveableAndLoadable`):** `KeybindManager` comes pre-wired with Core's binary persistence system out of the box so custom player keybinds can be saved and loaded automatically. If your project does not use Core's save system, you can safely remove `ISaveableAndLoadable` and its interface methods from `KeybindManager` and `Base_InputSource`.
 
