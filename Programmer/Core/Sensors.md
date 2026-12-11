@@ -117,7 +117,7 @@ public class DocumentationExample : MonoBehaviour, IVirtualTransform
 
         if (_isGrounded)
         {
-            IMovingPlatform platform = _groundSensor.TryGetType<IMovingPlatform>(Enum_EditorLayers.MovingPlatform);
+            IMovingPlatform platform = _groundSensor.TryGetType<IMovingPlatform>(Enum_EditorLayers.Interactable);
 
             if (platform != null)
             {
