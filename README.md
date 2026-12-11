@@ -99,6 +99,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Weapons - Execution](Programmer/Combat/WeaponsExecution.md)
   * [IHitboxVisual](Programmer/Combat/IHitboxVisual.md)
   * [HitScanVisual](Programmer/Combat/HitScanVisual.md)
+  * [Projectile (IProjectileHook)](Programmer/Combat/Projectile.md)
 * **Modular Character**
   * [Summary](Programmer/ModularCharacter/Summary.md)
   * [ModularCharacterController](Programmer/ModularCharacter/ModularCharacterController.md)
