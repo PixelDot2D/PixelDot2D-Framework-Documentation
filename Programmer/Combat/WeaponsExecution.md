@@ -97,7 +97,7 @@ public class SO_WeaponizedModule_Execution_CustomExecution : Base_SO_WeaponizedM
 }
 
 [System.Serializable]
-public class Data_WeaponizedModule_Execution_CustomExecution : Base_Data_State
+public class Data_WeaponizedModule_Execution_CustomExecution : Base_Data_WeaponizedModule_Execution
 {
     #region nonMonoBehaviour
     //=========================================================================
