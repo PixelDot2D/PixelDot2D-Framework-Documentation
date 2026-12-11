@@ -24,6 +24,8 @@ Select your newly created Animation asset in the Project window to configure its
 - **Duration Per Sprite:** The base time (in seconds) each sprite frame stays visible before advancing to the next sprite.
 - **Min Duration Variation:** The minimum random time offset (in seconds) applied to **Duration Per Sprite**. Use a negative value to allow frames to play slightly faster than the base duration.
 - **Max Duration Variation:** The maximum random time offset (in seconds) applied to **Duration Per Sprite**.
+- **Sprites:** The array of sprites (`1` to `n`) played sequentially (`0` to `n - 1`) during this animation. A size of `1` is valid for single-frame animations.
+
 
 > **Tip — Preventing Synchronized Animations:** On each frame, a random value between **Min Duration Variation** and **Max Duration Variation** is added to **Duration Per Sprite**. For example, if **Duration Per Sprite** is `1.0`, **Min** is `-0.1`, and **Max** is `0.1`, each sprite displays for a random duration between `0.9` and `1.1` seconds. This prevents multiple instances sharing the same asset (such as torches, foliage, or crowds of enemies) from animating in exact lockstep.
 
