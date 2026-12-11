@@ -72,6 +72,7 @@ A typical rebinding setup splits the responsibility across two small scripts:
 Attach this to your Settings or Controls menu to start a rebind request or restore default bindings:
 
 ```csharp
+
 using PixelDot2D.Core.Enums;
 using PixelDot2D.Core.InputSource;
 using UnityEngine;
@@ -136,6 +137,7 @@ public class KeybindRebindMenu : MonoBehaviour
 Attach this to your "Press any key..." UI prompt object. It stays disabled until `Init(...)` is called, listens for the next input via `ChangeKeybind`, and hides itself once the binding succeeds:
 
 ```csharp
+
 using PixelDot2D.Core.Enums;
 using PixelDot2D.Core.InputSource;
 using UnityEngine;
@@ -184,7 +186,9 @@ public class KeybindListener : MonoBehaviour
     }
     #endregion
 }
+
 ```
+
 ### Helper Methods Reference
 
 - **`ChangeKeybind(Enum_PlayerKeybinds)`:** Listens for the next key or gamepad button press and assigns it to the specified action, returning `true` on the frame a new bind is captured.
