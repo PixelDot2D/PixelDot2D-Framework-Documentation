@@ -86,7 +86,7 @@ public abstract T TryGetType<T>(int layerMask) where T : class;
 
 ## Minimal Setup
 
-Assign any built-in `Base_SO_Sensor` asset (Line, Box, Circle, or Capsule) in the Inspector, implement `IVirtualTransform` on the host component, and initialize the runtime sensor via `CreateRuntimeInstance(this)`. See the [Sensors Designer Documentation](../../Designer/Core/Sensors.md) for instructions on creating sensor assets and configuring their Inspector variables.
+Assign any built-in `Base_SO_Sensor` asset (Line, Box, Circle, or Capsule) in the Inspector, implement `IVirtualTransform` on the host component, and initialize the runtime sensor via `CreateRuntimeInstance(this)`. See the [Sensors Designer Documentation](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Designer/Core/Sensor.md) for instructions on creating sensor assets and configuring their Inspector variables.
 
 ```csharp
 using PixelDot2D.Core.Enums;
