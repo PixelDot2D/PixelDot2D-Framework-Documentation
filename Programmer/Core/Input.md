@@ -201,6 +201,19 @@ When implementing a brand-new hardware input source (inheriting from `Base_Input
 * **Centralized Queries Over Raw Hardware Checks:** Mapping fixed UI and gameplay actions directly into `_keybinds` keeps all input queries routed through `KeybindManager`, avoiding scattered `Mouse.current` or `Keyboard.current` checks inside independent UI or gameplay scripts.
 
 
+```diff
+public enum Enum_PlayerKeybinds
+{
+    // ...
+    Jump,
+    Interact,
+    Attack,
++   SpecialAttack,
+}
+```
+
+
+
 ## Creating a Custom Input Source
 
 > [!IMPORTANT]
