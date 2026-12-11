@@ -36,6 +36,7 @@ Every `ISaveableAndLoadable` component must return a unique key from `Enum_ISave
 > [!CAUTION]
 > **Strict Binary Ordering & Version Migration Rules:**
 > * You may remove the built-in example entries (`Keybinds`, `InventoryExample`) before shipping if your project does not use them.
+> * **Always Read & Write in Identical Order:** Every field written in `ISaveableAndLoadable_Save` must be read back in the exact same order and matching data types inside `ISaveableAndLoadable_Load`.
 > * **Once your game has shipped live save data, never delete, reorder, or skip indices in `Enum_ISaveableAndLoadableKey`.** Changing enum order misaligns the `BinaryReader` stream offset and corrupts existing player saves.
 > * **Retiring Old Keys & One-Time Migration:** To retire an obsolete key after launch (e.g., `Deprecated_OldQuestProgressSystem`), keep its original enum index with a `Deprecated_` prefix. Inside `ISaveableAndLoadable_Load`, wrap the legacy read inside a version check (e.g., `if (loadVersion == 1)`) so you **only** read and translate the old bytes when loading an older save file to advance the stream. Because `ISaveableAndLoadable_Save` writes the new version as a clean slate without the deprecated payload, future v2+ saves will bypass that version check completely.
 
