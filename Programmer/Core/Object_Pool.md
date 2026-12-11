@@ -80,6 +80,9 @@ public class PooledObject_Example : Base_PooledObject<ObjectPoolManager_Example,
 Retrieve an instance via `GetPooledObject()`, activate its `GameObject` when ready, and call `DisablePooledObject()` when finished to return it to the pool:
 
 ```csharp
+
+using UnityEngine;
+
 public class ExamplePoolUsage : MonoBehaviour
 {
     #region Fields
