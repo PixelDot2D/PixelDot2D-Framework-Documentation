@@ -85,7 +85,6 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Collision](Programmer/Core/Collision.md)
   * [Line Of Sight](Programmer/Core/LineOfSight.md)
   * [Sensors](Programmer/Core/Sensors.md)
-  * [Profiling](Programmer/Core/Profiling.md)
   * [RB2DMover](Programmer/Core/RB2DMover.md)
   * [SavingAndLoading](Programmer/Core/SavingAndLoading.md)
   * [ComponentCache](Programmer/Core/ComponentCache.md)
