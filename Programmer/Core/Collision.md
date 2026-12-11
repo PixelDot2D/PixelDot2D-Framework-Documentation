@@ -83,6 +83,8 @@ Attach this script to a `GameObject` implementing `IVirtualTransform` and assign
 > [!TIP]
 > To inspect all `Base_SO_CollisionShape` Inspector parameters and shape dimensions in detail, see the [Collision](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Designer/Core/Collision.md#creating-a-collision-shape-asset) section of the Designer documentation.
 
+---
+
 ```csharp
 using System.Collections.Generic;
 using PixelDot2D.Core.Extensions;
