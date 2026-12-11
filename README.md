@@ -83,7 +83,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Input](Programmer/Core/Input.md)
   * [Object_Pool](Programmer/Core/Object_Pool.md)
   * [Collision](Programmer/Core/Collision.md)
-  * [LineOfSight](Programmer/Core/LineOfSight.md)
+  * [Line Of Sight](Programmer/Core/LineOfSight.md)
   * [Sensors](Programmer/Core/Sensors.md)
   * [Profiling](Programmer/Core/Profiling.md)
   * [RB2DMover](Programmer/Core/RB2DMover.md)
