@@ -356,7 +356,7 @@ public class State_ModularExecution_CustomExecution : Base_State_ModularExecutio
 
 
 ```
-
+---
 ### Custom Passive Exits
 
 An Exit controls **when** an active passive expires and cleans itself up. Override the broker or update hook your exit monitors, evaluate your expiration condition, and call `m_Owner.RemoveSelfFromActivePassives()` once met:
