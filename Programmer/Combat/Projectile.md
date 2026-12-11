@@ -82,6 +82,7 @@ Create a `MonoBehaviour` implementing `IProjectileHook` inside your project's `.
 ```csharp
 using PixelDot2D.Combat.Interfaces;
 using PixelDot2D.Combat.Projectiles;
+using PixelDot2D.Core.Enums;
 using PixelDot2D.Core.Extensions;
 using UnityEngine;
 
@@ -89,7 +90,9 @@ public class CustomProjectileHook : MonoBehaviour, IProjectileHook
 {
     #region Fields
     private PooledObject_Projectile _projectile;
-    private int _validTargetLayers;
+    private bool _canTargetEnemies;
+
+    private const int _ENEMIES_MASK = (1 << (int)Enum_EditorLayers.Enemy);
     #endregion
 
     #region MonoBehaviour
@@ -98,7 +101,7 @@ public class CustomProjectileHook : MonoBehaviour, IProjectileHook
     {
         if (_projectile != null && _projectile.m_Source != null)
         {
-            _validTargetLayers = _projectile.m_Source.IWeaponizable_GetValidTargetLayers();
+            _canTargetEnemies = _projectile.m_Source.IWeaponizable_GetValidTargetLayers().HasBitShiftMatch(_ENEMIES_MASK);
         }
     }
     //=========================================================================
@@ -129,10 +132,18 @@ public class CustomProjectileHook : MonoBehaviour, IProjectileHook
     //=========================================================================
     public (bool isValidCoordinates, Vector2 coordinates) IProjectileHook_GetTargetCoordinates()
     {
+        if (_canTargetEnemies)
+        {
+        }
+        else
+        {
+        }
+
         return (false, Vector2.zero);
     }
     //=========================================================================
     #endregion
 }
+
 ```
 
