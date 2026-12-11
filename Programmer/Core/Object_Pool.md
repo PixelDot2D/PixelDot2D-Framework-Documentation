@@ -119,3 +119,8 @@ public class ExamplePoolUsage : MonoBehaviour
     #endregion
 }
 ```
+
+
+
+> [!WARNING]
+> **Pool Exhaustion Returns `null`:** Calling `GetPooledObject()` returns `null` if every instance in the pool is currently active. This is intentional by design—the pool will never dynamically instantiate new `GameObject`s at runtime to prevent Garbage Collection (GC) spikes and frame hitches. Always null-check the returned reference before activating it; if exhaustion occurs during gameplay, increase the pool's initial pre-warm size in the Inspector or throttle how frequently `GetPooledObject()` is requested.
