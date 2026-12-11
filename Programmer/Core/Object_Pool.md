@@ -1,1 +1,118 @@
+# Object Pooling
 
+PixelDot2D's Object Pooling system abstracts away repetitive pool boilerplate into a reusable generic base class, eliminating runtime Garbage Collection (GC) spikes. Developers only need to implement the object's active runtime behavior and invoke a single lifecycle method (`DisablePooledObject()`) when finished to cleanly recycle the instance back into the pool.
+
+## Core Architecture
+
+* **Compile-Time Type Safety (F-Bounded Polymorphism / CRTP):** `Base_ObjectPoolManager<TManager, TObject>` pairs with `Base_PooledObject<TManager, TObject>` via F-bounded generics (`where TManager : Base_ObjectPoolManager<TManager, TObject>`). This guarantees at compile time and in the Unity Inspector that a pool manager can only reference its matching pooled prefab type—preventing cross-wired prefabs or invalid pool assignments.
+* **FIFO Temporal Buffering (Ghost-Data Prevention):** Recycled instances are inserted at the back of the inactive collection (`0`) while active requests pull from the front (`^1`). Maximizing the rest window between deactivation and reuse ensures lingering physics contacts, timers, or trailing sub-logic (such as an in-flight projectile referencing its spawner) settle completely before the instance is reassigned.
+* **Explicit Activation Control (`GetPooledObject()`):** Retrieving an object detaches it from the pool hierarchy and marks it active internally, but **does not** automatically call `gameObject.SetActive(true)`. Callers retain full control over positioning, initializing state, and enabling the `GameObject` when ready.
+* **Self-Managed Recycling (`DisablePooledObject()`):** External scripts must never call `RepoolObject(...)` directly. Instead, pooled objects signal completion by calling `DisablePooledObject()`, which handles deactivation, notifies the manager, and reparents the `GameObject` back under the pool container to keep the scene hierarchy clean.
+* **Safe Bulk Cleanup (`DisableAllPooledObjects()`):** Iterates over a defensive snapshot of all active instances to disable and recycle them safely without collection-modification exceptions—ideal for scene transitions, player deaths, or stage resets.
+
+
+## Creating a Custom Object Pool
+
+Because Unity requires each `MonoBehaviour` component to live in its own `.cs` file matching its class name, create separate scripts for your pool manager, pooled object, and consumer.
+
+> * **`SetInstance()` & `#if UNITY_EDITOR` Domain Reload Guard:** Override `SetInstance()` to assign your singleton `m_Instance`. Include the `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]` `ClearInstance()` reset so `m_Instance` does not hold a stale reference when entering Play Mode with Unity's Fast Domain Reload enabled.
+> * **`DoFirstTimeSetUp(...)`:** Runs once when the pool instantiates the prefab for the first time—always call `base.DoFirstTimeSetUp(manager)` before running one-time component caching or setup.
+> * **`DisablePooledObject()`:** Run any cleanup or reset logic before calling `base.DisablePooledObject()` to deactivate and return the instance to the pool.
+
+### 1. Pool Manager (`ObjectPoolManager_Example.cs`)
+
+```csharp
+using PixelDot2D.Core.ObjectPooling;
+using UnityEngine;
+
+public class ObjectPoolManager_Example : Base_ObjectPoolManager<ObjectPoolManager_Example, PooledObject_Example>
+{
+    #region Fields
+    public static ObjectPoolManager_Example m_Instance
+    {
+        private set;
+        get;
+    }
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    protected override void SetInstance()
+    {
+        m_Instance = this;
+    }
+    //=========================================================================
+#if UNITY_EDITOR
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ClearInstance()
+    {
+        m_Instance = null;
+    }
+#endif
+    #endregion
+}
+```
+
+### 2. Pooled Object (`PooledObject_Example.cs`)
+
+```csharp
+using PixelDot2D.Core.ObjectPooling;
+
+public class PooledObject_Example : Base_PooledObject<ObjectPoolManager_Example, PooledObject_Example>
+{
+    #region nonMonoBehaviour
+    //=========================================================================
+    public override void DoFirstTimeSetUp(Base_ObjectPoolManager<ObjectPoolManager_Example, PooledObject_Example> manager)
+    {
+        base.DoFirstTimeSetUp(manager);
+    }
+    //=========================================================================
+    public override void DisablePooledObject()
+    {
+        base.DisablePooledObject();
+    }
+    #endregion
+}
+```
+
+### 3. Minimal Usage Example (`ExamplePoolUsage.cs`)
+
+Retrieve an instance via `GetPooledObject()`, activate its `GameObject` when ready, and call `DisablePooledObject()` when finished to return it to the pool:
+
+```csharp
+public class ExamplePoolUsage : MonoBehaviour
+{
+    #region Fields
+    private float _timer = 1.0f;
+    private PooledObject_Example _exampleObject;
+    #endregion
+
+    #region MonoBehaviour
+    //=========================================================================
+    private void Start()
+    {
+        _exampleObject = ObjectPoolManager_Example.m_Instance.GetPooledObject();
+
+        if (_exampleObject != null)
+        {
+            _exampleObject.gameObject.SetActive(true);
+        }
+    }
+    //=========================================================================
+    private void FixedUpdate()
+    {
+        _timer -= Time.fixedDeltaTime;
+
+        if (_timer <= 0.0f)
+        {
+            if (_exampleObject != null)
+            {
+                _exampleObject.DisablePooledObject();
+            }
+
+            gameObject.SetActive(false);
+        }
+    }
+    #endregion
+}
+```
