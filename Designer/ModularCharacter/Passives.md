@@ -93,6 +93,7 @@ Use this quick-reference matrix when pairing **Passive Executions** with **Passi
 | **Grant Stat Immunity** | All Gates | Compatible with every Gate. |
 | **IFrame** | **IFrame Gate** only | Requires the dedicated **IFrame Gate**. |
 | **Knock Back** | **On Damage Reaction Gate** only | Must set Reaction Type to **`On Damage Taken`**. |
+| **Marker** | **No Gate** | Performs no execution logic and exists strictly as an active flag or state tag. Technically compatible with any Gate, though **No Gate** is recommended to avoid unnecessary condition checks. |
 | **Mirror Stat Change** | **On Stat Change Reaction Gate** only | Must set On Stat Change Type to **`On Post Change`**. Mirrors the final post-pipeline value without re-triggering the stat pipeline (preventing infinite recursion). |
 | **Modify Stat Current** | All Gates except **On Stat Change Reaction Gate** | Compatible with every Gate except **On Stat Change Reaction Gate**. |
 | **On Damage Reaction Gain Stat** | **On Damage Reaction Gate** only | Works with all Reaction Types. |
