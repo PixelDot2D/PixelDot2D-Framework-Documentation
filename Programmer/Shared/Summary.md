@@ -11,7 +11,7 @@ In `Shared`, states and actions frequently bridge multiple systems at once—suc
 PixelDot2D considers a character "complete" when its Source implements all five core cross-system interfaces:
 
 * **Modular Character (`ModularCharacter`):** Implements `IModularCharacter` to drive states, movement, and passives.
-* **Items & Economy (`Items`):** Implements `IInventory` and `ICurrency` for item storage, equipment, and currency transactions.
+* **Items & Economy (`Items`):** Implements `ICharacterInventory` and `ICurrency` for item storage, equipment, and currency transactions.
 * **Combat (`Combat`):** Implements `IWeaponizable` and `IDamageable` to deal and receive damage.
 
 
