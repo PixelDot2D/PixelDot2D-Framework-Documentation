@@ -31,3 +31,11 @@ The **Pipeline Tester - Any Layer** component in the Shared Demo exposes a strea
 * **Unequip All Items:** Unequips every currently equipped item back into the player's inventory. Respects inventory capacity—if the inventory runs out of space, remaining items stay equipped.
 * **Passives / Add Passives / Remove Passives:** Populates a list of Passive assets and applies or removes all of them on the character when you click **Add Passives** or **Remove Passives**.
 
+
+
+
+> [!NOTE]
+> **100% Data-Driven Combat Rules:** You may notice that the demo's **Chain Attack Blueprint** only allows attacking while idle or moving on the ground—and blocks attacking while jumping or dashing. This is not a hardcoded restriction; it is purely the result of how the demo's Scripted States are configured. Because the entire combo chain is built with data-driven Scripted States and zero custom C#, you can customize every aspect of an attack—allowing mid-air attacks, tying weapon executions to specific animation frames, swapping movement behavior via **Main Actions**, or redesigning transitions using **Sub-Actions**, **Gates**, and **Exit Actions**—giving you complete freedom to build any combo flow you can imagine.
+
+
+
