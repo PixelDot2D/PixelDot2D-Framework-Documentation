@@ -25,7 +25,9 @@ Because Unity requires each `MonoBehaviour` component to live in its own `.cs` f
 ```csharp
 using PixelDot2D.Core.ObjectPooling;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
+[NoAutoStaticsCleanup]
 public class ObjectPoolManager_Example : Base_ObjectPoolManager<ObjectPoolManager_Example, PooledObject_Example>
 {
     #region Fields
