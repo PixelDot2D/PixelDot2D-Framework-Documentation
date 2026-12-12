@@ -43,7 +43,7 @@ using UnityEngine;
 namespace PixelDot2D.Shared
 {
     public class CompleteCharacter : MonoBehaviour,
-    IModularCharacter, IWeaponizable, IDamageable, IInventory, ICurrency
+    IModularCharacter, IWeaponizable, IDamageable, ICharacterInventory, ICurrency
     {
         #region Fields
         [Header("Modular Character")]
@@ -191,9 +191,9 @@ namespace PixelDot2D.Shared
             _inventory.TryUseItem(inventorySlot);
         }
         //=========================================================================
-        public InventoryManager IInventory_GetInventory()
+        public CharacterInventory ICharacterInventory_GetCharacterInventory()
         {
-            return _inventory.GetInventory();
+            return _inventory;
         }
         //=========================================================================
         public Currency ICurrency_GetCurrency()
