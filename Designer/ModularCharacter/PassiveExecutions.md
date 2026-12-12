@@ -299,7 +299,22 @@ Assigning the **Immobilize** mechanic flag to this passive signals the state mac
 
 * **Stop X Velocity:** Zeroes out horizontal velocity when enabled; allows normal horizontal velocity when disabled.
 * **Stop Y Velocity:** Zeroes out vertical velocity when enabled; allows normal vertical velocity when disabled (useful in side-scrollers so an immobilized character can still fall and enter descend states).
+
+
 ---
+
+### Marker
+
+Performs no execution logic and exists strictly as an active flag or state tag on a character. Because Passives are ScriptableObjects, designers and programmers can drag direct asset references into Item Requirements (e.g., **Must Have Passive** or **Must Not Have Passive**) or world objects to check for specific states—such as Terraria-style potion cooldowns (*Mana Sickness*), invisible boss-kill progression flags that unlock doors, or behavioral states that cause NPCs to turn hostile.
+
+<img width="811" height="410" alt="image" src="https://github.com/user-attachments/assets/2d03e33c-8923-4bb1-ace8-e2fa68c3ac71" />
+
+* **Description:** Custom display text surfaced by UI tooltip pipelines. Unlike standard executions that auto-generate descriptions from stat math, Marker exposes a manual text field so designers can write custom flavor or status explanations (e.g., *"Drank too many potions recently, must wait..."* or *"NPCs are hostile to you now"*).
+
+
+
+
+
 
 
 
