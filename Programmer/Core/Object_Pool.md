@@ -16,6 +16,7 @@ PixelDot2D's Object Pooling system abstracts away repetitive pool boilerplate in
 Because Unity requires each `MonoBehaviour` component to live in its own `.cs` file matching its class name, create separate scripts for your pool manager, pooled object, and consumer.
 
 > * **`SetInstance()` & `#if UNITY_EDITOR` Domain Reload Guard:** Override `SetInstance()` to assign your singleton `m_Instance`. Include the `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]` `ClearInstance()` reset so `m_Instance` does not hold a stale reference when entering Play Mode with Unity's Fast Domain Reload enabled.
+> * **`[NoAutoStaticsCleanup]` Attribute (Unity 6.7+):** Decorate your custom pool manager class with `[NoAutoStaticsCleanup]` (from `Unity.Scripting.LifecycleManagement`). Because `ClearInstance()` already resets `m_Instance` manually, this attribute satisfies Unity 6.7+'s static lifecycle analyzer (`UAL0010`) without forcing you to declare the class as `partial`.
 > * **`OnFirstTimeSetUp()`:** Lifecycle hook invoked automatically after base initialization when the pool instantiates the prefab for the first time—use it for one-time component caching or setup.
 > * **`OnDisablePooledObject()`:** Lifecycle hook invoked automatically when `DisablePooledObject()` is called—use it to reset timers, clear state, or stop active effects. Internally, `DisablePooledObject()` treats the object as a stray instance and automatically calls `gameObject.SetActive(false)` and reparents it back under the pool container.
 
