@@ -124,7 +124,15 @@ Evaluates active mechanic flags on the character to allow or deny state entry. T
 
 
 
+### Recycle Cooldown
 
+Enforces a lockout delay whenever the scripted state is first initialized or pulled from the object pool. Unlike standard cooldowns that trigger during their active state, this timer starts immediately upon creation or pool recycling—blocking state entry until the timer reaches zero. Ideal for pacing multi-hit combo chains or adding a brief recovery window when dynamically hot-swapping scripted states at runtime.
+
+<img width="712" height="327" alt="image" src="https://github.com/user-attachments/assets/7fd6c3e4-90c3-4627-a056-de7167b812e6" />
+
+* **Cooldown:** The lockout duration (in seconds) applied upon initial creation or pool recycling. Counts down automatically in the background; entry into the state is permitted once the timer reaches or falls below `0`.
+
+---
 
 
 
