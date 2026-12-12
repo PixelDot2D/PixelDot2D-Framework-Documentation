@@ -373,7 +373,7 @@ public class State_Shared_ModularExecution_CustomSharedExecution : Base_State_Mo
         if (_data.m_LoseItemInInventoryOnDamageTaken)
         {
             int stackCount;
-            InventoryManager inventory = _validCharacterData.m_Inventory.IInventory_GetInventory();
+            InventoryManager inventory = _validCharacterData.m_Inventory.ICharacterInventory_GetCharacterInventory().GetInventory();
 
             for (int i = 0; i < inventory.GetInventorySize(); i++)
             {
@@ -447,7 +447,6 @@ public class State_Shared_ModularExecution_CustomSharedExecution : Base_State_Mo
     }
     #endregion
 }
-
 ```
 
 
