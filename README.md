@@ -15,7 +15,7 @@ Official documentation for the PixelDot2D modular Unity framework (available on 
 
 Before configuring any modules, ensure your project meets these foundational requirements (also located in `REQUIRED_SETUP.txt` inside the package root):
 
-- **Unity Version (`Unity 6.6+` Required):** This framework requires **Unity 6.6 or newer** and is not compatible with earlier Unity releases.
+- **Unity Version (`Unity 6.6+` Required):** This framework requires **Unity 6.7 or newer** and is not compatible with earlier Unity releases.
 - **Layer & Enum Sync (`Enum_EditorLayers.cs`):** Enum integer values must match your Unity Project Settings layer indices exactly (e.g., if `Player` is Layer `8`, `Enum_EditorLayers.Player = 8`) and remain sequential (`0, 1, 2, 3...`) with no gaps so bit-shifting and array indexing stay deterministic.
 - **Right-Facing Vector Orientation (`+X` Origin):** All sprites, sprite sheets, and animations must be authored facing **Right** (`0°` along the positive X-axis) with `SpriteRenderer.flipX = false` by default. Directional flipping is handled purely as a visual inversion so underlying physics and angle math remain undisturbed.
 
