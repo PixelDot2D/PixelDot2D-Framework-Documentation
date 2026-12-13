@@ -1,16 +1,8 @@
 # PixelDot2D Framework Documentation
 
 Official documentation for the PixelDot2D modular Unity framework (available on the [Unity Asset Store](https://assetstore.unity.com/packages/tools/utilities/pixeldot2d-core-framework-370674)).
-For patch notes and upcoming changes, view the [Changelog](https://github.com/PixelDot2D/PixelDot2D-Framework-Patch-Notes).
 
-> [!IMPORTANT]
-> **Documentation Overhaul (Work in Progress)**
-> 
-> These docs are currently undergoing a major rewrite and **do not reflect the current live version on the Unity Asset Store**. 
-> 
-> The upcoming update restructures the framework internally and introduces breaking changes with two main goals:
-> - **Designer-First Workflows:** Build complete 2D characters, AI, weapons, items, and reactive behaviors directly in the Unity Editor by assembling modular, "Lego-like" ScriptableObjects—without writing code.
-> - **Decoupled Factory & Flyweight Extensions:** Core extension points have been refactored from assembly-bound registries into Factory and Flyweight patterns, allowing programmers to create custom modules inside their own `.asmdef` boundaries while keeping full visibility of their game code without modifying framework files.
+For patch notes and upcoming changes, view the [Changelog](https://github.com/PixelDot2D/PixelDot2D-Framework-Patch-Notes).
 
 ## Required Setup & Critical Rules
 
