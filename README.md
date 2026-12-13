@@ -130,6 +130,32 @@ Before configuring any modules, ensure your project meets these foundational req
 
 
 
+
+
+## Feedback, Bugs & Requests
+
+Spot a typo, broken link, or unclear setup step—or want to see deeper coverage on a specific part of the framework?
+
+* **Report Documentation Issues:** Let me know the page name and details so I can get it fixed.
+* **Request Examples or Guides:** Tell me which workflows, extension points, or sample setups you would like added next.
+
+Reach out anytime at **PixelDot2D@gmail.com**.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ---
 
 # Proprietary License & Copyright Notice
