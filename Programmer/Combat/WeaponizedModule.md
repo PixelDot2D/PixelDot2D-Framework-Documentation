@@ -140,9 +140,9 @@ public string GetGateContextLongDescription();
 public void Init(IWeaponizable source, IVirtualTransform virtualTransform);
 ```
 > Initializes the module with its owning `IWeaponizable` source and `IVirtualTransform` anchor.
->
-> > [!IMPORTANT]
-> > Call `Init` strictly **once** per `WeaponizedModule` instance. Invoking it multiple times logs an error.
+
+> [!IMPORTANT]
+> Call `Init` strictly **once** per `WeaponizedModule` instance. Invoking it multiple times logs an error.
 
 ---
 ```csharp
