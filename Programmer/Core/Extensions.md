@@ -31,11 +31,11 @@ public static int GetEditorLayerBitShifted(this int i, params Enum_EditorLayers[
 public static T ToEnum<T>(this int i) where T : struct, Enum;
 ```
 > Zero-allocation integer-to-enum conversion using `Unsafe.As<int, T>` on a local stack copy to bypass `(T)(object)i` boxing overhead and prevent 64-bit IL2CPP register alignment issues.
->
-> > [!]
-> > **Strict Type & Bounds Rules:**
-> > * Target enum `T` **must** use `int` as its underlying type (default or `: int`). Using `byte`, `short`, or `long` enums causes memory corruption.
-> > * This method does **not** call `Enum.IsDefined`. Upstream code must guarantee the integer falls within valid enum bounds.
+
+> [!Caution]
+> **Strict Type & Bounds Rules:**
+> * Target enum `T` **must** use `int` as its underlying type (default or `: int`). Using `byte`, `short`, or `long` enums causes memory corruption.
+> * This method does **not** call `Enum.IsDefined`. Upstream code must guarantee the integer falls within valid enum bounds.
 ---
 ```csharp
 public static string ToValidFlagsString<T>(this T flagMask, string multiSeparator = ", ", string twoItemSeparator = " or ", string multiItemFinalSeparator = ", or ") where T : struct, Enum;
