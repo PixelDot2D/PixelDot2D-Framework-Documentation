@@ -23,9 +23,9 @@ public static bool HasFlagMatch(this int receiver, int incoming);
 public static int GetEditorLayerBitShifted(this int i, params Enum_EditorLayers[] layer);
 ```
 > Builds a combined Unity layer bitmask from one or more `Enum_EditorLayers` entries.
->
-> > [!IMPORTANT]
-> > You must manually keep `Enum_EditorLayers.cs` synchronized with the layer indices configured in your Unity **Tags and Layers** settings.
+
+> [!IMPORTANT]
+> You must manually keep `Enum_EditorLayers.cs` synchronized with the layer indices configured in your Unity **Tags and Layers** settings.
 ---
 ```csharp
 public static T ToEnum<T>(this int i) where T : struct, Enum;
