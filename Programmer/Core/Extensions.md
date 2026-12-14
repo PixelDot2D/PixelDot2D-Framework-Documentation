@@ -41,11 +41,11 @@ public static T ToEnum<T>(this int i) where T : struct, Enum;
 public static string ToValidFlagsString<T>(this T flagMask, string multiSeparator = ", ", string twoItemSeparator = " or ", string multiItemFinalSeparator = ", or ") where T : struct, Enum;
 ```
 > Formats a `[Flags]` enum mask into a human-readable list (e.g., `"Fire, Ice, or Air"`) using a static generic cache and raw pointer reinterpretation to avoid reflection and per-call allocations (aside from the final `StringBuilder.ToString()` output).
->
-> > [!CAUTION]
-> > **Thread Safety & Underlying Type Constraints:**
-> > * **Main Thread Only (NOT Thread-Safe):** Uses a shared static internal `StringBuilder` buffer. Never invoke this from worker threads, ECS/DOTS jobs, or background `async` tasks.
-> > * **Strict `int` Backing:** Enum `T` **must** use `int` as its underlying type (default or `: int`). Using `byte`, `short`, or `long` enums causes memory corruption.
+
+> [!CAUTION]
+> **Thread Safety & Underlying Type Constraints:**
+> * **Main Thread Only (NOT Thread-Safe):** Uses a shared static internal `StringBuilder` buffer. Never invoke this from worker threads, ECS/DOTS jobs, or background `async` tasks.
+> * **Strict `int` Backing:** Enum `T` **must** use `int` as its underlying type (default or `: int`). Using `byte`, `short`, or `long` enums causes memory corruption.
 ---
 
 ```csharp
