@@ -21,6 +21,14 @@ Select the `ModularCharacterTemplate` prefab (or a character instance in the Dem
 * **Collision Collider:** The primary `Collider2D` used by Unity's physics engine for world geometry collision and boundary checks. The framework uses this collider strictly to determine the character's physical bounds—it is never used for `OnTriggerEnter` event logic.
 * **Stats:** The local stat array for this character instance. Be sure to click **Validate** after modifying `Enum_Stat.cs`—see [Character Blueprint: Stats & Validation](CharacterBlueprint.md#2-stats--validation) for full setup rules.
 
+### Layer & Physics 2D Setup
+
+All PixelDot2D demo scenes follow a consistent layer naming convention in the Hierarchy so designers can immediately identify an object's assigned layer (for example, `ModularCharacterTemplate - Player Layer`).
+
+* **Assign Respectable Hierarchy Layers:** Set each `ModularCharacterTemplate` instance to its corresponding gameplay layer (e.g., `Player`, `Enemy`, or `NPC`) so blueprint **Filters** and Core sensor queries resolve targets accurately.
+* **Configure the Physics 2D Layer Collision Matrix:** Open **Edit > Project Settings > Physics 2D** and uncheck collisions between `Player` and `Enemy` layers in the **Layer Collision Matrix**. Because combat and hit detection are driven by Core physics queries rather than `Rigidbody2D` contact, disabling physical collisions between factions prevents characters from pushing or snagging on one another during combat.
+
+
 ### Debugging & Visualization
 > [!IMPORTANT]
 > The fields under the **Debugging** header are read-only runtime snapshots for inspection only. Reordering, removing, or swapping entries in these lists during Play Mode has no effect on the active character.
