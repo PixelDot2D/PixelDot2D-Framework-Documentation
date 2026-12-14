@@ -32,7 +32,7 @@ public static T ToEnum<T>(this int i) where T : struct, Enum;
 ```
 > Zero-allocation integer-to-enum conversion using `Unsafe.As<int, T>` on a local stack copy to bypass `(T)(object)i` boxing overhead and prevent 64-bit IL2CPP register alignment issues.
 >
-> > [!WARNING]
+> > [!]
 > > **Strict Type & Bounds Rules:**
 > > * Target enum `T` **must** use `int` as its underlying type (default or `: int`). Using `byte`, `short`, or `long` enums causes memory corruption.
 > > * This method does **not** call `Enum.IsDefined`. Upstream code must guarantee the integer falls within valid enum bounds.
@@ -52,11 +52,11 @@ public static string ToValidFlagsString<T>(this T flagMask, string multiSeparato
 public static string AsString<T>(this T enumVal, bool replaceUnderScrollWithSpace = true) where T : struct, Enum;
 ```
 > Zero-allocation alternative to `.ToString()` that caches enum string names in a static generic lookup on first call per enum type and resolves subsequent queries via `Unsafe.As<TFrom, TTo>`. When `replaceUnderScrollWithSpace` is `true`, underscores are converted to spaces in title case (e.g., `Move_Speed` -> `"Move Speed"`).
->
-> > [!WARNING]
-> > **Strict Type & Uniqueness Rules:**
-> > * Enum `T` **must** use `int` as its underlying type (default or `: int`).
-> > * Enum `T` **must not** contain duplicate integer values (such as alias members or overlapping `[Flags]`), or cache initialization will throw a duplicate key error.
+
+> [!WARNING]
+> **Strict Type & Uniqueness Rules:**
+> * Enum `T` **must** use `int` as its underlying type (default or `: int`).
+> * Enum `T` **must not** contain duplicate integer values (such as alias members or overlapping `[Flags]`), or cache initialization will throw a duplicate key error.
 ---
 ```csharp
 public static T GetRandom<T>(this T enumVal) where T : struct, Enum;
