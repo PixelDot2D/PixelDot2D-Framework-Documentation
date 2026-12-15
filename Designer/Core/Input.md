@@ -392,6 +392,7 @@ public class KeybindRebindMenu : MonoBehaviour
 }
 ```
 
+---
 ### 2. Active Input Listener (`KeybindListener.cs`)
 
 Attach this to your "Press any key..." UI prompt object. It stays disabled until `Init(...)` is called, listens for the next input via `ChangeKeybind`, and hides itself once the binding succeeds:
