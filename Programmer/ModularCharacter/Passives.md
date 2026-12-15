@@ -101,7 +101,6 @@ The sections below walk through examples of extending the modular passive pipeli
 >   - `Reset` / `OnReset` — Called when an external system explicitly resets an active passive via `appliedPassive.Reset()` (retrieved via `_controller.GetPassive(...)`).
 >   - `Exit` / `OnExit` — Called when the passive turns off and returns to the internal pool. Use this for runtime state cleanup.
 >   - `Destroy` / `OnDestroy` — Called when the hosting `ModularCharacterController` is destroyed or torn down. Use this for final resource cleanup.
-> **(`Enter` vs. `OnEnter`):**
 
 ---
 
