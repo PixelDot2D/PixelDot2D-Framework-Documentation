@@ -268,7 +268,7 @@ The framework includes pre-configured default assets under `PixelDot2D -> Core -
 <img width="1027" height="777" alt="image" src="https://github.com/user-attachments/assets/2421e8c5-892e-4efc-a149-ac3945f1daf3" />
 
 ---
-Drag your Input Sources into the Keybind Manager (Located under `PixelDot2D -> Core -> Prefabs -> Core Managers`, or add a KeybindManager to a scene GameObject. (By Default, the framework already has this under it's prefabs)
+Drag your Input Sources into the Keybind Manager (Located under `PixelDot2D -> Core -> Prefabs -> Core Managers`), or add a KeybindManager to a scene GameObject. (By Default, the framework already has this under it's prefabs)
 
 <img width="931" height="586" alt="image" src="https://github.com/user-attachments/assets/a18e969d-803f-4366-9fcd-2249ff0677b2" />
 
