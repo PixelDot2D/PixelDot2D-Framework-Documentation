@@ -197,3 +197,120 @@ public class KeybindListener : MonoBehaviour
 - **`GetKeybindAsStringWithKeybindName(deviceSeparator, bindSeparator, params Enum_PlayerKeybinds[])`:** Formats one or more actions alongside their bound keys into a UI-ready string (for example, separating Keyboard and Gamepad binds with `" / "` and multiple actions with `", "`).
 
 
+
+
+
+
+
+
+
+---
+---
+---
+---
+
+
+> [!IMPORTANT]
+> **Upcoming Refactor:** This page documents changes for the upcoming Input System refactor. If you wish to retain the current documentation until the patch goes live, save a backup of your `.md` file, as this version will replace the top of the live guide once the update ships.
+
+# Input
+
+The **Core Input** system manages keybinds across keyboard, mouse, and gamepad devices through ScriptableObject assets.
+
+## Scene Setup
+
+An active **KeybindManager** must exist in your scene before reading or rebinding actions:
+
+- Drag the **Core Managers** prefab into your scene (`PixelDot2D -> Core -> Prefabs -> Core Managers`).
+- Alternatively, attach the **KeybindManager** component to an empty GameObject and assign your Input Source assets.
+
+## Reading Input in Code
+
+Query action states from any script using `KeybindManager.m_Instance` and an `Enum_InputState` value (`Pressed`, `Held`, or `Released`):
+
+```csharp
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.InputSource;
+using UnityEngine;
+
+public class InputReaderExample : MonoBehaviour
+{
+    private KeybindManager _keybindManager => KeybindManager.m_Instance;
+
+    private void Update()
+    {
+        bool isSpecialPressed = _keybindManager.IsKeybindBeingUsed(Enum_PlayerKeybinds.SpecialAttack, Enum_InputState.Pressed);
+    }
+}
+```
+
+## Adding New Keybinds
+
+## 1. Open `Enum_PlayerKeybinds.cs` 
+located at `PixelDot2D -> Core -> Input -> Enums` and add your new action:
+
+```diff
+  public enum Enum_PlayerKeybinds
+  {
+      Jump,
+      Interact,
+      Attack,
++     SpecialAttack,
+  }
+```
+
+
+## 2. Assign your new action
+
+The framework includes pre-configured default assets under `PixelDot2D -> Core -> SO -> Input`. To create a new Input Source asset, press **Ctrl + E** or right-click in the Project window and select **PixelDot2D -> Open Advanced Creation Hub**, then navigate to **Core -> Input Sources**.
+
+<img width="1027" height="777" alt="image" src="https://github.com/user-attachments/assets/2421e8c5-892e-4efc-a149-ac3945f1daf3" />
+
+---
+
+### Keyboard Input Source
+
+Handles keyboard input while unifying mouse button clicks into the same data container via surrogate keys, eliminating the need for a separate mouse input source.
+
+<img width="938" height="731" alt="image" src="https://github.com/user-attachments/assets/b776695f-4787-4e9e-bf07-a3a29ac65108" />
+
+- **Allowed Keybinds:** The pool of keys players are permitted to bind during runtime rebinding (e.g., rebinding Jump to `Y`). Default bindings can still use keys outside this list.
+- **Default Binds:** Maps each `Enum_PlayerKeybinds` entry to its starting `Key` value when initializing or resetting controls (for example, assigning **Pause** to `Escape` while excluding `Escape` from **Allowed Keybinds**).
+- **Left Click / Right Click / Middle Mouse Surrogate:** Assigns unused keyboard `Key` values (such as `RightCtrl`) to act as internal proxies for mouse buttons. When a player binds or presses a mouse button, the system maps and saves it through the corresponding surrogate key so mouse clicks are evaluated identically to keyboard inputs.
+
+---
+
+### Gamepad Input Source
+
+Handles standard controller input directly without requiring surrogate key mapping.
+
+<img width="931" height="965" alt="image" src="https://github.com/user-attachments/assets/69782ac3-8d4d-4100-abf2-37655f1b740e" />
+
+- **Allowed Keybinds:** The pool of `GamepadButton` inputs players are permitted to bind during runtime rebinding. Default bindings can still use buttons outside this list (for example, assigning **Pause** to `Start` while excluding `Start` from **Allowed Keybinds**).
+- **Default Binds:** Maps each `Enum_PlayerKeybinds` entry to its starting `GamepadButton` value when initializing or resetting controls.
+
+---
+
+> [!NOTE]
+> Every entry in `Enum_PlayerKeybinds` must be assigned in **Default Binds** across your active Input Sources. To keep the Designer documentation concise, instructions on creating custom input devices or extending the input architecture are covered in the Programmer Input Guide.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
