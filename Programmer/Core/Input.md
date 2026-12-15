@@ -347,6 +347,65 @@ public class DocumentationExample : Base_InputSource
 - **"No Magic" Explicit Mapping:** Keybind profiles are mapped explicitly per source without reflection, avoiding runtime allocations and cross-context conflicts.
 - **Built-In Save Integration:** `KeybindManager` implements `ISaveableAndLoadable` for binary persistence out of the box. If your project disables persistence, remove `KeybindManager` from the Save/Load Manager list and strip `Keybinds` from `Enum_ISaveableAndLoadableKey`.
 
+
+## Public API
+
+### Action & Movement Queries
+
+---
+```csharp
+public bool IsKeybindBeingUsed(Enum_PlayerKeybinds keybind, Enum_InputState inputState);
+```
+> Evaluates whether `keybind` satisfies the requested `Enum_InputState` (`Pressed` this frame, `Held`, or `Released` this frame) across all registered input sources, returning `false` if no device is active.
+---
+```csharp
+public Vector2 GetMovementInputNormalized();
+```
+> Polls registered input sources in order and returns the first non-zero normalized movement `Vector2`, or `Vector2.zero` if no movement input or device is detected.
+---
+```csharp
+public Vector2 GetMovementInputNormalizedWithToleranceSnap(float tolerance = M_INPUT_TOLERANCE);
+```
+> Evaluates each movement axis against `tolerance` (zeroing out inputs below the deadzone threshold and locking active axes to `-1.0f` / `1.0f`) before normalizing, producing uniform-speed 8-way cardinal and diagonal movement.
+---
+
+### Rebinding & Defaults
+
+---
+```csharp
+public bool ChangeKeybind(Enum_PlayerKeybinds keybind);
+```
+> Listens for the first valid input across active devices and rebinds `keybind` exclusively on the device that received the input (e.g., pressing a gamepad button rebinds the gamepad mapping while leaving the keyboard bind untouched).
+>
+> > [!IMPORTANT]
+> > You must poll `ChangeKeybind(...)` inside `Update()` (or a controlled rebinding loop) while waiting for player input. Once it returns `true`, stop calling it to end the rebind listener.
+---
+```csharp
+public void SetDefaultBinds();
+```
+> Resets all registered input sources back to the default key mappings defined inside each source's `SetDefaultBinds()` implementation.
+---
+
+### UI Formatting & Tooling Helpers
+
+---
+```csharp
+public string GetKeybindAsString(string deviceSeparator, string bindingSeparator, params Enum_PlayerKeybinds[] keybind);
+```
+> Formats the current bindings for one or more keybinds across all registered devices into a single UI-ready string. For example, passing `deviceSeparator = " / "`, `bindingSeparator = ", "`, and `(Jump, Interact)` outputs `"Space / A, E / Circle"`.
+---
+```csharp
+public string GetKeybindAsStringWithKeybindName(string deviceSeparator, string bindingSeparator, params Enum_PlayerKeybinds[] keybind);
+```
+> Works identically to `GetKeybindAsString(...)`, prepending each formatted keybind's readable name (via `AsString()`), such as `"Jump: Space / A, Interact: E / Circle"`.
+---
+```csharp
+public Vector2 GetMousePosition(Camera camera);
+```
+> Helper primarily used by editor tooling and debug utilities. Returns the mouse cursor's world-space position via `camera.ScreenToWorldPoint(...)`, falling back to `camera`'s center anchor point if `Mouse.current` is `null`.
+---
+
+
 ## Adding Keybinds
 
 Append new actions to `Enum_PlayerKeybinds` (`PixelDot2D -> Scripts -> Core -> Input -> Enums`) and assign their defaults inside each active Input Source asset:
@@ -360,6 +419,114 @@ Append new actions to `Enum_PlayerKeybinds` (`PixelDot2D -> Scripts -> Core -> I
       Attack,
 +     SpecialAttack,
   }
+```
+
+
+## Runtime Rebinding Example
+
+Attach `KeybindListener` to a UI prompt `GameObject` and wire `KeybindRebindMenu`'s public methods to UI buttons. Once `ChangeKeybind(...)` detects a valid key or button press, it automatically swaps any conflicting keybind in use on that device and disables the listener:
+
+> [!NOTE]
+> Ensure `KeybindManager` is active in your scene (`KeybindManager.m_Instance != null`) before invoking `Init(...)` or `ResetAllKeybinds()`.
+
+```csharp
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.InputSource;
+using UnityEngine;
+
+public class KeybindListener : MonoBehaviour
+{
+    #region Fields
+    private KeybindManager _keybindManager => KeybindManager.m_Instance;
+
+    private Enum_PlayerKeybinds _keyToChange = Enum_PlayerKeybinds.Interact;
+    #endregion
+
+    #region MonoBehaviour
+    //=========================================================================
+    private void Awake()
+    {
+        gameObject.SetActive(false);
+    }
+    //=========================================================================
+    private void Update()
+    {
+        if (_keybindManager == null)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
+        if (_keybindManager.ChangeKeybind(_keyToChange))
+        {
+            string updatedBind = _keybindManager.GetKeybindAsStringWithKeybindName(" / ", ", ", _keyToChange);
+            Debug.Log(\$"Successfully changed key! {updatedBind}");
+
+            gameObject.SetActive(false);
+        }
+    }
+    #endregion
+
+    #region Public Methods
+    //=========================================================================
+    public void Init(Enum_PlayerKeybinds keyToChange)
+    {
+        _keyToChange = keyToChange;
+        gameObject.SetActive(true);
+    }
+    #endregion
+}
+
+public class KeybindRebindMenu : MonoBehaviour
+{
+    #region Fields
+    [SerializeField] private KeybindListener _keybindListener;
+
+    private KeybindManager _keybindManager => KeybindManager.m_Instance;
+
+    private readonly Enum_PlayerKeybinds[] _allKeybinds = new Enum_PlayerKeybinds[]
+    {
+        Enum_PlayerKeybinds.Jump,
+        Enum_PlayerKeybinds.Interact,
+        Enum_PlayerKeybinds.Attack,
+        Enum_PlayerKeybinds.Dash,
+    };
+    #endregion
+
+    #region Public Methods
+    //=========================================================================
+    public void RebindJump()
+    {
+        StartRebind(Enum_PlayerKeybinds.Jump);
+    }
+    //=========================================================================
+    public void RebindInteract()
+    {
+        StartRebind(Enum_PlayerKeybinds.Interact);
+    }
+    //=========================================================================
+    public void ResetAllKeybinds()
+    {
+        _keybindManager.SetDefaultBinds();
+
+        string formattedBinds = _keybindManager.GetKeybindAsStringWithKeybindName(" / ", ", ", _allKeybinds);
+        Debug.Log(\$"Reset keybinds! {formattedBinds}");
+    }
+    #endregion
+
+    #region Private Methods
+    //=========================================================================
+    private void StartRebind(Enum_PlayerKeybinds keyToChange)
+    {
+        if (_keybindListener.gameObject.activeInHierarchy)
+        {
+            return;
+        }
+
+        _keybindListener.Init(keyToChange);
+    }
+    #endregion
+}
 ```
 
 
