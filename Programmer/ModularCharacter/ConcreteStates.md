@@ -95,7 +95,7 @@ public class SO_ModularCharacter_CustomConcreteClass : Base_SO_ModularCharacter
     //=========================================================================
     public override Enum_ModularCharacterStateCategory GetStateType()
     {
-        return Enum_ModularCharacterStateCategory.Idle;
+        return Enum_ModularCharacterStateCategory.Dash;
     }
     #endregion
 }
