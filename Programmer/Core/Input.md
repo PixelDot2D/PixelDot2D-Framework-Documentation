@@ -421,6 +421,11 @@ Append new actions to `Enum_PlayerKeybinds` (`PixelDot2D -> Scripts -> Core -> I
   }
 ```
 
+> [!CAUTION]
+> **Live Save Compatibility (`Enum_PlayerKeybinds`):** Appending new keybinds at the bottom of `Enum_PlayerKeybinds` is safe—built-in input sources track entry counts internally and only read up to the count written in older save files. However, **never delete, reorder, or shrink** existing enum entries once your game ships with live save data, as removing entries leaves unread bytes in the binary stream and misaligns subsequent data. Instead, repurpose obsolete entries or append a `_Deprecated` suffix to preserve the enum layout.
+
+
+
 ## Creating a Custom Input Source
 
 Custom input sources follow the framework's `SO_` / `Data_` / `Runtime` extension pattern and can live outside the Core assembly.
