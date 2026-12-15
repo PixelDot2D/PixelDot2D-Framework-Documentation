@@ -345,7 +345,7 @@ public class DocumentationExample : Base_InputSource
 - **Polling-Based Evaluation:** Scripts query `KeybindManager` directly with `(Enum_PlayerKeybinds, Enum_InputState)` rather than subscribing to fragmented hardware callbacks.
 - **Data-Driven Input Sources:** Input devices are defined via `Base_SO_InputSource` ScriptableObject assets and instantiated at runtime, eliminating hardcoded device registration in `KeybindManager`.
 - **"No Magic" Explicit Mapping:** Keybind profiles are mapped explicitly per source without reflection, avoiding runtime allocations and cross-context conflicts.
-- **Built-In Save Integration:** `KeybindManager` implements `ISaveableAndLoadable` for binary persistence out of the box. If your project disables persistence, remove `KeybindManager` from the Save/Load Manager.
+- **Built-In Save Integration:** `KeybindManager` implements `ISaveableAndLoadable` for binary persistence out of the box.
 
 
 ## Public API
