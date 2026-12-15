@@ -280,7 +280,7 @@ Handles keyboard input while unifying mouse button clicks into the same data con
 
 <img width="938" height="731" alt="image" src="https://github.com/user-attachments/assets/b776695f-4787-4e9e-bf07-a3a29ac65108" />
 
-- **Allowed Keybinds:** The pool of keys players are permitted to bind during runtime rebinding (e.g., rebinding Jump to `Y`). Default bindings can still use keys outside this list.
+- **Allowed Keybinds:** The pool of keys players are permitted to bind during runtime rebinding (e.g., rebinding Jump to `Y`). Default bindings can still use keys outside this list. **Avoid adding any of your Mouse Surrogate keys to this list**, as doing so creates an input conflict where pressing that physical key is interpreted as a mouse click (and vice versa).
 - **Default Binds:** Maps each `Enum_PlayerKeybinds` entry to its starting `Key` value when initializing or resetting controls (for example, assigning **Pause** to `Escape` while excluding `Escape` from **Allowed Keybinds**).
 - **Left Click / Right Click / Middle Mouse Surrogate:** Assigns unused keyboard `Key` values (such as `RightCtrl`) to act as internal proxies for mouse buttons. When a player binds or presses a mouse button, the system maps and saves it through the corresponding surrogate key so mouse clicks are evaluated identically to keyboard inputs.
 
