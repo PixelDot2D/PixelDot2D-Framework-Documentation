@@ -454,11 +454,11 @@ using System.IO;
 using UnityEngine;
 
 [CreateAssetMenu
-    (
-        fileName = "Input Source Custom",
-        menuName = GameStatics.M_SO_INPUT_SOURCE_PATH + "/[Custom] Input source",
-        order = (int)Enum_GameIndexOrders.Input_Source
-    )]
+(
+    fileName = "Input Source Custom",
+    menuName = GameStatics.M_SO_INPUT_SOURCE_PATH + "/[Custom] Input source",
+    order = (int)Enum_GameIndexOrders.Input_Source
+)]
 public class SO_InputSource_Custom : Base_SO_InputSource
 {
     #region Fields
