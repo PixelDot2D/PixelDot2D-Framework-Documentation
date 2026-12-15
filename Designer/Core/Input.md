@@ -259,6 +259,7 @@ located at `PixelDot2D -> Core -> Input -> Enums` and add your new action:
   }
 ```
 
+---
 
 ## 2. Assign your new action
 
