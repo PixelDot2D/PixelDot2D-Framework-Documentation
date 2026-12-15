@@ -11,8 +11,8 @@ The system handles hardware hot-swapping automatically: whether a player uses a 
 * **"No Magic" Explicit Mapping:** Keybind profiles are manually mapped in code rather than discovered via reflection. This eliminates runtime allocation overhead and prevents accidental cross-contamination between contexts (such as an in-game `Jump` bind unintentionally triggering a UI toggle).
 * **Built-In Save System Integration (`ISaveableAndLoadable`):** `KeybindManager` comes pre-wired with Core's binary persistence system out of the box so custom player keybinds can be saved and loaded automatically. If your project does not use Core's save system, you can safely remove `ISaveableAndLoadable` and its interface methods from `KeybindManager` and `Base_InputSource`.
 
-> [!TIP]
-> To add custom keybinds, append the new entry to `Enum_PlayerKeybinds` (`PixelDot2D -> Scripts -> Core -> Input -> Enums`) and map it inside each active hardware source (such as `InputSource_Keyboard` or `InputSource_Gamepad`). To add a brand-new hardware device type, use `InputSource_Keyboard` as your baseline reference.
+> > [!TIP]
+> > To add custom keybinds, append the new entry to `Enum_PlayerKeybinds` (`PixelDot2D -> Scripts -> Core -> Input -> Enums`) and map it inside each active hardware source (such as `InputSource_Keyboard` or `InputSource_Gamepad`). To add a brand-new hardware device type, use `InputSource_Keyboard` as your baseline reference.
 
 
 ## Public API
@@ -376,9 +376,9 @@ public Vector2 GetMovementInputNormalizedWithToleranceSnap(float tolerance = M_I
 public bool ChangeKeybind(Enum_PlayerKeybinds keybind);
 ```
 > Listens for the first valid input across active devices and rebinds `keybind` exclusively on the device that received the input (e.g., pressing a gamepad button rebinds the gamepad mapping while leaving the keyboard bind untouched).
->
-> > [!IMPORTANT]
-> > You must poll `ChangeKeybind(...)` inside `Update()` (or a controlled rebinding loop) while waiting for player input. Once it returns `true`, stop calling it to end the rebind listener.
+
+> [!IMPORTANT]
+> You must poll `ChangeKeybind(...)` inside `Update()` (or a controlled rebinding loop) while waiting for player input. Once it returns `true`, stop calling it to end the rebind listener.
 ---
 ```csharp
 public void SetDefaultBinds();
@@ -420,6 +420,142 @@ Append new actions to `Enum_PlayerKeybinds` (`PixelDot2D -> Scripts -> Core -> I
 +     SpecialAttack,
   }
 ```
+
+## Creating a Custom Input Source
+
+Custom input sources follow the framework's `SO_` / `Data_` / `Runtime` extension pattern and can live outside the Core assembly.
+
+1. Add a new identifier for your device in `Enum_InputSources`(Located under `PixelDot2D -> Core -> Scripts -> Input -> Enums)`:
+
+```diff
+  public enum Enum_InputSources
+  {
+      // ...
++     Custom,
+  }
+```
+
+2. Create a ScriptableObject definition (`Base_SO_InputSource`), a serializable data container (`Base_Data_InputSource`), and a runtime handler (`Base_InputSource`):
+
+> * **Automatic Discovery:** Using `GameStatics.M_SO_INPUT_SOURCE_PATH + "/[Custom] ..."` registers your custom source in the Creation Hub automatically.
+> * **Guaranteed Initialization:** `GetRuntimeInstance<T>(_data)` creates the runtime source and automatically invokes `Init(Base_Data_InputSource data)` with your serialized `_data` container, making the cast to `Data_InputSource_Custom` guaranteed.
+> * **Reference Blueprint:** Inspect `InputSource_Keyboard.cs` for a complete implementation—including conflict swapping, binary save/load serialization, and handling edge cases like unifying keyboard and mouse inputs via virtual surrogate keys.
+
+```csharp
+using PixelDot2D.Core;
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.InputSource;
+using System.IO;
+using UnityEngine;
+
+[CreateAssetMenu
+    (
+        fileName = "Input Source Custom",
+        menuName = GameStatics.M_SO_INPUT_SOURCE_PATH + "/[Custom] Input source",
+        order = (int)Enum_GameIndexOrders.Input_Source
+    )]
+public class SO_InputSource_Custom : Base_SO_InputSource
+{
+    #region Fields
+    [SerializeField] private Data_InputSource_Custom _data = new();
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public override Base_InputSource CreateRuntimeInstance()
+    {
+        return GetRuntimeInstance<InputSource_Custom>(_data);
+    }
+    //=========================================================================
+    public override Enum_InputSources GetInputSourceKey()
+    {
+        return Enum_InputSources.Custom;
+    }
+    #endregion
+}
+
+[System.Serializable]
+public class Data_InputSource_Custom : Base_Data_InputSource
+{
+    #region nonMonoBehaviour
+    //=========================================================================
+    public Data_InputSource_Custom() : base()
+    {
+    }
+    #endregion
+}
+
+public class InputSource_Custom : Base_InputSource
+{
+    #region Fields
+    private Data_InputSource_Custom _data;
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public InputSource_Custom() : base()
+    {
+        _data = null;
+    }
+    //=========================================================================
+    public override bool ChangeKeybind(Enum_PlayerKeybinds keybind)
+    {
+        return true;
+    }
+    //=========================================================================
+    public override string GetKeybindAsString(Enum_PlayerKeybinds keybind)
+    {
+        return "";
+    }
+    //=========================================================================
+    public override Vector2 GetMovementInputNormalized()
+    {
+        return Vector2.zero;
+    }
+    //=========================================================================
+    public override void Init(Base_Data_InputSource data)
+    {
+        _data = data as Data_InputSource_Custom;
+    }
+    //=========================================================================
+    public override void ISaveableAndLoadable_Load(BinaryReader reader, int majorPatchVersion, int loadVersion, int minorPatchVersion)
+    {
+    }
+    //=========================================================================
+    public override void ISaveableAndLoadable_OnLoadComplete(int majorPatchVersion, int loadVersion, int minorPatchVersion)
+    {
+    }
+    //=========================================================================
+    public override void ISaveableAndLoadable_OnPreLoad(int majorPatchVersion, int loadVersion, int minorPatchVersion)
+    {
+    }
+    //=========================================================================
+    public override void ISaveableAndLoadable_OnPreSave(int majorPatchVersion, int loadVersion, int minorPatchVersion)
+    {
+    }
+    //=========================================================================
+    public override void ISaveableAndLoadable_OnSaveComplete(int majorPatchVersion, int loadVersion, int minorPatchVersion)
+    {
+    }
+    //=========================================================================
+    public override void ISaveableAndLoadable_Save(BinaryWriter writer, int majorPatchVersion, int loadVersion, int minorPatchVersion)
+    {
+    }
+    //=========================================================================
+    public override bool IsKeybindBeingUsed(Enum_PlayerKeybinds keybind, Enum_InputState inputState)
+    {
+        return true;
+    }
+    //=========================================================================
+    public override void ResetBinds()
+    {
+    }
+    #endregion
+}
+
+```
+
+
 
 
 ## Runtime Rebinding Example
@@ -530,139 +666,4 @@ public class KeybindRebindMenu : MonoBehaviour
 ```
 
 
-
-## Creating a Custom Input Source
-
-Custom input sources follow the framework's `SO_` / `Data_` / `Runtime` extension pattern and can live outside the Core assembly.
-
-1. Add a new identifier for your device in `Enum_InputSources`(Located under `PixelDot2D -> Core -> Scripts -> Input -> Enums)`:
-
-```diff
-  public enum Enum_InputSources
-  {
-      // ...
-+     Custom,
-  }
-```
-
-2. Create a ScriptableObject definition (`Base_SO_InputSource`), a serializable data container (`Base_Data_InputSource`), and a runtime handler (`Base_InputSource`):
-
-> * **Automatic Discovery:** Using `GameStatics.M_SO_INPUT_SOURCE_PATH + "/[Custom] ..."` registers your custom source in the Creation Hub automatically.
-> * **Guaranteed Initialization:** `GetRuntimeInstance<T>(_data)` creates the runtime source and automatically invokes `Init(Base_Data_InputSource data)` with your serialized `_data` container, making the cast to `Data_InputSource_Custom` guaranteed.
-> * **Reference Blueprint:** Inspect `InputSource_Keyboard.cs` for a complete implementation—including conflict swapping, binary save/load serialization, and handling edge cases like unifying keyboard and mouse inputs via virtual surrogate keys.
-
-```csharp
-using PixelDot2D.Core;
-using PixelDot2D.Core.Enums;
-using PixelDot2D.Core.InputSource;
-using System.IO;
-using UnityEngine;
-
-[CreateAssetMenu
-    (
-        fileName = "Input Source Custom",
-        menuName = GameStatics.M_SO_INPUT_SOURCE_PATH + "/[Custom] Input source",
-        order = (int)Enum_GameIndexOrders.Input_Source
-    )]
-public class SO_InputSource_Custom : Base_SO_InputSource
-{
-    #region Fields
-    [SerializeField] private Data_InputSource_Custom _data = new();
-    #endregion
-
-    #region nonMonoBehaviour
-    //=========================================================================
-    public override Base_InputSource CreateRuntimeInstance()
-    {
-        return GetRuntimeInstance<InputSource_Custom>(_data);
-    }
-    //=========================================================================
-    public override Enum_InputSources GetInputSourceKey()
-    {
-        return Enum_InputSources.Custom;
-    }
-    #endregion
-}
-
-[System.Serializable]
-public class Data_InputSource_Custom : Base_Data_InputSource
-{
-    #region nonMonoBehaviour
-    //=========================================================================
-    public Data_InputSource_Custom() : base()
-    {
-    }
-    #endregion
-}
-
-
-public class InputSource_Custom : Base_InputSource
-{
-    #region Fields
-    private Data_InputSource_Custom _data;
-    #endregion
-
-    #region nonMonoBehaviour
-    //=========================================================================
-    public InputSource_Custom() : base()
-    {
-        _data = null;
-    }
-    //=========================================================================
-    public override bool ChangeKeybind(Enum_PlayerKeybinds keybind)
-    {
-        return true;
-    }
-    //=========================================================================
-    public override string GetKeybindAsString(Enum_PlayerKeybinds keybind)
-    {
-        return "";
-    }
-    //=========================================================================
-    public override Vector2 GetMovementInputNormalized()
-    {
-        return Vector2.zero;
-    }
-    //=========================================================================
-    public override void Init(Base_Data_InputSource data)
-    {
-        _data = data as Data_InputSource_Custom;
-    }
-    //=========================================================================
-    public override void ISaveableAndLoadable_Load(BinaryReader reader, int majorPatchVersion, int loadVersion, int minorPatchVersion)
-    {
-    }
-    //=========================================================================
-    public override void ISaveableAndLoadable_OnLoadComplete(int majorPatchVersion, int loadVersion, int minorPatchVersion)
-    {
-    }
-    //=========================================================================
-    public override void ISaveableAndLoadable_OnPreLoad(int majorPatchVersion, int loadVersion, int minorPatchVersion)
-    {
-    }
-    //=========================================================================
-    public override void ISaveableAndLoadable_OnPreSave(int majorPatchVersion, int loadVersion, int minorPatchVersion)
-    {
-    }
-    //=========================================================================
-    public override void ISaveableAndLoadable_OnSaveComplete(int majorPatchVersion, int loadVersion, int minorPatchVersion)
-    {
-    }
-    //=========================================================================
-    public override void ISaveableAndLoadable_Save(BinaryWriter writer, int majorPatchVersion, int loadVersion, int minorPatchVersion)
-    {
-    }
-    //=========================================================================
-    public override bool IsKeybindBeingUsed(Enum_PlayerKeybinds keybind, Enum_InputState inputState)
-    {
-        return true;
-    }
-    //=========================================================================
-    public override void ResetBinds()
-    {
-    }
-    #endregion
-
-}
-```
 
