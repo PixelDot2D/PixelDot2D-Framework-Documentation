@@ -454,7 +454,7 @@ public class KeybindListener : MonoBehaviour
 
 - **`ChangeKeybind(Enum_PlayerKeybinds)`:** Listens for the next key or gamepad button press and assigns it to the specified action, returning `true` on the frame a new bind is captured.
   - *Automatic Swap Behavior:* If the newly pressed key or button is already assigned to another action, `KeybindManager` automatically swaps their bindings so no action is ever left unbound (for example, if **Attack** is bound to `Left Click` and the player rebinds **Interact** to `Left Click`, **Attack** automatically receives **Interact**'s previous binding).
-- **`SetDefaultBinds()`:** Restores all keybinds back to the defaults defined in your `InputSource_*` classes.
+- **`SetDefaultBinds()`:** Restores all keybinds back to the defaults defined in the Input Source ScriptableObject.
 - **`GetKeybindAsStringWithKeybindName(deviceSeparator, bindSeparator, params Enum_PlayerKeybinds[])`:** Formats one or more actions alongside their bound keys into a UI-ready string (for example, separating Keyboard and Gamepad binds with `" / "` and multiple actions with `", "`).
 
 
