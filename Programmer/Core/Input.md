@@ -43,9 +43,9 @@ public Vector2 GetMovementInputNormalizedWithToleranceSnap(float tolerance = M_I
 public bool ChangeKeybind(Enum_PlayerKeybinds keybind);
 ```
 > Listens for the first valid input across active devices and rebinds `keybind` exclusively on the device that received the input (e.g., pressing a gamepad button rebinds the gamepad mapping while leaving the keyboard bind untouched).
->
-> > [!IMPORTANT]
-> > You must poll `ChangeKeybind(...)` inside `Update()` (or a controlled rebinding loop) while waiting for player input. Once it returns `true`, stop calling it to end the rebind listener.
+
+> [!IMPORTANT]
+> You must poll `ChangeKeybind(...)` inside `Update()` (or a controlled rebinding loop) while waiting for player input. Once it returns `true`, stop calling it to end the rebind listener.
 ---
 ```csharp
 public void SetDefaultBinds();
