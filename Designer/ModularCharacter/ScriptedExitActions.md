@@ -188,7 +188,7 @@ Exits after a randomized duration in seconds.
 
 ---
 
-## On Damage Taken
+### On Damage Taken
 
 Triggers a state exit when the character receives incoming damage. You can use this as a simple on-hit trigger (such as entering a Hitstun state) or to simulate per-state super armor by configuring a cumulative damage threshold. Tracked damage values automatically reset whenever the state exits or re-enters.
 
