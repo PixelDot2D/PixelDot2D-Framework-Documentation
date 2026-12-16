@@ -383,7 +383,7 @@ public bool ChangeKeybind(Enum_PlayerKeybinds keybind);
 ```csharp
 public void SetDefaultBinds();
 ```
-> Resets all registered input sources back to the default key mappings defined inside each source's `SetDefaultBinds()` implementation.
+> Resets all registered input sources back to the default key mappings defined by the Input Source ScriptableObject.
 ---
 
 ### UI Formatting & Tooling Helpers
