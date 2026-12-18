@@ -70,7 +70,7 @@ public class PooledObject_Example : Base_PooledObject<ObjectPoolManager_Example,
     {
     }
     //=========================================================================
-    public override void OnDisablePooledObject()
+    protected override void OnDisablePooledObject()
     {
     }
     #endregion
