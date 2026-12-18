@@ -134,6 +134,7 @@ Select `Projectile_Blueprint` and expand **Projectile Object Data**:
 
 <img width="1140" height="757" alt="image" src="https://github.com/user-attachments/assets/491d3ad5-b185-4117-a631-9ed46e67e313" />
 
+---
 - **Visual Behaviour:** Create a visual behaviour asset via **Creation Hub -> Combat -> Projectiles -> Visual Behaviour** and assign it here:
 
 ---
