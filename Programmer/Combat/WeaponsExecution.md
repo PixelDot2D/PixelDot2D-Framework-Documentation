@@ -89,9 +89,9 @@ public class SO_WeaponizedModule_Execution_CustomExecution : Base_SO_WeaponizedM
         return Enum_WeaponizedModuleExecutionType.CustomExecution;
     }
     //=========================================================================
-    public override Base_State_WeaponizedModule_Execution GetRuntimeInstance()
+    public override Base_State_WeaponizedModule_Execution CreateRuntimeInstance(WeaponizedModule owner)
     {
-        return new State_WeaponizedModule_Execution_CustomExecution();
+        return GetRuntimeInstance<State_WeaponizedModule_Execution_CustomExecution, WeaponizedModule>(owner, false);
     }
     #endregion
 }
@@ -200,5 +200,6 @@ public class State_WeaponizedModule_Execution_CustomExecution : Base_State_Weapo
     }
     #endregion
 }
+
 
 ```
