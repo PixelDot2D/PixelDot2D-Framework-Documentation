@@ -132,7 +132,7 @@ public class SO_ModularGate_CustomGate : Base_SO_ModularGate
     //=========================================================================
     public override Base_State_ModularGate CreateRuntimeInstance(Base_State_Passive passive)
     {
-        return GetRuntimeInstance<State_ModularGate_CustomGate, Base_State_Passive>(passive);
+        return GetRuntimeInstance<State_ModularGate_CustomGate, Base_State_Passive>(passive, true);
     }
     //=========================================================================
     public override Base_Data_State GetData()
@@ -272,7 +272,7 @@ public class SO_ModularExecution_CustomExecution : Base_SO_ModularExecution
     //=========================================================================
     public override Base_State_ModularExecution CreateRuntimeInstance(Base_State_Passive passive)
     {
-        return GetRuntimeInstance<State_ModularExecution_CustomExecution, Base_State_Passive>(passive);
+        return GetRuntimeInstance<State_ModularExecution_CustomExecution, Base_State_Passive>(passive, true);
     }
     //=========================================================================
     public override Base_Data_State GetData()
@@ -385,7 +385,7 @@ public class SO_ModularExit_CustomExit : Base_SO_ModularExit
     //=========================================================================
     public override Base_State_ModularExit CreateRuntimeInstance(Base_State_Passive passive)
     {
-        return GetRuntimeInstance<State_ModularExit_CustomExit, Base_State_Passive>(passive);
+        return GetRuntimeInstance<State_ModularExit_CustomExit, Base_State_Passive>(passive, true);
     }
     //=========================================================================
     public override Base_Data_State GetData()
