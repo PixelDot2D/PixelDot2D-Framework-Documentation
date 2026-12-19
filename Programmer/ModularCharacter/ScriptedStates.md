@@ -67,7 +67,7 @@ public class SO_Scripted_SubAction_CustomSubAction : Base_SO_Scripted_SubAction
     //=========================================================================
     public override Base_State_Scripted_SubAction CreateRuntimeInstance(State_ModularCharacter_Scripted owner)
     {
-        return GetRuntimeInstance<State_Scripted_SubAction_CustomSubAction, State_ModularCharacter_Scripted>(owner);
+        return GetRuntimeInstance<State_Scripted_SubAction_CustomSubAction, State_ModularCharacter_Scripted>(owner, true);
     }
     //=========================================================================
     public override Base_Data_State GetData()
@@ -182,7 +182,7 @@ public class SO_Scripted_ExitAction_CustomExitAction : Base_SO_Scripted_Exit
     //=========================================================================
     public override Base_State_Scripted_Exit CreateRuntimeInstance(State_ModularCharacter_Scripted owner)
     {
-        return GetRuntimeInstance<State_Scripted_ExitAction_CustomExitAction, State_ModularCharacter_Scripted>(owner);
+        return GetRuntimeInstance<State_Scripted_ExitAction_CustomExitAction, State_ModularCharacter_Scripted>(owner, true);
     }
     //=========================================================================
     public override Base_Data_State GetData()
@@ -301,7 +301,7 @@ public class SO_Scripted_Gate_CustomGate : Base_SO_Scripted_Gate
     //=========================================================================
     public override Base_State_Scripted_Gate CreateRuntimeInstance(State_ModularCharacter_Scripted scriptedState)
     {
-        return GetRuntimeInstance<State_Scripted_Gate_CustomGate, State_ModularCharacter_Scripted>(scriptedState);
+        return GetRuntimeInstance<State_Scripted_Gate_CustomGate, State_ModularCharacter_Scripted>(scriptedState, true);
     }
     //=========================================================================
     public override Base_Data_State GetData()
