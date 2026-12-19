@@ -41,8 +41,13 @@ Because the underlying architecture mirrors the rest of the framework, this sect
 
 
 > [!CAUTION]
-> **Match the Target Sub-Library's Pooling Flag**
-> Because **Shared** acts purely as cross-assembly glue, it does not define its own instance-lifecycle rules. When overriding `CreateRuntimeInstance`, always pass the exact same boolean flag (`true` for pooled/flyweight vs. `false` for shared instances) that the target sub-library uses for its native states (for example, `false` when extending `RB2DMovement`, or `true` when extending `ModularCharacter`). Mismatching this flag will break the sub-library's ownership and state-reset expectations.
+> **Match the Target Sub-Library's `Enter` Lifecycle Flag**
+> Because **Shared** acts purely as cross-assembly glue, it defers instance lifecycle timing to whichever sub-library you are extending. When calling `GetRuntimeInstance<TState, TOwner>(owner, autoCallEnter)` inside `CreateRuntimeInstance`, always pass the exact same boolean flag used by that target sub-library's native states:
+> * **`true` (e.g., `ModularCharacter`):** `GetRuntimeInstance` automatically invokes `Enter` when retrieving or pooling the instance.
+> * **`false` (e.g., `RB2DMovement`):** `GetRuntimeInstance` skips `Enter` because the orchestrator lazily retrieves the instance and manually invokes `Enter` later with a fresh payload.
+> 
+> Passing the wrong flag will either fire `Enter` prematurely before payload setup or skip `Enter` initialization altogether.
+
 
 ---
 
