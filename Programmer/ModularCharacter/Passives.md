@@ -364,7 +364,7 @@ An Exit controls **when** an active passive expires and cleans itself up. Overri
 using PixelDot2D.Core;
 using PixelDot2D.Core.Enums;
 using PixelDot2D.Core.Utility;
-using PixelDot2D.ModularCharacter.Combat;
+using PixelDot2D.ModularCharacter;
 using PixelDot2D.ModularCharacter.Passives.States;
 using PixelDot2D.ModularCharacter.Passives.States.Exits;
 using UnityEngine;
