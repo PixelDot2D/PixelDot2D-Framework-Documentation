@@ -112,6 +112,7 @@ A Gate controls **when** a passive triggers. Override the broker hook your gate 
 using PixelDot2D.Core;
 using PixelDot2D.Core.Enums;
 using PixelDot2D.Core.Utility;
+using PixelDot2D.ModularCharacter;
 using PixelDot2D.ModularCharacter.Passives.States;
 using PixelDot2D.ModularCharacter.Passives.States.Gates;
 using UnityEngine;
@@ -224,7 +225,6 @@ public class State_ModularGate_CustomGate : Base_State_ModularGate
     }
     #endregion
 }
-
 
 ```
 
