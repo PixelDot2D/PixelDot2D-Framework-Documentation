@@ -93,9 +93,9 @@ public class SO_WeaponizedModule_VirtualTransform_CustomVT : Base_SO_WeaponizedM
         return Enum_WeaponizedModuleVirtualTransformType.YourCustomVirtualTransformType;
     }
     //=========================================================================
-    public override Base_State_WeaponizedModule_VirtualTransform GetRuntimeInstance()
+    public override Base_State_WeaponizedModule_VirtualTransform CreateRuntimeInstance(WeaponizedModule owner)
     {
-        return new State_WeaponizedModule_VirtualTransform_CustomVT();
+        return GetRuntimeInstance<State_WeaponizedModule_VirtualTransform_CustomVT, WeaponizedModule>(owner, false);
     }
     #endregion
 }
@@ -188,4 +188,5 @@ public class State_WeaponizedModule_VirtualTransform_CustomVT : Base_State_Weapo
     }
     #endregion
 }
+
 ```
