@@ -211,9 +211,9 @@ public class SO_CustomMovement : Base_SO_RB2DMovement
         return Enum_RB2DMovementType.CustomMovement;
     }
     //=========================================================================
-    public override Base_State_RB2DMovement GetRuntimeInstance()
+    public override Base_State_RB2DMovement CreateRuntimeInstance(RB2DMovementManager owner)
     {
-        return new State_CustomMovement();
+        return GetRuntimeInstance<State_CustomMovement, RB2DMovementManager>(owner, false);
     }
     #endregion
 }
