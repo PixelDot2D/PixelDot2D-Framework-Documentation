@@ -37,6 +37,16 @@ Because the underlying architecture mirrors the rest of the framework, this sect
 * **Identical Extension Workflow:** Custom passives, exit conditions, item components, and scripted states in `Shared` inherit from the same base classes and use the same Creation Hub workflows as standard sub-libraries.
 * **Template-Driven:** Rather than re-explaining base framework mechanics, the following pages focus strictly on how to structure your initialization block using the static character validator and how to consume the verified character wrapper in your custom logic.
 
+---
+
+
+> [!CAUTION]
+> **Match the Target Sub-Library's Pooling Flag**
+> Because **Shared** acts purely as cross-assembly glue, it does not define its own instance-lifecycle rules. When overriding `CreateRuntimeInstance`, always pass the exact same boolean flag (`true` for pooled/flyweight vs. `false` for shared instances) that the target sub-library uses for its native states (for example, `false` when extending `RB2DMovement`, or `true` when extending `ModularCharacter`). Mismatching this flag will break the sub-library's ownership and state-reset expectations.
+
+---
+
+
 
 
 
