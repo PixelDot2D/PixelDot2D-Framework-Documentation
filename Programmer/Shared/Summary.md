@@ -42,11 +42,12 @@ Because the underlying architecture mirrors the rest of the framework, this sect
 
 > [!CAUTION]
 > **Match the Target Sub-Library's `Enter` Lifecycle Flag**
-> Because **Shared** acts purely as cross-assembly glue, it defers instance lifecycle timing to whichever sub-library you are extending. When calling `GetRuntimeInstance<TState, TOwner>(owner, autoCallEnter)` inside `CreateRuntimeInstance`, always pass the exact same boolean flag used by that target sub-library's native states:
-> * **`true` (e.g., `ModularCharacter`):** `GetRuntimeInstance` automatically invokes `Enter` when retrieving or pooling the instance.
-> * **`false` (e.g., `RB2DMovement`):** `GetRuntimeInstance` skips `Enter` because the orchestrator lazily retrieves the instance and manually invokes `Enter` later with a fresh payload.
+> Because **Shared** acts purely as cross-assembly glue, it relies on the target sub-library's orchestrator to manage state memory and lifecycle timing. When calling `GetRuntimeInstance<TState, TOwner>(owner, callEnterOnCreate)` inside `CreateRuntimeInstance`, always pass the exact same boolean flag used by that target sub-library's native states:
+> * **`true` (e.g., `ModularCharacter`):** Calls `State.Enter(this)` **once** upon initial creation to unpack ScriptableObject data into persistent memory, skipping `Enter` on subsequent pool reuses to avoid GC allocations.
+> * **`false` (e.g., `RB2DMovement`):** Skips `Enter` on creation so the orchestrator can pool the instance upfront and manually call `Enter` whenever it needs to pass a fresh payload.
 > 
-> Passing the wrong flag will either fire `Enter` prematurely before payload setup or skip `Enter` initialization altogether.
+> Mismatching this flag will either unpack data at the wrong time or bypass `Enter` initialization altogether.
+
 
 
 ---
