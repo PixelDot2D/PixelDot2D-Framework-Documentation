@@ -85,7 +85,7 @@ public class SO_ModularCharacter_CustomConcreteClass : Base_SO_ModularCharacter
     //=========================================================================
     public override Base_State_ModularCharacter CreateRuntimeInstance(ModularCharacterController controller)
     {
-        return GetRuntimeInstance<State_ModularCharacter_CustomConcreteClass, ModularCharacterController>(controller);
+        return GetRuntimeInstance<State_ModularCharacter_CustomConcreteClass, ModularCharacterController>(controller, true);
     }
     //=========================================================================
     public override Base_Data_State GetData()
