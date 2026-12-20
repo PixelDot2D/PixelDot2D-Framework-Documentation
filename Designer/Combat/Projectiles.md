@@ -103,7 +103,7 @@ Click **Movement Pattern** to ping and open `Projectile_Sequence` inside the `Se
 
 Select the Projectile Execution asset to configure damage and multi-shot parameters:
 
-<img width="860" height="650" alt="image" src="https://github.com/user-attachments/assets/b57359d0-c5fa-47ed-92be-5ae7c0622776" />
+<img width="875" height="676" alt="image" src="https://github.com/user-attachments/assets/f5475565-d379-454f-bf05-37ee1c486eaa" />
 
 ### Damage & Scaling
 - **Flat Damage:** Base damage dealt per hit.
@@ -113,6 +113,8 @@ Select the Projectile Execution asset to configure damage and multi-shot paramet
 
 *(Note: Raw damage and scaling values are passed into `DamageData` without pre-calculating final damage. See [Template Combat Entity and Prefabs](TemplateCombatEntityAndPrefabs.md) for how `IWeaponizable` and `IDamageable` resolve hits.)*
 
+- **Execution Visual SFX:** Optional **Core Visual SFX** asset spawned at the Virtual Transform's position when the execution triggers (each execution type handles the exact spawn timing internally).
+- **On Damage Visual SFX:** Optional **Core Visual SFX** asset spawned at the hit contact point whenever this execution deals damage.
 - **Projectile Blueprint:** Already pre-wired by the macro.
 - **Number Of Shots:** Total projectiles fired per trigger.
   - *Note:* When using a **Formation State** on the blueprint, Unity's Inspector cannot recalculate the shot count immediately upon selection. Nudge the field (type or delete a digit) to trigger `OnValidate` and auto-populate the exact formation point count.
