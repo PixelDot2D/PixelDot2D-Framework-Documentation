@@ -22,7 +22,7 @@ You can create a standalone blueprint or generate a complete folder matrix using
 ### Single Asset Creation
 Navigate to **Items -> Item Blueprint** inside the Creation Hub to generate a single `SO_ItemBlueprint` asset.
 
-<img width="1056" height="737" alt="image" src="https://github.com/user-attachments/assets/d9488514-3b1d-4c30-a298-a216d1267b47" />
+<img width="960" height="783" alt="image" src="https://github.com/user-attachments/assets/241ca7a4-7fb8-48e8-9b4c-64dd4e90bc92" />
 
 ### Bulk Matrix Creation
 Navigate to **Macros -> Items -> Bulk Creation -> Build Item Blueprint Matrix** to automatically scaffold a dedicated item folder containing three organized subfolders (`Components`, `ID`, and `Requirements`) alongside the `SO_ItemBlueprint` asset itself.
