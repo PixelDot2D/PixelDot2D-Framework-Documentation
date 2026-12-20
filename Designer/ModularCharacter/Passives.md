@@ -84,7 +84,7 @@ Use this quick-reference matrix when pairing **Passive Executions** with **Passi
 
 | Passive Execution | Compatible Passive Gate(s) | Notes & Constraints |
 | :--- | :--- | :--- |
-| **Apply Passive** | All Gates | Compatible with every Gate. |
+| **Apply Passive** | All Gates | Compatible with every Gate. When paired with On Collision Stay Gate, it applies the passive to self (if enabled) and any characters inside the collision shape that match the configured Target Alignment (Friendlies, Enemies, or Both)—great for AoE buffs or debuffs. |
 | **Apply Stat Modifiers** | All Gates | Compatible with every Gate. |
 | **Change Master Blueprint State** | **No Gate** only | Must use the **No Gate** asset. |
 | **Change State** | All Gates | Compatible with every Gate. |
