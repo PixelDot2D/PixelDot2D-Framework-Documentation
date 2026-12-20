@@ -9,7 +9,7 @@ Animation assets created here are universal and can be plugged into any componen
 1. Press **Ctrl + E** or right-click in the Project window and select **PixelDot2D -> Open Advanced Creation Hub**.
 2. In the creation window, navigate to **Core -> Animation** and click **Create Asset**.
 
-<img width="1120" height="726" alt="image" src="https://github.com/user-attachments/assets/3f579f68-7507-40a1-ae6f-baf7380f87da" />
+<img width="957" height="771" alt="image" src="https://github.com/user-attachments/assets/9180e1c5-c285-46c4-9805-78dfc92d6581" />
 
 ## ScriptableObject Parameters
 
