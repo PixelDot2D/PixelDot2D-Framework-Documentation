@@ -30,7 +30,7 @@ The macro generates a folder structure with three empty folders for your weapon 
 
 Expand the **Execution** folder and select `Hitscan_Execution`:
 
-<img width="922" height="707" alt="image" src="https://github.com/user-attachments/assets/819e8ffa-2672-42b0-806f-3adc9db9c93a" />
+<img width="930" height="758" alt="image" src="https://github.com/user-attachments/assets/03925506-47b1-4317-a0d0-5dff38261a68" />
 
 ### Damage & Scaling
 - **Flat Damage:** Base damage dealt per hit.
@@ -40,7 +40,8 @@ Expand the **Execution** folder and select `Hitscan_Execution`:
 
 *(Note: Raw damage and scaling values are passed into `DamageData` without pre-calculating final damage. See [Template Combat Entity and Prefabs](TemplateCombatEntityAndPrefabs.md) for how `IWeaponizable` and `IDamageable` resolve hits.)*
 
-### Box Cast & Multi-Shot Settings
+- **Execution Visual SFX:** Optional **Core Visual SFX** asset spawned at the Virtual Transform's position when the execution triggers (each execution type handles the exact spawn timing internally).
+- **On Damage Visual SFX:** Optional **Core Visual SFX** asset spawned at the hit contact point whenever this execution deals damage.
 - **Size:** Dimensions of the box cast (`X` = maximum reach/length, `Y` = beam thickness/width). In most cases, use a very small `Y` value for a thin ray-like cast, or increase `Y` for wide beams.
 - **Max Hits:** Maximum number of targets or obstacles the cast can penetrate before stopping. For example, if **Max Hits** is `1` and two enemies or walls are lined up, the cast stops at the first object hit.
 - **Number Of Shots:** Total hitscan casts fired per trigger.
