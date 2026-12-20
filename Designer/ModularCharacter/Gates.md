@@ -9,9 +9,9 @@
 
 To create a Gate asset:
 1. Press **Ctrl + E** or right-click in the Project window and select **PixelDot2D -> Open Advanced Creation Hub**.
-2. Navigate to **ModularCharacter -> States -> Scripted State -> Scripted Gates**.
+2. Navigate to **ModularCharacter -> Scripted State Actions -> Gates**.
 
-<img width="1065" height="747" alt="image" src="https://github.com/user-attachments/assets/f4daaa94-adf9-463f-a7bc-c5934dd0d468" />
+<img width="1232" height="767" alt="image" src="https://github.com/user-attachments/assets/902b7f9c-dd2f-42b8-9612-5b9ad7f273a7" />
 
 ---
 
