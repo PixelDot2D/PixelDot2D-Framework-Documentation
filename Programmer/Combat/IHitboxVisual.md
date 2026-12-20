@@ -31,7 +31,7 @@ namespace PixelDot2D.Combat.Interfaces
     public interface IHitboxVisual
     {
         public void IHitboxVisual_OnHitboxEnded();
-        public void IHitboxVisual_OnSuccessfulDamgeDone(Vector2 ContactPoint);
+        public void IHitboxVisual_OnSuccessfulDamageDone(Vector2 ContactPoint);
     }
 }
 ```
