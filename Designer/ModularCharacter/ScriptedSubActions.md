@@ -8,7 +8,7 @@
 
 To create a Sub Action asset:
 1. Press **Ctrl + E** or right-click in the Project window and select **PixelDot2D -> Open Advanced Creation Hub**.
-2. Navigate to **ModularCharacter -> Scripted State Actions -> Scripted Sub Actions**.
+2. Navigate to **ModularCharacter -> Scripted State Actions -> Sub Actions**.
 
 <img width="1237" height="782" alt="image" src="https://github.com/user-attachments/assets/83e28773-1734-4519-aa12-fcff8f3936c5" />
 
