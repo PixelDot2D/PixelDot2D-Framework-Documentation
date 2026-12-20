@@ -80,9 +80,9 @@ Hot-swaps a specific State ScriptableObject directly into the character's active
 
 To create an Exit Action asset:
 1. Press **Ctrl + E** or right-click in the Project window and select **PixelDot2D -> Open Advanced Creation Hub**.
-2. Navigate to **ModularCharacter -> States -> Scripted State -> Scripted Exit Actions**.
+2. Navigate to **ModularCharacter -> Scripted State Actions -> Exit Actions**.
 
-<img width="1090" height="765" alt="image" src="https://github.com/user-attachments/assets/d72564aa-b336-4834-a895-7dafab02e423" />
+<img width="1247" height="782" alt="image" src="https://github.com/user-attachments/assets/851a784e-a25d-41b9-a9cb-21d6c2ff9809" />
 
 ---
 
