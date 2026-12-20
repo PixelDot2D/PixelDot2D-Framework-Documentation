@@ -7,9 +7,9 @@
 
 To create a Main Action asset:
 1. Press **Ctrl + E** or right-click in the Project window and select **PixelDot2D -> Open Advanced Creation Hub**.
-2. Navigate to **ModularCharacter -> States -> Scripted State -> Scripted Main Actions**.
+2. Navigate to **ModularCharacter -> Scripted State Actions -> Main Actions**.
 
-<img width="1125" height="755" alt="image" src="https://github.com/user-attachments/assets/b6d298ac-0adf-4f21-b504-11cd405d9568" />
+<img width="1242" height="767" alt="image" src="https://github.com/user-attachments/assets/a371b3b1-694c-4a25-95ac-2582fb67f948" />
 
 ---
 
