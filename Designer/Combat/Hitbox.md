@@ -30,7 +30,7 @@ The macro generates a folder structure with three empty folders for your weapon 
 
 Expand the **Execution** folder and select the Hitbox ScriptableObject:
 
-<img width="922" height="957" alt="image" src="https://github.com/user-attachments/assets/18145f28-37f6-4f83-828b-265839b696df" />
+<img width="926" height="981" alt="image" src="https://github.com/user-attachments/assets/262eded6-18bb-4b3c-8f68-09d292dd45e1" />
 
 ### Damage & Scaling
 - **Flat Damage:** Base damage dealt per hit.
@@ -40,7 +40,8 @@ Expand the **Execution** folder and select the Hitbox ScriptableObject:
 
 *(Note: Raw damage and scaling values are passed into `DamageData` without pre-calculating final damage. See [Template Combat Entity and Prefabs](TemplateCombatEntityAndPrefabs.md) for how `IWeaponizable` and `IDamageable` resolve hits.)*
 
-### Spatial & Timing Settings
+- **Execution Visual SFX:** Optional **Core Visual SFX** asset spawned at the Virtual Transform's position when the execution triggers (each execution type handles the exact spawn timing internally).
+- **On Damage Visual SFX:** Optional **Core Visual SFX** asset spawned at the hit contact point whenever this execution deals damage.
 - **Visual:** Visual asset rendered for this hitbox (explained in Step 4).
 - **Hit Box Rotation Update Type:**
   - **Snapshot:** Captures the Virtual Transform's rotation at the moment of execution and holds that angle for the rest of the duration.
