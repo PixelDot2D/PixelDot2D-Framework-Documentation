@@ -36,172 +36,296 @@ using PixelDot2D.Items.Merchant;
 using PixelDot2D.ModularCharacter;
 using PixelDot2D.ModularCharacter.Enums;
 using PixelDot2D.ModularCharacter.Interfaces;
+using PixelDot2D.ModularCharacter.Passives.States;
+using PixelDot2D.Shared;
 using PixelDot2D.Shared.Extensions;
-using System.Collections.Generic;
+using PixelDot2D.Shared.Items;
+using PixelDot2D.Shared.ModularCharacter;
 using UnityEngine;
 
-namespace PixelDot2D.Shared
+public class CompleteCharacter : MonoBehaviour,
+IModularCharacter, IWeaponizable, IDamageable, ICharacterInventory, ICurrency
 {
-    public class CompleteCharacter : MonoBehaviour,
-    IModularCharacter, IWeaponizable, IDamageable, ICharacterInventory, ICurrency
+    #region Fields
+    //SerializeFields
+    [SerializeField] private Shared_ModularCharacterBluePrint _characterBlueprint = null;
+    [Header("Modular Character")]
+    [SerializeField] private Rigidbody2D _rb = null;
+    [SerializeField] private SpriteRenderer _sr = null;
+    [SerializeField] private Collider2D _collisionCollider = null;
+    [SerializeField] private EnumToArrayOfClasses<Enum_Stat, Stat> _stats = new();
+    //Accessors
+    //Private
+    // SerializeField for debugging view
+    [Header("Inventory")]
+    [SerializeField] private CharacterInventory _inventory;
+    [Header("Currencies")]
+    // SerializeField for debugging view
+    [SerializeField] private Currency _currency;
+    [Header("Debugging")]
+    //SerializeField for Debug view.
+    [SerializeField] private ModularCharacterController _characterController;
+
+    private Shared_CharacterBlueprintData _pendingData;
+    private const int _MAX_STACK_COUNT_FOR_ON_USE_ITEMS = 1;
+    //Public
+    #endregion
+
+    #region MonoBehaviour
+    //=========================================================================
+    private void OnDestroy()
     {
-        #region Fields
-        [Header("Modular Character")]
-        [SerializeField] private ModularCharacterBluePrint _characterBlueprint = null;
-        [SerializeField] private Rigidbody2D _rb = null;
-        [SerializeField] private SpriteRenderer _sr = null;
-        [SerializeField] private Collider2D _collisionCollider = null;
-        [SerializeField] private EnumToArrayOfClasses<Enum_Stat, Stat> _stats = new();
-
-        [Header("Inventory")]
-        [SerializeField] private int _inventorySize = 10;
-        [SerializeField] private CharacterInventory _inventory;
-
-        [Header("Currencies")]
-        [SerializeField] private Dictionary<Enum_Currency, uint> _startingCurrencies = new();
-        [SerializeField] private Currency _currency;
-
-        [Header("Debugging")]
-        [SerializeField] private ModularCharacterController _characterController;
-        #endregion
-
-        #region MonoBehaviour
-        //=========================================================================
-        private void OnDestroy()
-        {
-            _characterController?.Destroy();
-        }
-        //=========================================================================
-        private void OnValidate()
-        {
-            _stats.Validate();
-        }
-        //=========================================================================
-        private void Awake()
-        {
-            _stats.Init();
-            _characterController = new();
-        }
-        //=========================================================================
-        private void Start()
-        {
-            _inventory = new();
-            _inventory.Init(_characterController, _inventorySize);
-            _currency = new();
-            _currency.AddCurrency(_startingCurrencies, Enum_CurrencyMissingAction.Unlock);
-
-            _characterController.Init(this, _characterBlueprint);
-        }
-        //=========================================================================
-        private void Update()
-        {
-            _characterController.Update(Time.deltaTime);
-        }
-        //=========================================================================
-        private void FixedUpdate()
-        {
-            _characterController.FixedUpdate(Time.deltaTime);
-        }
-        #endregion
-
-        #region nonMonoBehaviour
-        //=========================================================================
-        public Collider2D IModularCharacter_GetCollisionCollider()
-        {
-            return _collisionCollider;
-        }
-        //=========================================================================
-        public ModularCharacterController IModularCharacter_GetController()
-        {
-            return _characterController;
-        }
-        //=========================================================================
-        public GameObject IModularCharacter_GetOrigin()
-        {
-            return gameObject;
-        }
-        //=========================================================================
-        public Rigidbody2D IModularCharacter_GetRigidbody()
-        {
-            return _rb;
-        }
-        //=========================================================================
-        public SpriteRenderer IModularCharacter_GetSR()
-        {
-            return _sr;
-        }
-        //=========================================================================
-        public Stat IModularCharacter_GetStat(Enum_Stat stat)
-        {
-            return _stats[stat];
-        }
-        //=========================================================================
-        public float IDamageable_TakeDamage(Combat.DamageData damageData)
-        {
-            DamageData converted = damageData.ToCharacterDamageData();
-
-            return _characterController.DamageCharacter(converted);
-        }
-        //=========================================================================
-        public void IWeaponizable_OnSuccessfulDamageDone(Combat.DamageReport damageReport)
-        {
-            _characterController.OnSuccessfulDamageDone(damageReport.ToCharacterDamageReport());
-        }
-        //=========================================================================
-        public Combat.DamageData IWeaponizable_GetDamage(Combat.DamageData damageData)
-        {
-            DamageData characterDamage = damageData.ToCharacterDamageData();
-            _characterController.GetDamage(ref characterDamage);
-
-            return characterDamage.ToCombatDamageData(damageData);
-        }
-        //=========================================================================
-        public Enum_SideScrollerFacingDirection IWeaponizable_GetFacingDirection()
-        {
-            return _characterController.GetFacingDirection();
-        }
-        //=========================================================================
-        public int IWeaponizable_GetObstacleLayers()
-        {
-            return _characterController.GetFilter(Enum_ModularCharacterFilter.Obstacles);
-        }
-        //=========================================================================
-        public int IWeaponizable_GetValidTargetLayers()
-        {
-            return _characterController.GetFilter(Enum_ModularCharacterFilter.Enemies);
-        }
-        //=========================================================================
-        public (bool isValidCoordinates, Vector2 coordinates) IWeaponizable_GetTargetCoordinates()
-        {
-            return _characterController.GetHostileTargetsCenter();
-        }
-        //=========================================================================
-        public Combat.Enums.Enum_EntityType IDamageable_GetEntityType()
-        {
-            return (Combat.Enums.Enum_EntityType)_characterBlueprint.m_CharacterAttributes.m_EntityType;
-        }
-        //=========================================================================
-        public bool AddItem(SO_ItemBlueprint item, int stackCount)
-        {
-            return _inventory.TryAddItem(item, stackCount);
-        }
-        //=========================================================================
-        public void TryUseItem(int inventorySlot)
-        {
-            _inventory.TryUseItem(inventorySlot);
-        }
-        //=========================================================================
-        public CharacterInventory ICharacterInventory_GetCharacterInventory()
-        {
-            return _inventory;
-        }
-        //=========================================================================
-        public Currency ICurrency_GetCurrency()
-        {
-            return _currency;
-        }
-        #endregion
+        SharedAssemblyValidator.ForceRemoveCharacterOnDestroy(this);
+        _characterController?.Destroy();
     }
+    //=========================================================================
+    private void OnValidate()
+    {
+        _stats.Validate();
+    }
+    //=========================================================================
+    private void Awake()
+    {
+        _stats.Init();
+        _characterController = new();
+    }
+    //=========================================================================
+    private void Start()
+    {
+        _inventory = new();
+        _inventory.
+        Init
+        (
+            _characterController,
+            _characterBlueprint.m_SharedCharacterData.m_StartingInventorySize
+        );
+
+        _currency = new();
+
+        _characterController.Init(this, _characterBlueprint.m_CharacterBlueprint);
+        ApplySharedBlueprintSetup(_characterBlueprint.m_SharedCharacterData);
+    }
+    //=========================================================================
+    private void Update()
+    {
+        _characterController.Update(Time.deltaTime);
+    }
+    //=========================================================================
+    private void FixedUpdate()
+    {
+        _characterController.FixedUpdate(Time.deltaTime);
+        ApplyPendingSharedData();
+    }
+    #endregion
+
+    #region nonMonoBehaviour
+    //=========================================================================
+    public Collider2D IModularCharacter_GetCollisionCollider()
+    {
+        return _collisionCollider;
+    }
+    //=========================================================================
+    public ModularCharacterController IModularCharacter_GetController()
+    {
+        return _characterController;
+    }
+    //=========================================================================
+    public GameObject IModularCharacter_GetOrigin()
+    {
+        return gameObject;
+    }
+    //=========================================================================
+    public Rigidbody2D IModularCharacter_GetRigidbody()
+    {
+        return _rb;
+    }
+    //=========================================================================
+    public SpriteRenderer IModularCharacter_GetSR()
+    {
+        return _sr;
+    }
+    //=========================================================================
+    public Stat IModularCharacter_GetStat(Enum_Stat stat)
+    {
+        return _stats[stat];
+    }
+    //=========================================================================
+    public float IDamageable_TakeDamage(PixelDot2D.Combat.DamageData damageData)
+    {
+        DamageData converted = damageData.ToCharacterDamageData();
+
+        return _characterController.DamageCharacter(converted);
+    }
+    //=========================================================================
+    public void IWeaponizable_OnSuccessfulDamageDone(PixelDot2D.Combat.DamageReport damageReport)
+    {
+        _characterController.OnSuccessfulDamageDone(damageReport.ToCharacterDamageReport());
+    }
+    //=========================================================================
+    public PixelDot2D.Combat.DamageData IWeaponizable_GetDamage(PixelDot2D.Combat.DamageData damageData)
+    {
+        DamageData characterDamage = damageData.ToCharacterDamageData();
+        _characterController.GetDamage(ref characterDamage);
+
+        return characterDamage.ToCombatDamageData(damageData);
+    }
+    //=========================================================================
+    public Enum_SideScrollerFacingDirection IWeaponizable_GetFacingDirection()
+    {
+        return _characterController.GetFacingDirection();
+    }
+    //=========================================================================
+    public int IWeaponizable_GetObstacleLayers()
+    {
+        return _characterController.GetFilter(Enum_ModularCharacterFilter.Obstacles);
+    }
+    //=========================================================================
+    public int IWeaponizable_GetValidTargetLayers()
+    {
+        return _characterController.GetFilter(Enum_ModularCharacterFilter.Enemies);
+    }
+    //=========================================================================
+    public (bool isValidCoordinates, Vector2 coordinates) IWeaponizable_GetTargetCoordinates()
+    {
+        return _characterController.GetHostileTargetsCenter();
+    }
+    //=========================================================================
+    public PixelDot2D.Combat.Enums.Enum_EntityType IDamageable_GetEntityType()
+    {
+        Enum_EntityType entityType = _characterController.GetEntityType();
+
+        return (PixelDot2D.Combat.Enums.Enum_EntityType)entityType;
+    }
+    //=========================================================================
+    public bool AddItem(SO_ItemBlueprint item, int stackCount)
+    {
+        return _inventory.TryAddItem(item, stackCount);
+    }
+    //=========================================================================
+    public bool TryUseItem(int inventorySlot)
+    {
+        return _inventory.TryUseItem(inventorySlot);
+    }
+    //=========================================================================
+    public bool TryUseItem(SO_ItemBlueprint item)
+    {
+        return _inventory.TryUseItem(item);
+    }
+    //=========================================================================
+    public void QueueAddPassives(Base_SO_Passive[] passives)
+    {
+        _characterController.QueueAddPassives(this, passives);
+    }
+    //=========================================================================
+    public void QueueRemovePassives(Base_SO_Passive[] passives)
+    {
+        _characterController.QueueRemovePassives(passives);
+    }
+    //=========================================================================
+    public void QueueMasterBluePrintSwap(Shared_ModularCharacterBluePrint blueprint)
+    {
+        _characterController.QueueMasterBluePrintSwap(blueprint.m_CharacterBlueprint);
+        _pendingData = blueprint.m_SharedCharacterData;
+    }
+    //=========================================================================
+    public void ForceImmediateMasterBluePrintSwap(Shared_ModularCharacterBluePrint blueprint)
+    {
+        _characterController.ForceImmediateMasterBluePrintSwap(blueprint.m_CharacterBlueprint);
+        _pendingData = blueprint.m_SharedCharacterData;
+        ApplyPendingSharedData();
+    }
+    //=========================================================================
+    private void ApplyPendingSharedData()
+    {
+        if (_pendingData == null)
+        {
+            return;
+        }
+
+        ApplySharedBlueprintSetup(_pendingData);
+        _pendingData = null;
+    }
+    //=========================================================================
+    public void ClearInventory()
+    {
+        _inventory.ClearInventory();
+    }
+    //=========================================================================
+    public void UnequipAllItems()
+    {
+        _inventory.UnEquipAllGear();
+    }
+    //=========================================================================
+    public void ClearAllEquippedItems()
+    {
+        _inventory.ClearAllGear();
+    }
+    //=========================================================================
+    public CharacterInventory ICharacterInventory_GetCharacterInventory()
+    {
+        return _inventory;
+    }
+    //=========================================================================
+    public Currency ICurrency_GetCurrency()
+    {
+        return _currency;
+    }
+    //=========================================================================
+    public void Exit()
+    {
+        _characterController.Exit();
+        _pendingData = null;
+    }
+    //=========================================================================
+    private void ApplySharedBlueprintSetup(Shared_CharacterBlueprintData data)
+    {
+        SetInventoryAndCurrency(data);
+        TryUseStartingItems(data);
+        TryAddStartingItems(data);
+    }
+    //=========================================================================
+    private void SetInventoryAndCurrency(Shared_CharacterBlueprintData data)
+    {
+        _inventory.ClearAllGear();
+        _inventory.ClearInventory();
+
+        _inventory.AdjustInventorySize(data.m_StartingInventorySize);
+        _currency.ResetCurrencies();
+
+        foreach (var item in data.m_StartingCurrencies)
+        {
+            _currency.AddCurrency(item.Key, item.Value, Enum_CurrencyMissingAction.Unlock);
+        }
+    }
+    //=========================================================================
+    private void TryUseStartingItems(Shared_CharacterBlueprintData data)
+    {
+        SO_ItemBlueprint[] startingOnUseItems = data.m_StartingUsedItems;
+
+        for (int i = 0; i < startingOnUseItems.Length; i++)
+        {
+            if (!_inventory.TryAddItem(startingOnUseItems[i], _MAX_STACK_COUNT_FOR_ON_USE_ITEMS))
+            {
+                continue;
+            }
+
+            if (!_inventory.TryUseItem(startingOnUseItems[i]))
+            {
+                _inventory.TryRemoveItem(startingOnUseItems[i], _MAX_STACK_COUNT_FOR_ON_USE_ITEMS);
+            }
+        }
+    }
+    //=========================================================================
+    private void TryAddStartingItems(Shared_CharacterBlueprintData data)
+    {
+        ItemStackEntry[] entries = data.m_StartingInventoryItems;
+
+        for (int i = 0; i < entries.Length; i++)
+        {
+            _inventory.TryAddItem(entries[i].m_Item, entries[i].m_StackCount);
+        }
+    }
+    #endregion
 }
 ```
 
