@@ -250,8 +250,9 @@ Temporarily grants or suspends specific Passives while the character is in this 
 
 Spawns a Visual SFX from Core's object pool at a recurring interval while the character remains in the state.
 
-<img width="795" height="551" alt="image" src="https://github.com/user-attachments/assets/41d3a941-55a1-4724-88ab-25ae0c8b2510" />
+<img width="795" height="642" alt="image" src="https://github.com/user-attachments/assets/1d579dc1-7cdb-4102-aba2-95d6f21b6f9c" />
 
+- **Intervals:** The duration (in seconds) between each Visual SFX spawn while in the state (or an array of durations picked at random per spawn, if configured as a list).
 - **Offset:** The spawn position offset relative to the character. When **Mirror Sprite Flip X** is enabled, the X offset automatically mirrors to match the character's facing direction.
 - **Mirror Sprite Flip X:** Mirrors the spawned Visual SFX's horizontal flip to match the character's sprite flip.
 - **Mirror Sprite Flip Y:** Mirrors the spawned Visual SFX's vertical flip to match the character's sprite flip.
