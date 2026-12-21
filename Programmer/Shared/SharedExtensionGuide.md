@@ -338,7 +338,7 @@ IModularCharacter, IWeaponizable, IDamageable, ICharacterInventory, ICurrency
 Notice how `CompleteCharacter` holds no domain logic of its own—it simply routes calls while keeping the isolated sub-libraries completely blind to one another, which is why the `Shared` assembly stays so lightweight.
 
 
-
+---
 
 > [!CAUTION]
 > **Memory Cleanup for Non-Pooled Characters (`ForceRemoveCharacterOnDestroy`)**
@@ -353,7 +353,7 @@ Notice how `CompleteCharacter` holds no domain logic of its own—it simply rout
 
 
 
-
+---
 
 
 ## Cross-Assembly Extension Example
@@ -370,6 +370,8 @@ Below is a complete custom modular passive execution (`SO_Shared_ModularExecutio
 * **Creation Hub Auto-Discovery:** Using `GameStatics.M_MODULAR_CHARACTER_MODULAR_PASSIVES_EXECUTION_PATH` (or whichever `GameStatics.*_PATH` constant matches your target category) with `/[Shared]` and the corresponding `Enum_GameIndexOrders.*` order in `[CreateAssetMenu]` automatically registers your custom asset inside the **Advanced Creation Hub** (`Ctrl + E` or right-click in the Project window -> **PixelDot2D -> Open Advanced Creation Hub**).
 * **Mandatory Validation in `Enter`:** Call `SharedAssemblyValidator.IsCharacterValid(m_Owner.m_Character)` during `Enter` to retrieve the pooled `Shared_ValidCharacterData` profile. Error logging is handled internally by the validator; if `_validCharacterData.m_Character == null`, exit early.
 * **Dominant Origin Reference:** Always treat `m_Character` (`IModularCharacter`) as the dominant root interface. Whenever a sub-system (such as `WeaponManager.Init`) requires a `Transform` or `GameObject` origin reference, pass `_validCharacterData.m_Character.IModularCharacter_GetOrigin().transform`.
+
+
 
 ```csharp
 using PixelDot2D.Combat.Weapons;
