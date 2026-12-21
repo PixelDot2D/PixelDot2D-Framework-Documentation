@@ -252,7 +252,7 @@ Spawns a Visual SFX from Core's object pool at a recurring interval while the ch
 
 <img width="795" height="642" alt="image" src="https://github.com/user-attachments/assets/1d579dc1-7cdb-4102-aba2-95d6f21b6f9c" />
 
-- **Intervals:** The duration (in seconds) between each Visual SFX spawn while in the state (or an array of durations picked at random per spawn, if configured as a list).
+- **Intervals:** An array of durations (in seconds) between each Visual SFX spawn while in the state. A size of `1` produces a consistent interval, while a size greater than `1` picks a random duration for each interval—great for avoiding robotic or predictable spawning.
 - **Offset:** The spawn position offset relative to the character. When **Mirror Sprite Flip X** is enabled, the X offset automatically mirrors to match the character's facing direction.
 - **Mirror Sprite Flip X:** Mirrors the spawned Visual SFX's horizontal flip to match the character's sprite flip.
 - **Mirror Sprite Flip Y:** Mirrors the spawned Visual SFX's vertical flip to match the character's sprite flip.
