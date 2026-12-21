@@ -94,9 +94,9 @@ public class SO_WeaponizedModule_Aiming_CustomAiming : Base_SO_WeaponizedModule_
         return Enum_WeaponizedModuleAimingType.YourCustomAim;
     }
     //=========================================================================
-    public override Base_State_WeaponizedModule_Aiming CreateRuntimeInstance(WeaponizedModule owner)
+    public override Base_State_WeaponizedModule_Aiming CreateRuntimeInstance(WeaponizedModule owner, bool enter)
     {
-        return GetRuntimeInstance<State_WeaponizedModule_Aiming_CustomAiming, WeaponizedModule>(owner, false);
+        return GetRuntimeInstance<State_WeaponizedModule_Aiming_CustomAiming, WeaponizedModule>(owner, enter);
     }
     #endregion
 }
@@ -182,7 +182,6 @@ public class State_WeaponizedModule_Aiming_CustomAiming : Base_State_WeaponizedM
     }
     #endregion
 }
-
 
 ```
 
