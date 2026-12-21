@@ -90,9 +90,9 @@ public class SO_WeaponizedModule_ExecutionGate_CustomGate : Base_SO_WeaponizedMo
         return Enum_WeaponizedModuleExecutionGateType.CustomGate;
     }
     //=========================================================================
-    public override Base_State_WeaponizedModule_ExecutionGate CreateRuntimeInstance(WeaponizedModule owner)
+    public override Base_State_WeaponizedModule_ExecutionGate CreateRuntimeInstance(WeaponizedModule owner, bool enter)
     {
-        return GetRuntimeInstance<State_WeaponizedModule_ExecutionGate_CustomGate, WeaponizedModule>(owner, false);
+        return GetRuntimeInstance<State_WeaponizedModule_ExecutionGate_CustomGate, WeaponizedModule>(owner, enter);
     }
     #endregion
 }
@@ -189,6 +189,7 @@ public class State_WeaponizedModule_ExecutionGate_CustomGate : Base_State_Weapon
     }
     #endregion
 }
+
 
 ```
 
