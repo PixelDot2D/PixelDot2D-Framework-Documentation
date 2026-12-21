@@ -1,4 +1,4 @@
-# Visual SFX — Rotation Actions
+# Visual SFX - Rotation Actions
 
 **Rotation Actions** control how a Visual SFX rotates along the Z axis during its active phase—such as spinning continuously, wobbling side to side, or snapping between discrete angles. Because the active channels run concurrently, the Rotation Action is the only channel that modifies the effect's rotation during the active duration (the **Exit** channel takes over once the active phase finishes and may also rotate the object).
 
