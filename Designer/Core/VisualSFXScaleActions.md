@@ -1,4 +1,4 @@
-# Visual SFX — Scale Actions
+# Visual SFX - Scale Actions
 
 **Scale Actions** control how a Visual SFX changes size during its active phase—such as expanding into view, popping with overshoot, pulsing like a heartbeat, squishing, or stretching along individual axes. Because the active channels run concurrently, the Scale Action is the only channel that modifies the effect's scale during the active duration (the **Exit** channel takes over once the active phase finishes and may also scale the object).
 
