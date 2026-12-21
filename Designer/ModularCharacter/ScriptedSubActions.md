@@ -248,7 +248,7 @@ Temporarily grants or suspends specific Passives while the character is in this 
 
 ### Visual SFX Interval
 
-Spawns a Visual SFX asset from Core's object pool at a recurring interval while the character remains in the state.
+Spawns a Visual SFX from Core's object pool at a recurring interval while the character remains in the state.
 
 <img width="795" height="551" alt="image" src="https://github.com/user-attachments/assets/41d3a941-55a1-4724-88ab-25ae0c8b2510" />
 
@@ -263,7 +263,7 @@ Spawns a Visual SFX asset from Core's object pool at a recurring interval while 
 
 ### Visual SFX On Animation Frame
 
-Spawns a Visual SFX asset on specific frames of the active animation, firing once per matching frame each time the animation reaches that index.
+Spawns a Visual SFX on specific frames of the active animation, firing once per matching frame each time the animation reaches that index.
 
 <img width="777" height="562" alt="image" src="https://github.com/user-attachments/assets/fc5bac47-7565-494a-9204-3a1b362738d6" />
 
@@ -277,7 +277,7 @@ Spawns a Visual SFX asset on specific frames of the active animation, firing onc
 
 ### Visual SFX Transition
 
-Spawns a Visual SFX asset when entering the state from a specific previous state—ideal for landing dust bursts when transitioning from `Descend` into `Idle` or `Movement`.
+Spawns a Visual SFX when entering the state from a specific previous state—ideal for landing dust bursts when transitioning from `Descend` into `Idle` or `Movement`.
 
 <img width="782" height="637" alt="image" src="https://github.com/user-attachments/assets/863956ae-8af4-4802-8aa9-2bfb4caf0c67" />
 
