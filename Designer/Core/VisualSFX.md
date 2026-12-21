@@ -76,6 +76,62 @@ The **Visual SFX Blueprint** defines the complete lifecycle of an effect. Unlike
 > **How Active Channels & Duration Interact:** **Position**, **Rotation**, and **Scale** run concurrently while the blueprint's **Duration** counts down, and **Exit** runs only after that active phase finishes (for example, a `0.2s` active duration followed by a `0.5s` Exit action produces a `0.7s` total lifetime). Individual active channels do not have to match the blueprint's **Duration**—setting a channel shorter than **Duration** lets it finish early and hold still (e.g., shaking for `0.2s` and pausing for `0.1s` before exiting), while setting it longer lets it run continuously until **Duration** expires and hands off to **Exit**.
 
 
+## Testing in a Scene
+
+> [!IMPORTANT]
+> **Scene Prerequisite:** Ensure the **Core Managers** prefab (`PixelDot2D -> Core -> Prefabs -> Core Managers`) is placed in your scene so the Visual SFX object pool is initialized.
+
+Attach the following minimal test script to any GameObject in your scene, assign your **Visual SFX Blueprint** in the Inspector, and hold the left mouse button in Play mode to spawn the effect at your cursor:
+
+```csharp
+using PixelDot2D.Core.Extensions;
+using PixelDot2D.Core.InputSource;
+using PixelDot2D.Core.Visuals;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class DocumentationExample : MonoBehaviour
+{
+    #region Fields
+    [SerializeField] private SO_VisualSFXBlueprint _visualEffect = null;
+
+    private float _cooldown = 0.0f;
+    #endregion
+
+    #region MonoBehaviour
+    //=========================================================================
+    private void Update()
+    {
+        if (_cooldown > 0.0f)
+        {
+            _cooldown -= Time.deltaTime;
+        }
+
+        if (Mouse.current.leftButton.isPressed && _cooldown <= 0.0f)
+        {
+            if (_visualEffect == null)
+            {
+                return;
+            }
+
+            Vector2 position = KeybindManager.m_Instance.GetMousePosition(Camera.main);
+
+            if (!Camera.main.IsWithSceneView2D(position))
+            {
+                return;
+            }
+
+            _visualEffect.SpawnSFX(position);
+
+            _cooldown = 0.05f;
+        }
+    }
+    #endregion
+}
+```
+
+
+
 
 ## Modular Action Slots
 
