@@ -3,7 +3,7 @@
 **Rotation Actions** control how a Visual SFX rotates along the Z axis during its active phase—such as spinning continuously, wobbling side to side, or snapping between discrete angles. Because the active channels run concurrently, the Rotation Action is the only channel that modifies the effect's rotation during the active duration (the **Exit** channel takes over once the active phase finishes and may also rotate the object).
 
 > [!NOTE]
-> **Curated Array Randomization:** Like the Visual SFX Blueprint itself, most parameters on Position Actions are arrays rather than single values. At runtime, one element is picked at random from each array—giving you consistent behavior at `size = 1`, curated discrete choices at `size > 1` (never rolling unwanted in-between numbers), and zero-math probability weighting simply by duplicating entries.
+> **Curated Array Randomization:** Like the Visual SFX Blueprint itself, most parameters on Rotation Actions are arrays rather than single values. At runtime, one element is picked at random from each array—giving you consistent behavior at `size = 1`, curated discrete choices at `size > 1` (never rolling unwanted in-between numbers), and zero-math probability weighting simply by duplicating entries.
 
 ---
 
