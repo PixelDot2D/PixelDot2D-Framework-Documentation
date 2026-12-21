@@ -279,9 +279,9 @@ public class SO_Shared_ModularExecution_CustomSharedExecution : Base_SO_ModularE
 
     #region nonMonoBehaviour
     //=========================================================================
-    public override Base_State_ModularExecution CreateRuntimeInstance(Base_State_Passive passive)
+    public override Base_State_ModularExecution CreateRuntimeInstance(Base_State_Passive passive, bool enter)
     {
-        return GetRuntimeInstance<State_Shared_ModularExecution_CustomSharedExecution, Base_State_Passive>(passive, true);
+        return GetRuntimeInstance<State_Shared_ModularExecution_CustomSharedExecution, Base_State_Passive>(passive, enter);
     }
     //=========================================================================
     public override Base_Data_State GetData()
@@ -447,7 +447,6 @@ public class State_Shared_ModularExecution_CustomSharedExecution : Base_State_Mo
     }
     #endregion
 }
-
 ```
 
 
