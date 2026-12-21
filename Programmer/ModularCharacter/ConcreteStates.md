@@ -73,19 +73,19 @@ public class SO_ModularCharacter_CustomConcreteClass : Base_SO_ModularCharacter
     [SerializeField] private Data_ModularCharacter_CustomConcreteClass _data = new();
     #endregion
 
-     #region MonoBehaviour
-     //=========================================================================
-     private void OnValidate()
-     {
-         _data?.Validate();
-     }
-     #endregion
+    #region MonoBehaviour
+    //=========================================================================
+    private void OnValidate()
+    {
+        _data?.Validate();
+    }
+    #endregion
 
     #region nonMonoBehaviour
     //=========================================================================
-    public override Base_State_ModularCharacter CreateRuntimeInstance(ModularCharacterController controller)
+    public override Base_State_ModularCharacter CreateRuntimeInstance(ModularCharacterController controller, bool enter)
     {
-        return GetRuntimeInstance<State_ModularCharacter_CustomConcreteClass, ModularCharacterController>(controller, true);
+        return GetRuntimeInstance<State_ModularCharacter_CustomConcreteClass, ModularCharacterController>(controller, enter);
     }
     //=========================================================================
     public override Base_Data_State GetData()
@@ -170,6 +170,7 @@ public class State_ModularCharacter_CustomConcreteClass : Base_State_ModularChar
     {
     }
 }
+
 ```
 
 > [!NOTE]
