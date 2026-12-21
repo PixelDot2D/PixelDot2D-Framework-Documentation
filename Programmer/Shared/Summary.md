@@ -37,17 +37,6 @@ Because the underlying architecture mirrors the rest of the framework, this sect
 * **Identical Extension Workflow:** Custom passives, exit conditions, item components, and scripted states in `Shared` inherit from the same base classes and use the same Creation Hub workflows as standard sub-libraries.
 * **Template-Driven:** Rather than re-explaining base framework mechanics, the following pages focus strictly on how to structure your initialization block using the static character validator and how to consume the verified character wrapper in your custom logic.
 
----
-
-
-> [!CAUTION]
-> **Match the Target Sub-Library's `Enter` Lifecycle Flag**
-> Because **Shared** acts purely as cross-assembly glue, it relies on the target sub-library's orchestrator to manage state memory and lifecycle timing. When calling `GetRuntimeInstance<TState, TOwner>(owner, callEnterOnCreate)` inside `CreateRuntimeInstance`, always pass the exact same boolean flag used by that target sub-library's native states:
-> * **`true` (e.g., `ModularCharacter`):** Calls `State.Enter(this)` **once** upon initial creation to unpack ScriptableObject data into persistent memory, skipping `Enter` on subsequent pool reuses to avoid GC allocations.
-> * **`false` (e.g., `RB2DMovement`):** Skips `Enter` on creation so the orchestrator can pool the instance upfront and manually call `Enter` whenever it needs to pass a fresh payload.
-> 
-> Mismatching this flag will either unpack data at the wrong time or bypass `Enter` initialization altogether.
-
 
 
 ---
