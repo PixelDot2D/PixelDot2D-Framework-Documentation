@@ -98,6 +98,7 @@ Use this quick-reference matrix when pairing **Passive Executions** with **Passi
 | **Modify Stat Current** | All Gates except **On Stat Change Reaction Gate** | Compatible with every Gate except **On Stat Change Reaction Gate**. |
 | **On Damage Reaction Gain Stat** | **On Damage Reaction Gate** only | Works with all Reaction Types. |
 | **On Damage Reaction Reprisal** | **On Damage Reaction Gate** only | Works with all Reaction Types. |
+| **On Damage Reaction Spawn Visual SFX** | **On Damage Reaction Gate** only | Works with all Reaction Types. |
 | **On Damage Taken Multiplier** | **On Damage Reaction Gate** only | Must set Reaction Type to **`On_Pre_Damage_Taken`**. |
 | **On Get Damage Multiplier** | **On Get Damage Gate** only | Requires the **On Get Damage Gate**. |
 | **Stat Change Multiplier** | **On Stat Change Reaction Gate** only | Must set On Stat Change Type to **`On Pre Change`**. |
