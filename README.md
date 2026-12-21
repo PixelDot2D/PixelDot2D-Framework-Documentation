@@ -29,6 +29,11 @@ Before configuring any modules, ensure your project meets these foundational req
   * [RB2DMover](Designer/Core/RB2DMover.md)
   * [RB2D Movements](Designer/Core/RB2DMovements.md)
   * [SaveAndLoading](Designer/Core/SaveAndLoading.md)
+  * [Visual SFX](Designer/Core/VisualSFX.md)
+  * [Visual SFX — Position Actions](Designer/Core/VisualSFXPositionActions.md)
+  * [Visual SFX — Rotation Actions](Designer/Core/VisualSFXRotationActions.md)
+  * [Visual SFX — Scale Actions](Designer/Core/VisualSFXScaleActions.md)
+  * [Visual SFX — Exit Actions](Designer/Core/VisualSFXExitActions.md)
 * **Combat**
   * [Summary](Designer/Combat/Summary.md)
   * [Weapon Modules Virtual Transform](Designer/Combat/WeaponModules.md)
