@@ -243,6 +243,52 @@ Temporarily grants or suspends specific Passives while the character is in this 
   - `Temp Remove`: Temporarily removes/suspends the listed passives while in the state and restores them upon exiting. Before removing a passive, the system checks whether the character actually had that passive active—if they did not, it will not blindly add it back on exit.
 - **Passives:** The array of Passive assets to temporarily add or remove.
 
+
+---
+
+### Visual SFX Interval
+
+Spawns a Visual SFX asset from Core's object pool at a recurring interval while the character remains in the state.
+
+<img width="795" height="551" alt="image" src="https://github.com/user-attachments/assets/41d3a941-55a1-4724-88ab-25ae0c8b2510" />
+
+- **Offset:** The spawn position offset relative to the character. When **Mirror Sprite Flip X** is enabled, the X offset automatically mirrors to match the character's facing direction.
+- **Mirror Sprite Flip X:** Mirrors the spawned Visual SFX's horizontal flip to match the character's sprite flip.
+- **Mirror Sprite Flip Y:** Mirrors the spawned Visual SFX's vertical flip to match the character's sprite flip.
+- **Trigger SFX on Enter:** Spawns the Visual SFX immediately when entering the state.
+- **Trigger SFX on Exit:** Spawns the Visual SFX when exiting the state.
+- **Visual SFX:** The Visual SFX `ScriptableObject` configuration to spawn.
+
+---
+
+### Visual SFX On Animation Frame
+
+Spawns a Visual SFX asset on specific frames of the active animation, firing once per matching frame each time the animation reaches that index.
+
+<img width="777" height="562" alt="image" src="https://github.com/user-attachments/assets/fc5bac47-7565-494a-9204-3a1b362738d6" />
+
+- **Offset:** The spawn position offset relative to the character. When **Mirror Sprite Flip X** is enabled, the X offset automatically mirrors to match the character's facing direction.
+- **Mirror Sprite Flip X:** Mirrors the spawned Visual SFX's horizontal flip to match the character's sprite flip.
+- **Mirror Sprite Flip Y:** Mirrors the spawned Visual SFX's vertical flip to match the character's sprite flip.
+- **Frames:** An array of zero-based animation frame indices (`0` to `n - 1`) that trigger the Visual SFX (for example, frame 1 of an animation is index `0`, frame 2 is index `1`, and so on). Can contain any number of frames (`size > 0`).
+- **Visual SFX:** The Visual SFX `ScriptableObject` configuration to spawn.
+
+---
+
+### Visual SFX Transition
+
+Spawns a Visual SFX asset when entering the state from a specific previous state—ideal for landing dust bursts when transitioning from `Descend` into `Idle` or `Movement`.
+
+<img width="782" height="637" alt="image" src="https://github.com/user-attachments/assets/863956ae-8af4-4802-8aa9-2bfb4caf0c67" />
+
+- **Offset:** The spawn position offset relative to the character. Automatically mirrors the X offset to match the character's facing direction.
+- **Transition Visual SFX Dictionary:** Maps a **Previous State Category** key to a Visual SFX asset. The entry triggers when transitioning from that previous state into the state holding this Sub Action (for example, assigning `Descend` as the key inside an `Idle` state triggers on `Descend -> Idle`).
+- **Fallback Visual SFX:** Optional Visual SFX played whenever the previous state is not found in the dictionary (or when the dictionary is empty). Leave `null` if no fallback effect is needed.
+- **Mirror Sprite Flip X:** Mirrors the spawned Visual SFX's horizontal flip to match the character's sprite flip.
+- **Mirror Sprite Flip Y:** Mirrors the spawned Visual SFX's vertical flip to match the character's sprite flip.
+
+
+
 ---
 
 ## Input-Based Sub Actions
