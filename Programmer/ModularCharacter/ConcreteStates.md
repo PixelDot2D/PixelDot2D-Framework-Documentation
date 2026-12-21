@@ -52,7 +52,6 @@ Because the framework pools and reuses state instances across blueprint swaps an
 
 
 ```csharp
-
 using PixelDot2D.Core;
 using PixelDot2D.Core.Enums;
 using PixelDot2D.Core.Utility;
