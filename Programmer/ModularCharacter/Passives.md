@@ -131,9 +131,9 @@ public class SO_ModularGate_CustomGate : Base_SO_ModularGate
 
     #region nonMonoBehaviour
     //=========================================================================
-    public override Base_State_ModularGate CreateRuntimeInstance(Base_State_Passive passive)
+    public override Base_State_ModularGate CreateRuntimeInstance(Base_State_Passive passive, bool enter)
     {
-        return GetRuntimeInstance<State_ModularGate_CustomGate, Base_State_Passive>(passive, true);
+        return GetRuntimeInstance<State_ModularGate_CustomGate, Base_State_Passive>(passive, enter);
     }
     //=========================================================================
     public override Base_Data_State GetData()
@@ -270,9 +270,9 @@ public class SO_ModularExecution_CustomExecution : Base_SO_ModularExecution
 
     #region nonMonoBehaviour
     //=========================================================================
-    public override Base_State_ModularExecution CreateRuntimeInstance(Base_State_Passive passive)
+    public override Base_State_ModularExecution CreateRuntimeInstance(Base_State_Passive passive, bool enter)
     {
-        return GetRuntimeInstance<State_ModularExecution_CustomExecution, Base_State_Passive>(passive, true);
+        return GetRuntimeInstance<State_ModularExecution_CustomExecution, Base_State_Passive>(passive, enter);
     }
     //=========================================================================
     public override Base_Data_State GetData()
@@ -383,9 +383,9 @@ public class SO_ModularExit_CustomExit : Base_SO_ModularExit
 
     #region nonMonoBehaviour
     //=========================================================================
-    public override Base_State_ModularExit CreateRuntimeInstance(Base_State_Passive passive)
+    public override Base_State_ModularExit CreateRuntimeInstance(Base_State_Passive passive, bool enter)
     {
-        return GetRuntimeInstance<State_ModularExit_CustomExit, Base_State_Passive>(passive, true);
+        return GetRuntimeInstance<State_ModularExit_CustomExit, Base_State_Passive>(passive, enter);
     }
     //=========================================================================
     public override Base_Data_State GetData()
