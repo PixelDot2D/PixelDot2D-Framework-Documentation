@@ -1,4 +1,4 @@
-# Visual SFX — Position Actions
+# Visual SFX - Position Actions
 
 **Position Actions** control how a Visual SFX moves in world space during its active phase—such as shaking in place, drifting, oscillating, or wandering. Because the active channels run concurrently, the Position Action is the only channel that modifies the effect's position during the active duration (the **Exit** channel takes over once the active phase finishes and may also move the object).
 
