@@ -1,1 +1,113 @@
+# Visual SFX — Exit Actions
+
+**Exit Actions** control the final act of a Visual SFX once its active duration finishes. Unlike **Position**, **Rotation**, and **Scale** actions—which run concurrently and only touch their own transform property—an Exit Action runs alone as the sole owner of the effect, giving it full freedom to move, rotate, scale, and fade the sprite simultaneously until the effect finishes and returns to the object pool. Once an Exit Action completes, any configured **Sub Visual SFX** is spawned automatically.
+
+> [!NOTE]
+> **Curated Array Randomization:** Like the Visual SFX Blueprint itself, most parameters on Exit Actions are arrays rather than single values. At runtime, one element is picked at random from each array—giving you consistent behavior at `size = 1`, curated discrete choices at `size > 1` (never rolling unwanted in-between numbers), and zero-math probability weighting simply by duplicating entries.
+
+## Locating Exit Actions
+
+To create an Exit Action asset:
+
+1. Press **Ctrl + E** or right-click in the Project window and select **PixelDot2D -> Open Advanced Creation Hub**.
+2. Navigate to **Core -> Visual SFX -> Exit Actions**.
+
+<img width="1097" height="773" alt="image" src="https://github.com/user-attachments/assets/3c5292ce-d311-4089-bd17-ebfed978378a" />
+
+---
+
+## Included Exit Actions
+
+### Instant
+
+Immediately returns the Visual SFX to the object pool with no transition animation—ideal when a sprite animation already draws its own dissipation frames and needs to disappear the moment its active duration ends. Because it holds no custom parameters, a single **Instant** asset can be shared across every blueprint that needs an immediate despawn.
+
+---
+
+### Arc Drop
+
+Launches the Visual SFX upward to a target apex height and drops it downward under gravity while spinning and optionally fading out—an all-purpose exit for ejected bullet casings, scattering coins, bouncing debris, or rubble that shakes in place before tumbling off-screen. The effect completes and pools itself as soon as it either finishes fading out or falls below the bottom of the 2D camera view.
+
+<img width="747" height="887" alt="image" src="https://github.com/user-attachments/assets/3c853bb0-01e0-4e52-899a-d50df4a3a90e" />
+
+- **Apex Height:** An array of peak upward heights (in world units) picked at random when the exit begins.
+- **Horizontal Speed:** An array of horizontal travel speeds (in world units per second) picked at random when the exit begins.
+- **Direction Sign:** An array of horizontal direction multipliers (`1` for right, `-1` for left) picked at random when the exit begins.
+- **Gravity:** An array of base downward gravity accelerations picked at random when the exit begins.
+- **Fall Gravity Multiplier:** An array of gravity multipliers applied once the effect passes its apex and begins falling (`> 1.0` creates a snappier, heavier drop).
+- **Rotation Speed:** An array of spin speeds (in degrees per second) picked at random when the exit begins. Set to a single element of `0` (`size = 1`) for no rotation.
+- **Fade Speed:** An array of alpha fade-out speeds applied once the effect begins falling. Set to a single element of `0` (`size = 1`) to keep the sprite fully opaque until it falls off-screen.
+
+---
+
+### Collapse
+
+Squeezes the Visual SFX flat along one axis while stretching it outward along the perpendicular axis until it vanishes to zero scale—resembling a shrinking portal, a collapsing black hole, or an old CRT monitor snapping off.
+
+<img width="753" height="563" alt="image" src="https://github.com/user-attachments/assets/fbc30c14-9b03-4742-b03a-58c3a76fcfbb" />
+
+- **Axis:** Chooses which axis collapses to zero (`X` collapses width inward while stretching height vertically; `Y` collapses height into a thin horizontal line while stretching width outward).
+- **Duration:** An array of collapse durations (in seconds) picked at random when the exit begins.
+- **Stretch Amount:** An array of perpendicular expansion multipliers picked at random when the exit begins (`0.5` stretches the opposite axis to 150% of its starting size as the primary axis collapses to zero).
+
+---
+
+### Dissipate
+
+Drifts the Visual SFX along a direction while smoothly fading its sprite opacity to zero—ideal for lingering smoke puffs, steam, mist, or dissolving magic particles.
+
+<img width="752" height="632" alt="image" src="https://github.com/user-attachments/assets/2dbb74ec-00ba-40a3-a15d-48f66e707900" />
+
+- **Fade Speed:** An array of alpha fade-out rates picked at random when the exit begins, controlling how quickly the sprite dissolves into transparency.
+- **Drift Direction:** An array of `Vector2` movement directions picked at random when the exit begins.
+- **Drift Speed:** An array of `Vector2` movement speeds (in world units per second along X and Y) picked at random when the exit begins.
+
+---
+
+### Fade
+
+Smoothly fades the Visual SFX's sprite opacity down to zero without altering its position, rotation, or scale, returning the object to the pool once completely transparent.
+
+<img width="742" height="512" alt="image" src="https://github.com/user-attachments/assets/5a5fb29c-080d-4fdb-9d91-6c9c486327fe" />
+
+- **Fade Speed:** An array of alpha fade rates (in alpha units per second, where full opacity is `1.0`) picked at random when the exit begins (for example, `1.0` fades from full opacity to invisible in `1.0` second, `2.0` takes `0.5` seconds, and `0.5` takes `2.0` seconds).
+
+---
+
+### Pop and Vanish
+
+Quickly swells the Visual SFX outward into a brief burst before rapidly shrinking it down to zero scale—giving disappearing bubbles, magic sparks, or UI icons a punchy, elastic vanish.
+
+<img width="747" height="638" alt="image" src="https://github.com/user-attachments/assets/58915a17-eea2-4ea1-9399-7826962adf14" />
+
+- **Duration:** An array of total exit durations (in seconds) picked at random when the exit begins.
+- **Burst Amount:** An array of outward swell multipliers picked at random when the exit begins (`0.4` swells up to 40% larger during the initial pop before collapsing down to zero).
+
+---
+
+### Scale Shrink
+
+Smoothly shrinks the Visual SFX down to zero scale along a quadratic ease-in curve—starting gently and accelerating into a crisp vanish before returning to the object pool.
+
+<img width="748" height="471" alt="image" src="https://github.com/user-attachments/assets/74808667-ab7c-4409-bda5-1a57f8fca4a1" />
+
+- **Duration:** An array of shrink durations (in seconds) picked at random when the exit begins.
+
+---
+
+### Wind Up Spin Out
+
+Performs a two-beat anticipation exit: first swelling outward while briefly recoiling in the opposite spin direction to build momentum, then snapping into a fast forward spin as it shrinks down to zero scale—ideal for cartoon hits, vanishing pickups, or dramatic spell dismissals.
+
+<img width="747" height="1093" alt="image" src="https://github.com/user-attachments/assets/dc4f157e-1517-4c88-a2a9-8061403ed1af" />
+
+- **Duration:** An array of total exit durations (in seconds) picked at random when the exit begins.
+- **Wind Up Ratio:** An array of normalized time splits (`0.0` to `1.0`) picked at random when the exit begins, controlling what fraction of **Duration** is spent in the initial recoil/growth phase before the forward spin-out begins (for example, `0.3` spends the first 30% winding up and the remaining 70% spinning out).
+- **Wind Up Speed Multiplier:** An array of reverse spin speed multipliers picked at random when the exit begins, scaling **Spin Speed** during the initial wind-up recoil (for example, `0.5` recoils backward at half the main spin speed while decelerating to a stop at the peak of the wind-up).
+- **Peak Growth:** An array of maximum scale swell amounts reached at the peak of the wind-up phase, picked at random when the exit begins (`0.3` grows to 30% larger than starting size before shrinking down to zero).
+- **Spin Speed:** An array of forward spin velocities (in degrees per second) during the collapse phase, picked at random when the exit begins.
+- **Direction Sign:** An array of spin direction multipliers (`1` or `-1`) picked at random when the exit begins, setting the final spin direction (the wind-up automatically recoils in the opposite sign).
+
+---
+
 
