@@ -1,4 +1,4 @@
-# Visual SFX — Exit Actions
+# Visual SFX - Exit Actions
 
 **Exit Actions** control the final act of a Visual SFX once its active duration finishes. Unlike **Position**, **Rotation**, and **Scale** actions—which run concurrently and only touch their own transform property—an Exit Action runs alone as the sole owner of the effect, giving it full freedom to move, rotate, scale, and fade the sprite simultaneously until the effect finishes and returns to the object pool. Once an Exit Action completes, any configured **Sub Visual SFX** is spawned automatically.
 
