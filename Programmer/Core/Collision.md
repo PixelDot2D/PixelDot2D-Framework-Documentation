@@ -47,10 +47,14 @@ public void FixedUpdate();
 ```csharp
 public void Exit();
 ```
-> Clears active overlap tracking collections on the current collision shape.
->
-> > [!WARNING]
-> > You **must** call `Exit()` whenever parking, pooling, or disabling the host `GameObject`. Skipping `Exit()` leaves stale entries in internal tracking collections, causing false `m_OnTriggerExitEvent` callbacks on the next `FixedUpdate()` when reactivated.
+
+> Clears active overlap tracking collections on the current shape and immediately flushes any currently tracked overlaps through `m_OnTriggerExitEvent`.
+
+> [!IMPORTANT]
+> **Deterministic Exit Guarantee:** Calling `Exit()`—or hot-swapping via `ChangeCollisionShape(...)`—synchronously dispatches `m_OnTriggerExitEvent` for every currently tracked obstacle and target before clearing state. This ensures active buffs, debuffs, or state locks tied to exit callbacks are never orphaned during pooling, deactivation, or shape transitions.
+
+> [!WARNING]
+> Always invoke `Exit()` before parking, pooling, or disabling the host `GameObject`. Skipping it leaves stale entries inside tracking collections, causing out-of-order `m_OnTriggerExitEvent` payloads on the next physics tick after reactivation.
 ---
 ```csharp
 public void Destroy();
@@ -64,8 +68,9 @@ public void Destroy();
 ```csharp
 public void ChangeCollisionShape(Base_SO_CollisionShape data);
 ```
-> Transitions cleanly to a new collision shape configuration at runtime (e.g., swapping from a `Box` to a `Circle`). Automatically calls `Exit()` on the outgoing shape before entering the new shape, and can be invoked at any time.
----
+
+> Switches to a new collision shape configuration at runtime (for example, swapping from a `Box` to a `Circle`). Internally calls `Exit()` on the outgoing shape—synchronously firing `m_OnTriggerExitEvent` for any active overlaps—before activating the new shape.
+
 ```csharp
 public void OverrideFilter(int validTargetMask, int obstacleMask);
 ```
