@@ -37,7 +37,7 @@ namespace PixelDot2D.Combat.Interfaces
 ```
 
 * **`IHitboxVisual_OnHitboxEnded()`:** Called when the hitbox finishes its active cycle. Note that a hitbox can re-execute circularly—if its gate immediately permits re-execution, the hitbox persists to form continuous hazard areas (see `PixelDot2D -> Combat -> Demos -> Combat Demo` and press **E** to cycle to **Hazard Multi Weapon** to see this behavior in action).
-* **`IHitboxVisual_OnSuccessfulDamgeDone(Vector2 ContactPoint)`:** Called whenever the hitbox deals damage, passing only the world-space `ContactPoint`. Combat details (such as damage values or element types) are intentionally omitted so designers can configure visual variations (e.g., a fire slash vs. an ice slash) directly on your `Base_SO_HitBoxVisual` asset in the Inspector.
+* **`IHitboxVisual_OnSuccessfulDamageDone(Vector2 ContactPoint)`:** Called whenever the hitbox deals damage, passing only the world-space `ContactPoint`. Combat details (such as damage values or element types) are intentionally omitted so designers can configure visual variations (e.g., a fire slash vs. an ice slash) directly on your `Base_SO_HitBoxVisual` asset in the Inspector.
 * **Ignoring `GetHitBoxVisualType()`:** `GetHitBoxVisualType()` on `Base_SO_HitBoxVisual` exists strictly to support the framework's internal state-dictionary pattern (Option 2). If your custom visual does not use the framework's state-dictionary pooling, you can safely ignore this method and return any existing `Enum_HitBoxVisualType` value.
 
 ### Option 2: Framework 3-Tier Pattern (`PooledObject_HitBoxVisual_Sprite`)
