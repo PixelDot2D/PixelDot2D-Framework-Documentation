@@ -6,7 +6,7 @@ The **Shared** layer provides the **Complete Character** prefab, bringing togeth
 
 You can find the prefab at `PixelDot2D/Shared/Prefabs/Complete Character` (or inspect it directly inside the demo scene at `PixelDot2D/Shared/Demo/Shared Demo`).
 
-<img width="873" height="958" alt="image" src="https://github.com/user-attachments/assets/34a1056f-8c08-4683-ad0f-7e40a805b7fb" />
+<img width="910" height="576" alt="image" src="https://github.com/user-attachments/assets/f97303df-20d4-46d7-baaa-33dc48a463d7" />
 
 > [!TIP]
 > **Layer Setup & Physics 2D Collision:** Each GameObject in the demo hierarchy is named after its target layer so you can assign layers accurately. In **Edit -> Project Settings -> Physics 2D -> Layer Collision Matrix**, make sure collisions between the **Player** and **Enemy** layers are disabled so characters do not physically push each other around simply by walking into one another.
