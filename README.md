@@ -87,6 +87,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [RB2DMover](Programmer/Core/RB2DMover.md)
   * [SavingAndLoading](Programmer/Core/SavingAndLoading.md)
   * [ComponentCache](Programmer/Core/ComponentCache.md)
+  * [Visual SFX](Programmer/Core/VisualSFX.md)
 * **Combat**
   * [Summary](Programmer/Combat/Summary.md)
   * [WeaponizedModule](Programmer/Combat/WeaponizedModule.md)
