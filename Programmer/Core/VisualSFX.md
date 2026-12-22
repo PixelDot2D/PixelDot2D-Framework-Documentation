@@ -244,7 +244,7 @@ public class SO_VisualSFX_PositionAction_Custom : Base_SO_VisualSFX_PositionActi
 }
 
 [System.Serializable]
-public class Data_VisualSFX_PositionAction_Custom : Base_Data_VisaulSFX_PositionAction
+public class Data_VisualSFX_PositionAction_Custom : Base_Data_VisualSFX_PositionAction
 {
     #region Fields
     //SerializeFields
