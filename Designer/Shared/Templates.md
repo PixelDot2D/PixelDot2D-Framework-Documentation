@@ -23,7 +23,7 @@ Because the **Combat**, **Modular Character**, and **Items** demos already serve
 The **Pipeline Tester - Any Layer** component in the Shared Demo exposes a streamlined set of Inspector buttons for testing blueprints, items, and passives at runtime:
 
 
-<img width="875" height="902" alt="image" src="https://github.com/user-attachments/assets/1a64118f-e2bd-4592-8ecc-6a09e09a043c" />
+<img width="922" height="902" alt="image" src="https://github.com/user-attachments/assets/1f7d1231-8998-40c9-90ad-8becdf0f492d" />
 
 * **Swap Blueprints:** Replaces the character's active blueprint with the asset assigned in the **Blueprint** field directly below it.
 * **Use Item:** Uses or equips the asset assigned in **Item To Use** (supports consumables, equipment, or any standard item, matching the Items Demo).
