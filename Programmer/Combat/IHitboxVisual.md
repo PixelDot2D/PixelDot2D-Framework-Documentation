@@ -8,7 +8,7 @@
 `IHitboxVisual` and `Base_SO_HitBoxVisual` form a two-tier decoupling bridge between the hitbox physics simulation (`State_WeaponizedModule_Execution_HitBox`) and your visual rendering layer:
 
 1. **`Base_SO_HitBoxVisual` (Configuration & Factory Gateway):** Exposes Inspector settings on a ScriptableObject and spawns/initializes your visual via `Init(State_WeaponizedModule_Execution_HitBox)`.
-2. **`IHitboxVisual` (Runtime Visual Bridge):** Receives lightweight, one-way lifecycle notifications (`IHitboxVisual_OnSuccessfulDamgeDone`, `IHitboxVisual_OnHitboxEnded`) while your visual object drives its own update loop and cleanup independently.
+2. **`IHitboxVisual` (Runtime Visual Bridge):** Receives lightweight, one-way lifecycle notifications (`IHitboxVisual_OnSuccessfulDamageDone`, `IHitboxVisual_OnHitboxEnded`) while your visual object drives its own update loop and cleanup independently.
 
 > [!WARNING]
 > **One-Way Data Boundary:** Concrete visual implementations must **never** attempt to read, override, or mutate the physics execution parameters of `State_WeaponizedModule_Execution_HitBox`. Feed all required visual configuration through your `Base_SO_HitBoxVisual` / `Base_Data_HitBoxVisual` asset so physics geometry and rendering stay strictly decoupled.
