@@ -44,6 +44,10 @@ Every `PooledObject_VisualSFX` instance executes across two sequential lifecycle
 
 Each channel follows the framework's standard **SO / Data / State** triad pattern. To keep lookups fast, lightweight, and free of reflection issues on IL2CPP builds, custom actions register via a decoupled enum key (`Enum_VisualSFX_*`) rather than string lookups.
 
+> [!TIP]
+> **Creation Hub Auto-Discovery:** Keeping `GameStatics.M_CORE_VISUALS_SFX_*_ACTIONS_PATH + "/[Custom] ..."` and `Enum_GameIndexOrders.Core_Visuals` in your `[CreateAssetMenu]` attribute ensures the Advanced Creation Hub automatically discovers and lists your custom action assets. Press **Ctrl + E** or right-click in the Project window and select **PixelDot2D -> Open Advanced Creation Hub**.
+
+
 ---
 
 ### 1. Expanding Scale Action
