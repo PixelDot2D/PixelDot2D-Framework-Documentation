@@ -67,6 +67,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Merchant](Designer/Items/Merchant.md)
 * **Shared**
   * [Summary](Designer/Shared/Summary.md)
+  * [Shared Character Blueprint](Designer/Shared/SharedCharacterBlueprint.md)
   * [Templates](Designer/Shared/Templates.md)
 
 ---
