@@ -288,6 +288,35 @@ Spawns a Visual SFX when entering the state from a specific previous state—ide
 - **Mirror Sprite Flip X:** Mirrors the spawned Visual SFX's horizontal flip to match the character's sprite flip.
 - **Mirror Sprite Flip Y:** Mirrors the spawned Visual SFX's vertical flip to match the character's sprite flip.
 
+---
+### Set Animation By Velocity
+
+Dynamically swaps animations based on Modular Character's velocity threshold along a chosen axis, eliminating the need for hardcoded locomotion or aerial state checks.
+
+**Common Use Cases:**
+* **Jump & Gravity Apex:** Playing a rising or apex hold frame while `velocity.y >= 0`, then falling back to a descending animation once downward velocity begins.
+* **Speed-Tiered Locomotion:** Transitioning between idle (`<= 0.05`), walk (`> 0.05`), and sprint (`>= 6.0`) along the X-axis.
+* **Dashes, Knockbacks & Momentum Slams:** Holding a high-speed streak or dive pose above a velocity threshold before swapping to a deceleration or recovery frame as momentum bleeds off.
+
+Because `SO_Animation` supports single-frame clips, you can reuse the final frame of an Ascend animation for `>= 0` to hold the jump apex cleanly before transitioning into the fallback descend animation.
+
+> [!NOTE]
+> **Evaluation Order & Exact Equality:** Comparisons are evaluated in the strict order `<`, `>`, `<=`, `>=` so inclusive checks (`<=`, `>=`) do not swallow strict checks (`<`, `>`). Avoid using **Equal To** (`==`); even with approximate float tolerances, exact velocity matching can behave inconsistently across frames. Use `<=` or `>=` instead.
+
+> [!TIP]
+> **Redundant Play Guard & Animation Reuse:** The underlying animation controller ignores redundant requests to play an already-active `SO_Animation`. Reusing the exact same multi-frame animation asset from the previous state (such as reusing the full jump-up animation for `>= 0`) causes the request to return early rather than restarting—effectively continuing or holding the previous state's animation. Use a dedicated single-frame `SO_Animation` if you want to freeze on a specific pose.
+
+> [!WARNING]
+> **Inspector Execution Order:** Sub-action ordering in the Inspector matters. Place this sub-action **below** any velocity-modifying sub-actions (such as gravity). Because velocity is zeroed out each frame before accumulation, placing this above gravity in a state whose main action does not drive velocity on that axis causes it to evaluate `0` every frame before gravity is applied.
+
+<img width="896" height="782" alt="image" src="https://github.com/user-attachments/assets/ef99c686-8656-49ab-8764-da0f3e98993a" />
+
+**Parameters:**
+* **Axis:** The movement axis (`X` or `Y`) whose `ModularCharacter` velocity is evaluated.
+* **Velocity Threshold:** The target speed value compared against the character's current velocity on the chosen axis (evaluated as `Current Velocity [Comparison] Threshold`, e.g., `10 <= Threshold`).
+* **Animations:** A dictionary mapping a **Comparison Type** key (`<`, `>`, `<=`, `>=`) to an array of `SO_Animation` assets. Supports both single-frame clips and multi-frame arrays that play sequentially.
+* **Fallback Animation:** An optional array of `SO_Animation` assets (supporting single-frame or sequential playback) that plays when none of the configured threshold comparisons match. Leave empty to keep the current animation when checks fail.
+
 
 
 ---
