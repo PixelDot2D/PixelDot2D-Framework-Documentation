@@ -26,6 +26,8 @@ Every RB2D Movement asset includes two base properties:
 
 Moves the Rigidbody sequentially through a dynamic `Vector2[]` array supplied at runtime via a C# delegate (such as a patrol route or dynamically generated waypoints). See the [C# Wiring & Combat Interfaces](../Combat/TemplateCombatEntityAndPrefabs.md#c-wiring--combat-interfaces) section in [Template Combat Entity and Prefabs](../Combat/TemplateCombatEntityAndPrefabs.md) for an example of wiring this delegate.
 
+> [!TIP]
+> **Early Sequence Advancement:** Once the Rigidbody reaches the final waypoint index in the array, this movement automatically advances to the next movement in the sequence without waiting for **Duration** to expire. You can set **Duration** to a high value as a safety ceiling and let the path's final waypoint trigger the transition naturally.
 
 <img width="786" height="502" alt="image" src="https://github.com/user-attachments/assets/8d99c67d-deb6-4107-b197-d2c48fedfa81" />
 
