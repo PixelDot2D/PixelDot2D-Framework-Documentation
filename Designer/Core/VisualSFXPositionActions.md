@@ -79,6 +79,21 @@ Smoothly steers the Visual SFX between randomly chosen waypoints inside a circul
 
 ---
 
+### Bounce
+
+Launches the Visual SFX upward into a crisp vertical arc using Torricelli's kinematic equation, accelerates it downward with configurable fall gravity, and settles it with damped ground bounces at its starting height. Chaining a **Shake** blueprint into an **Instant** exit that spawns a **Bounce** blueprint creates a seamless "wind-up and pop" sequence—making an icon, loot drop, or status marker rattle in place, snap instantaneously into a lively hop, and fade out as it settles.
+
+<img width="792" height="993" alt="image" src="https://github.com/user-attachments/assets/04d199f8-9349-4bc6-b368-8d85a0edf3fb" />
+
+- **Gravity:** An array of downward acceleration rates (in world units per second squared) picked at random on spawn. Higher values pull the effect down faster and tighten the overall arc duration.
+- **Loop Delay:** An array of pause durations (in seconds) picked at random on spawn, waiting at the starting position after a full bounce sequence finishes before launching the next loop.
+- **Apex Height:** An array of peak vertical heights (in world units) picked at random on spawn. The runtime automatically calculates the exact initial launch velocity needed to reach this height.
+- **Bounciness:** An array of restitution multipliers (typically between `0` and `1`) picked at random on spawn, scaling how much vertical velocity is retained on each subsequent bounce (for example, `0.5` rebounds at half the impact speed).
+- **Fall Gravity Multiplier:** An array of gravity multipliers applied while the effect is descending (`verticalVelocity < 0`), picked at random on spawn. Values greater than `1` create snappy, weighty drops after reaching the apex.
+- **Loop Count:** An array of total launch-and-settle sequences to perform before coming to rest at the starting position, picked at random on spawn. Values `<= 0` automatically default to `1` loop.
+- **Max Bounces:** An array of rebound counts allowed after the initial landing per loop, picked at random on spawn (set to `0` for a single hop with no secondary bounces).
+
+---
 
 
 
