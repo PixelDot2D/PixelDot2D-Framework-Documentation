@@ -318,6 +318,38 @@ Because `SO_Animation` supports single-frame clips, you can reuse the final fram
 * **Fallback Animation:** An optional array of `SO_Animation` assets (supporting single-frame or sequential playback) that plays when none of the configured threshold comparisons match. Leave empty to keep the current animation when checks fail.
 
 
+---
+### On Damage Reaction Visual SFX
+
+Spawns state-specific Visual SFX in response to combat damage reactions, enabling tailored impact effects for specialized states such as parry stances, armored guards, or empowered attack forms.
+
+Unlike the character-wide **On Damage Reaction Visual SFX** Passive Execution, this Sub Action scopes reaction visuals strictly to the active Scripted State. It pairs naturally with **Temporary Passive Scope** to temporarily suspend the character's default hit-reaction passive upon entering the state, play custom state visuals while active, and automatically restore the generic passive upon exiting.
+
+**Common Use Cases:**
+* **Full Damage Mitigation (Parry / Block):** Pairing `On Pre Damage Taken` with **Reduce Damage** lets custom block or parry sparks trigger even when incoming damage is mitigated down to zero and `On Damage Taken` never fires.
+* **Empowered Offensive States:** Using `On Damage Done` alongside **Temporary Passive Scope** lets enhanced attack states replace standard hit sparks with flashier state-specific impact visuals.
+
+<img width="807" height="437" alt="image" src="https://github.com/user-attachments/assets/af13aed6-685a-46a3-9ece-c7a31774edfd" />
+
+**Parameters:**
+* **Visual SFX:** The Visual SFX ScriptableObject configuration to spawn.
+* **Damage Reaction Type:** Determines which phase of the damage pipeline triggers the Visual SFX:
+  * **On Damage Taken:** Fires after mitigations when the character takes final damage (`> 0`).
+  * **On Damage Done:** Fires when the character deals damage to a target.
+  * **On Pre Damage Taken:** Fires before damage mitigations are applied (checking whether raw incoming damage is `> 0`)—ideal for parry or full-block states that reduce final damage to zero.
+* **Internal Cooldown:** Minimum delay (in seconds) before another Visual SFX can trigger while in this state, preventing rapid multi-hit spam on the same frame. Always starts ready on state entry; set to `-1` for no delay.
+* **Flip X By Hit Direction:** Automatically mirrors the Visual SFX horizontally (`flipX`) based on the relative positions of the attacker and defender (assuming right-facing default art where `flipX = false`):
+  * **When Taking Damage (`On Damage Taken` / `On Pre Damage Taken`):** Does not flip when this character is to the right of the attacker; flips left (`flipX = true`) when this character is to the left of the attacker.
+  * **When Dealing Damage (`On Damage Done`):** Flips left (`flipX = true`) when this character is to the right of the target (striking leftward); does not flip when this character is to the left of the target (striking rightward).
+
+
+
+
+
+
+
+
+
 
 ---
 
