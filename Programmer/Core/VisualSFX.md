@@ -579,3 +579,65 @@ public class State_VisualSFX_Exit_Custom : Base_State_VisualSFX_Exit
 }
 ```
 
+
+
+
+
+
+---
+
+## Minimal Test Setup
+
+The following test harness spawns a configured `SO_VisualSFXBlueprint` at the cursor position while holding the left mouse button inside the active camera view.
+
+> [!IMPORTANT]
+> **Scene Prerequisite:** Ensure the **Core Managers** (`PixelDot2D -> Core -> Prefabs -> Core Managers`) prefab is present in your scene before running this example, as `KeybindManager` and `ObjectPoolManager_VisualSFX` are initialized there.
+
+```csharp
+using PixelDot2D.Core.Extensions;
+using PixelDot2D.Core.InputSource;
+using PixelDot2D.Core.Visuals;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class DocumentationExample : MonoBehaviour
+{
+    #region Fields
+    [SerializeField] private SO_VisualSFXBlueprint _visualEffect = null;
+
+    private float _cooldown = 0.0f;
+    #endregion
+
+    #region MonoBehaviour
+    //=========================================================================
+    private void Update()
+    {
+        if (_cooldown > 0.0f)
+        {
+            _cooldown -= Time.deltaTime;
+        }
+
+        if (Mouse.current.leftButton.isPressed && _cooldown <= 0.0f)
+        {
+            if (_visualEffect == null)
+            {
+                return;
+            }
+
+            Vector2 position = KeybindManager.m_Instance.GetMousePosition(Camera.main);
+
+            if (!Camera.main.IsWithSceneView2D(position))
+            {
+                return;
+            }
+
+            _visualEffect.SpawnSFX(position);
+
+            _cooldown = 0.05f;
+        }
+    }
+    #endregion
+}
+```
+
+
