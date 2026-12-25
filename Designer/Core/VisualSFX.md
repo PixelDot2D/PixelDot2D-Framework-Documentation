@@ -9,6 +9,11 @@
 > [!NOTE]
 > Visual SFX rely on **Core Managers** (`Under PixelDot2D -> Core -> Prefabs -> Core Managers`) in your active scene to initialize and serve pooled instances.
 
+
+> [!TIP]
+> **Sprite Pivot Alignment:** Set your sprite's **Pivot** to **Center** in Unity's Sprite Editor so rotations and scale changes expand and spin cleanly from the middle. You can intentionally break this rule when you want an effect to hinge or stretch from a specific anchor—such as setting a **Bottom** pivot so a blade of grass sways or stretches upward from its base.
+
+
 ## Creating a Visual SFX Blueprint
 
 ### Single Blueprint
