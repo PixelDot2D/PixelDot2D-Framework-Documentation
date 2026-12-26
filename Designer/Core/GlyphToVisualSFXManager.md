@@ -56,7 +56,7 @@ public class DocumentationExample : MonoBehaviour
 {
     #region Fields
     [SerializeField] private SO_GlyphToVisualSFXBlueprint _text;
-    [SerializeField] private string _digitSuffix = " Damage! [smile]";
+    [SerializeField][TextArea] private string _digitSuffix = " Damage![smile]";
     [SerializeField] private float _angleForDamageTest = 0.0f;
     [SerializeField] private float _delayBetweenDamageText = 0.0f;
     [SerializeField] private float _damageFloatTest = 25.5f;
