@@ -67,11 +67,6 @@ public class DocumentationExample : MonoBehaviour
 
     #region MonoBehaviour
     //=========================================================================
-    private void Awake()
-    {
-
-    }
-    //=========================================================================
     private void Update()
     {
         Vector2 mousePosition = KeybindManager.m_Instance.GetMousePosition(Camera.main);
