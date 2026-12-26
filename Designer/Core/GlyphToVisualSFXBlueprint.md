@@ -16,9 +16,23 @@ The **Glyph To Visual SFX Blueprint** (`SO_GlyphToVisualSFXBlueprint`) is a reus
 
 ---
 
-## Blueprint Parameters
+### Bulk Creation (Recommended Workflow)
+
+To scaffold a complete, pre-wired folder structure in one step:
+
+1. Press **Ctrl + E** or right-click in the Project window and select **PixelDot2D -> Open Advanced Creation Hub**.
+2. Navigate to **Macros -> Core -> Bulk Creation -> Build Glyph To Visual SFX Matrix**.
+
+<img width="1275" height="777" alt="image" src="https://github.com/user-attachments/assets/3b40a235-fe2c-4a67-bacc-bc3cfcea4d95" />
+
+This macro generates a dedicated root folder named `GlyphToVisualSFX` (which you can rename to anything you like) containing empty **Exit**, **Rotation**, **Position**, and **Scale** action subfolders alongside two root assets: `VisualSFX_Blueprint` and `Glyph_To_VisualSFX`—with `VisualSFX_Blueprint` already pre-wired into `Glyph_To_VisualSFX` so your assets stay organized and ready to configure immediately.
+
+<img width="345" height="197" alt="image" src="https://github.com/user-attachments/assets/b77cbf3d-6259-4950-9081-73ffe7c0cba6" />
 
 ---
+
+## Blueprint Parameters
+
 ### Glyph To Visual SFX Blueprint
 
 <img width="1091" height="795" alt="image" src="https://github.com/user-attachments/assets/8519ab9e-cce2-4986-b8ce-6793dacae3aa" />
