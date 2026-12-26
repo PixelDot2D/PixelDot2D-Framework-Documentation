@@ -88,6 +88,7 @@ Use this quick-reference matrix when pairing **Passive Executions** with **Passi
 | **Apply Stat Modifiers** | All Gates | Compatible with every Gate. |
 | **Change Master Blueprint State** | **No Gate** only | Must use the **No Gate** asset. |
 | **Change State** | All Gates | Compatible with every Gate. |
+| **Damage - Pop Up Text** | **On Damage Reaction Gate** only | Must set Reaction Type to **On Damage Taken**. |
 | **`[Shared]` Execute Weapon** | All Gates | Requires the **Shared** character template (fails on standard Modular Characters). See **Shared** docs. |
 | **Grant Passive Immunities** | All Gates | Compatible with every Gate. |
 | **Grant Stat Immunity** | All Gates | Compatible with every Gate. |
