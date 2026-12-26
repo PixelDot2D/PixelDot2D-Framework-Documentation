@@ -42,7 +42,7 @@ This macro generates a dedicated root folder named `GlyphToVisualSFX` (which you
 - **Anchor:** Sets the alignment pivot of the full rendered string relative to the spawn position. For example, **Bottom** centers the horizontal width of `"Hello World"` (placing the space between `"Hello"` and `"World"` at the horizontal center) and anchors its bottom edge just above the target position.
 - **Offset:** An array of `Vector2` offsets chosen at random each time the blueprint spawns. Leave the array at size `0` or set a single `(0, 0)` entry for no offset or a consistent spawn point.
 - **Angle:** An array of angles (in degrees) chosen at random on spawn. Tilts the entire string and expands characters outward along the selected angle.
-- **Visual SFX:** The `SO_VisualSFXBlueprint` used to render and animate each character sprite.
+- **Visual SFX:** The [`SO_VisualSFXBlueprint`](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Designer/Core/VisualSFX.md) used to render and animate each character sprite.
 
 > [!WARNING]
 > Set the **Animations** array size to `0` (empty) on the referenced `SO_VisualSFXBlueprint`. The glyph system assigns each character's sprite on spawn, and Visual SFX animations take priority over static sprites—leaving an animation assigned will override the glyph sprite.
