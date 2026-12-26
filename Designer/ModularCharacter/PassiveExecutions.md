@@ -344,6 +344,7 @@ Spawns world-space damage numbers on a character whenever it takes damage, using
 
 > [!WARNING]
 > Set the **Animations** array size to `0` on the referenced `SO_VisualSFX` Blueprint. The glyph system assigns each digit's sprite directly on spawn, and Visual SFX animations take priority over static sprites—leaving an animation assigned will overwrite the digit sprite.
+- **Damage Suffix:** Optional text appended directly after the damage numbers (supporting inline icon tags), such as `45.5 Damage[Icon]!`.
 - **Collider Anchor Point:** Determines where on the character's collider the pop-up spawns (e.g., Top, Top Left, Top Right). Note that non-box colliders (such as Circle or Capsule colliders) evaluate using Unity's axis-aligned bounding box (`Bounds`), so corner anchors resolve to the corners of the collider's outer bounding square rather than its curved edge.
 - **Damage Pop Up Anchor Point:** Sets the alignment pivot of the rendered number string itself relative to the spawn point. For example, **Bottom** aligns to the bottom-center of the full number width (so in `501`, the `0` sits centered over the spawn anchor).
 - **Delay Per Damage Pop Up Character:** Delay (in seconds) between each consecutive digit appearing, useful for cascading or wave-style number reveals.
