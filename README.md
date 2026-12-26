@@ -35,6 +35,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [Visual SFX - Scale Actions](Designer/Core/VisualSFXScaleActions.md)
   * [Visual SFX - Exit Actions](Designer/Core/VisualSFXExitActions.md)
   * [Glyph To Visual SFX Manager](Designer/Core/GlyphToVisualSFXManager.md)
+  * [Glyph To Visual SFX Blueprint](Designer/Core/GlyphToVisualSFXBlueprint.md)
 * **Combat**
   * [Summary](Designer/Combat/Summary.md)
   * [Weapon Modules Virtual Transform](Designer/Combat/WeaponModules.md)
