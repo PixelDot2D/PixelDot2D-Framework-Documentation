@@ -40,7 +40,7 @@ To locate the **Glyph To Visual SFX Manager**, open the **Core Managers** prefab
 
 ## Quick Tester
 
-Attach this test component to any GameObject in your scene to preview `SO_GlyphToVisualSFXBlueprint` callouts (`F1`), integer damage pop-ups (`F2`), and floating-point damage pop-ups (`F3`) at your cursor position.
+Attach this test component to any GameObject in your scene to preview `SO_GlyphToVisualSFXBlueprint` callouts (`F1`), integer damage pop-ups with an inline suffix and icon (`F2`), and floating-point damage pop-ups (`F3`) at your cursor position.
 
 > [!IMPORTANT]
 > **Scene Prerequisite:** Ensure the **Core Managers** prefab is present in your scene before entering Play Mode, as this example relies on `GlyphToVisualSFX_Manager`, `KeybindManager`, and the **Visual SFX** object pool.
@@ -56,6 +56,7 @@ public class DocumentationExample : MonoBehaviour
 {
     #region Fields
     [SerializeField] private SO_GlyphToVisualSFXBlueprint _text;
+    [SerializeField] private string _digitSuffix = " Crit! [smile]";
     [SerializeField] private float _angleForDamageTest = 0.0f;
     [SerializeField] private float _delayBetweenDamageText = 0.0f;
     [SerializeField] private float _damageFloatTest = 25.5f;
@@ -112,7 +113,9 @@ public class DocumentationExample : MonoBehaviour
             _angleForDamageTest,
             _damageNumbers,
             _delayBetweenDamageText,
-            Enum_AnchorPoint.Bottom
+            Enum_AnchorPoint.Bottom,
+            false,
+            _digitSuffix
         );
     }
     //=========================================================================
@@ -127,10 +130,15 @@ public class DocumentationExample : MonoBehaviour
             _angleForDamageTest,
             _damageNumbers,
             _delayBetweenDamageText,
-            Enum_AnchorPoint.Bottom
+            Enum_AnchorPoint.Bottom, 
+            false,
+            _digitSuffix
         );
     }
     #endregion
 }
 ```
+
+> [!TIP]
+> Replace `[smile]` in **Digit Suffix** with any `[Tag]` registered in your **Glyph To Visual SFX Manager**'s **Glyphs** dictionary (or leave **Digit Suffix** blank for plain numbers).
 
