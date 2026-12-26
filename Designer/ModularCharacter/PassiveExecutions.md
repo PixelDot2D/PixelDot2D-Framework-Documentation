@@ -328,8 +328,27 @@ Spawns a Visual SFX asset at the contact point provided by the Modular Character
 
 
 
+---
+### Damage - Pop Up Text
+Spawns world-space damage numbers on a character whenever it takes damage, using Core's **Glyph to Visual SFX** system rather than a Unity UI `Canvas` or `TextMeshPro` component. Each digit is rendered as a pooled 2D sprite through the [Visual SFX](../Core/VisualSFX.md) pipeline with zero garbage collection—meaning your damage numbers inherit full Visual SFX capabilities rather than behaving like static text. You can stagger digit entrance delays to create wave effects, combine scale, rotation, and velocity exit actions (such as winding up, dashing forward, bouncing off a boundary, arcing upward, and fading out), and mix any Visual SFX behaviors without limit while staying performant.
 
+> [!TIP]
+> **Built-In Example:** Inspect the **Punching Bag** character in the **Shared** demo scene (or its damage pop-up passive under `ModularCharacter/SO/Passives/FloatingCombatText`) to see a multi-stage animated damage number setup in action.
 
+> [!IMPORTANT]
+> **Gate Requirement:** Pair this execution with **On Damage Reaction Gate** and set **Reaction Type** to **On Damage Taken**.
+
+<img width="1090" height="650" alt="image" src="https://github.com/user-attachments/assets/ff4fe14a-f5b7-453e-a634-2bc8f46df3b0" />
+
+- **Damage Visual SFX:** The `SO_VisualSFX` Blueprint used to render and animate each digit sprite.
+
+> [!WARNING]
+> Set the **Animations** array size to `0` on the referenced `SO_VisualSFX` Blueprint. The glyph system assigns each digit's sprite directly on spawn, and Visual SFX animations take priority over static sprites—leaving an animation assigned will overwrite the digit sprite.
+- **Collider Anchor Point:** Determines where on the character's collider the pop-up spawns (e.g., Top, Top Left, Top Right). Note that non-box colliders (such as Circle or Capsule colliders) evaluate using Unity's axis-aligned bounding box (`Bounds`), so corner anchors resolve to the corners of the collider's outer bounding square rather than its curved edge.
+- **Damage Pop Up Anchor Point:** Sets the alignment pivot of the rendered number string itself relative to the spawn point. For example, **Bottom** aligns to the bottom-center of the full number width (so in `501`, the `0` sits centered over the spawn anchor).
+- **Delay Per Damage Pop Up Character:** Delay (in seconds) between each consecutive digit appearing, useful for cascading or wave-style number reveals.
+- **Flip To Match Sprite Facing Direction:** Mirrors horizontal text anchors when the character flips facing direction. Vertical/centered anchors (**Center**, **Top**, **Bottom**) are unaffected, whereas horizontal anchors swap automatically (e.g., **Top Left** becomes **Top Right** when the character turns left).
+- **Offset:** An array of `Vector2` offsets picked at random to vary spawn placement. Leave the array empty (size `0`) or set a single `(0, 0)` entry for no offset.
 
 
 
