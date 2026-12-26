@@ -233,6 +233,7 @@ Attach `KeybindListener` to a UI prompt `GameObject` and wire `KeybindRebindMenu
 > Ensure `KeybindManager` is active in your scene (`KeybindManager.m_Instance != null`) before invoking `Init(...)` or `ResetAllKeybinds()`.
 
 ```csharp
+
 using PixelDot2D.Core.Enums;
 using PixelDot2D.Core.InputSource;
 using UnityEngine;
@@ -240,8 +241,10 @@ using UnityEngine;
 public class KeybindListener : MonoBehaviour
 {
     #region Fields
+    //Accessors
     private KeybindManager _keybindManager => KeybindManager.m_Instance;
 
+    //Private
     private Enum_PlayerKeybinds _keyToChange = Enum_PlayerKeybinds.Interact;
     #endregion
 
@@ -263,7 +266,7 @@ public class KeybindListener : MonoBehaviour
         if (_keybindManager.ChangeKeybind(_keyToChange))
         {
             string updatedBind = _keybindManager.GetKeybindAsStringWithKeybindName(" / ", ", ", _keyToChange);
-            Debug.Log(\$"Successfully changed key! {updatedBind}");
+            Debug.Log($"Successfully changed key! {updatedBind}");
 
             gameObject.SetActive(false);
         }
@@ -279,14 +282,22 @@ public class KeybindListener : MonoBehaviour
     }
     #endregion
 }
+```
+
+```csharp
+using PixelDot2D.Core.Enums;
+using PixelDot2D.Core.InputSource;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class KeybindRebindMenu : MonoBehaviour
 {
     #region Fields
+    //SerializeFields
     [SerializeField] private KeybindListener _keybindListener;
-
+    //Accessors
     private KeybindManager _keybindManager => KeybindManager.m_Instance;
-
+    //Private
     private readonly Enum_PlayerKeybinds[] _allKeybinds = new Enum_PlayerKeybinds[]
     {
         Enum_PlayerKeybinds.Jump,
@@ -298,6 +309,27 @@ public class KeybindRebindMenu : MonoBehaviour
 
     #region Public Methods
     //=========================================================================
+    private void Update()
+    {
+        if (IsKeyBingUsed(Key.F1))
+        {
+            RebindJump();
+        }
+        if (IsKeyBingUsed(Key.F2))
+        {
+            RebindInteract();
+        }
+        if (IsKeyBingUsed(Key.F3))
+        {
+            RebindAttack();
+        }
+    }
+    //=========================================================================
+    private bool IsKeyBingUsed(Key key)
+    {
+        return Keyboard.current[key].wasReleasedThisFrame;
+    }
+    //=========================================================================
     public void RebindJump()
     {
         StartRebind(Enum_PlayerKeybinds.Jump);
@@ -308,12 +340,17 @@ public class KeybindRebindMenu : MonoBehaviour
         StartRebind(Enum_PlayerKeybinds.Interact);
     }
     //=========================================================================
+    public void RebindAttack()
+    {
+        StartRebind(Enum_PlayerKeybinds.Attack);
+    }
+    //=========================================================================
     public void ResetAllKeybinds()
     {
         _keybindManager.SetDefaultBinds();
 
         string formattedBinds = _keybindManager.GetKeybindAsStringWithKeybindName(" / ", ", ", _allKeybinds);
-        Debug.Log(\$"Reset keybinds! {formattedBinds}");
+        Debug.Log($"Reset keybinds! {formattedBinds}");
     }
     #endregion
 
