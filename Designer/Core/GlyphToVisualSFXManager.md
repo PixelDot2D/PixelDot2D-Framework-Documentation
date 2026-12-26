@@ -56,13 +56,12 @@ public class DocumentationExample : MonoBehaviour
 {
     #region Fields
     [SerializeField] private SO_GlyphToVisualSFXBlueprint _text;
-    [SerializeField] private string _digitSuffix = " Crit! [smile]";
+    [SerializeField] private string _digitSuffix = " Damage! [smile]";
     [SerializeField] private float _angleForDamageTest = 0.0f;
     [SerializeField] private float _delayBetweenDamageText = 0.0f;
     [SerializeField] private float _damageFloatTest = 25.5f;
     [SerializeField] private int _damageIntTest = 100;
     [SerializeField] private SO_VisualSFXBlueprint _damageNumbers;
-
     #endregion
 
     #region MonoBehaviour
@@ -86,6 +85,10 @@ public class DocumentationExample : MonoBehaviour
             SpawnFloatDamageTest(mousePosition);
         }
     }
+    #endregion
+
+
+    #region NonMonoBehaviour
     //=========================================================================
     private bool WasKeyUsed(Key key)
     {
@@ -125,7 +128,7 @@ public class DocumentationExample : MonoBehaviour
             _angleForDamageTest,
             _damageNumbers,
             _delayBetweenDamageText,
-            Enum_AnchorPoint.Bottom, 
+            Enum_AnchorPoint.Bottom,
             false,
             _digitSuffix
         );
