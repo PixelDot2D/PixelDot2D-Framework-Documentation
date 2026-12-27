@@ -115,16 +115,18 @@ Performs a two-beat anticipation exit: first swelling outward while briefly reco
 
 ### Wind Up Dash
 
-Pulls the Visual SFX backward along the opposite launch direction while squashing and leaning back, then accelerates forward off-screen with a speed stretch—ideal for kinetic callouts, or departing effects. The effect pools itself once it clears all four 2D camera edges or reaches **Max Duration**. Because **Max Duration** can cut the dash short mid-flight (such as dashing left-to-right for `0.5s`) and automatically trigger **Sub Visual SFX**, chaining **Wind Up Dash** into **Arc Drop** makes the effect look like it slammed into an invisible wall and tumbled down.
+Pulls the Visual SFX backward along the opposite launch direction while squashing and leaning back, then accelerates forward, tumbling off-screen with a speed stretch—ideal for kinetic callouts, or departing effects. The effect pools itself once it clears all four 2D camera edges if enabled, or reaches **Max Duration**. Because **Max Duration** can cut the dash short mid-flight (such as dashing left-to-right for `0.5s`) and automatically trigger **Sub Visual SFX**, chaining **Wind Up Dash** into **Arc Drop** makes the effect look like it slammed into an invisible wall and tumbled down.
 
-<img width="878" height="536" alt="image" src="https://github.com/user-attachments/assets/99f75e56-8bfb-49b0-8f66-c4bbbdb60b2b" />
+<img width="1137" height="603" alt="image" src="https://github.com/user-attachments/assets/9a31a1c7-79cb-4980-9aa1-64408097cec1" />
 
+* **Disable When Out Of Camera View:** Automatically disables the effect and returns it to the pool once all four bounds of the sprite leave the main camera's view. Note that this check runs immediately—including during the initial wind-up recoil—so leave this disabled if the effect spawns near a screen edge and needs to finish its full wind-up and tumble duration uninterrupted.
 * **Launch Direction:** An array of `Vector2` travel directions picked at random when the exit starts (normalized automatically; the wind-up recoils along the opposite vector).
 * **Recoil Distance:** An array of pullback distances (in world units) picked at random when the exit starts, controlling how far backward the sprite coils before reversing direction.
 * **Dash Acceleration:** An array of forward accelerations (in world units per second squared) picked at random when the exit starts, governing both the initial recoil speed and how rapidly the sprite rockets off-screen.
 * **Tilt Angle:** An array of lean-back angles (in degrees) picked at random when the exit starts; the lean direction automatically flips away from the horizontal launch direction.
 * **Squash Amount:** An array of compression multipliers picked at random when the exit starts, flattening the sprite along its dominant travel axis while expanding perpendicular during the wind-up.
 * **Stretch Amount:** An array of elongation multipliers picked at random when the exit starts, stretching the sprite along its dominant travel axis as it launches forward.
+* **Tumble Speed:** Rotational spin speed (in degrees per second) applied after the initial lean-back tilt completes, making the effect look as though it wound up before rolling forward along its launch direction. Set to `0` to keep its tilted angle without tumbling.
 * **Max Duration:** An array of maximum lifetimes (in seconds) picked at random when the exit starts, acting as both an off-screen failsafe and an intentional cut-off point for chaining mid-flight impacts into **Sub Visual SFX**.
 
 
