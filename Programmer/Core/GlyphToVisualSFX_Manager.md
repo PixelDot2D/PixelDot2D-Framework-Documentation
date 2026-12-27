@@ -65,6 +65,18 @@ public void StringToVisualSFX(Vector2 position, ReadOnlySpan<char> text, float a
 
 
 
+### `SO_GlyphToVisualSFXBlueprint` Entry Point
+
+For fixed, reusable text callouts (such as `"CRIT!"`, `"HELLO!"`, or inline icon barks), you do not need to reference `GlyphToVisualSFX_Manager.m_Instance` directly. Configure a **Glyph To Visual SFX Blueprint** (`SO_GlyphToVisualSFXBlueprint`) asset in the Inspector and call `SpawnGlyphs` directly on the ScriptableObject:
+
+---
+```csharp
+public void SpawnGlyphs(Vector2 position, bool flip = false);
+```
+> **Method (`SO_GlyphToVisualSFXBlueprint`).** Convenience wrapper that resolves `GlyphToVisualSFX_Manager.m_Instance`, rolls random position offset and angle ranges configured on the blueprint, and forwards the asset's text, anchor, stagger delay, and `SO_VisualSFXBlueprint` to `StringToVisualSFX`.
+> * **`position`:** World-space origin point before applying the blueprint's random offset range.
+> * **`flip`:** Mirrors horizontal anchor alignment without reversing character order.
+---
 
 
 
