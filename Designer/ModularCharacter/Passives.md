@@ -109,6 +109,6 @@ Use this quick-reference matrix when pairing **Passive Executions** with **Passi
 | **Stat Step Damage Scaling** | **On Damage Reaction Gate** only | Must set Reaction Type to **`On Pre Damage Taken`**. |
 | **Stop Velocity** | **No Gate** only | Must use the **No Gate** asset. |
 | **Timed State Blueprint Revert** | **No Gate** only | Must use the **No Gate** asset. |
-| **Visual SFX Intervals** | **No Gate** only | Must use the **No Gate** asset. |
+| **Visual SFX Interval** | **No Gate** only | Must use the **No Gate** asset. |
 
 
