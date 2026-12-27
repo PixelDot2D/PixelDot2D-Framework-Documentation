@@ -117,7 +117,7 @@ Performs a two-beat anticipation exit: first swelling outward while briefly reco
 
 Pulls the Visual SFX backward along the opposite launch direction, leaning back, then accelerates forward, tumbling off-screen with a speed stretch—ideal for kinetic callouts, or departing effects. The effect pools itself once it clears all four 2D camera edges if enabled, or reaches **Max Duration**. Because **Max Duration** can cut the dash short mid-flight (such as dashing left-to-right for `0.5s`) and automatically trigger **Sub Visual SFX**, chaining **Wind Up Dash** into **Arc Drop** makes the effect look like it slammed into an invisible wall and tumbled down.
 
-<img width="1135" height="561" alt="image" src="https://github.com/user-attachments/assets/7e902f3a-fa8b-478f-8c3c-0246dfab7bdc" />
+<img width="1133" height="528" alt="image" src="https://github.com/user-attachments/assets/e3bc594f-56a2-4a8b-aaf4-c8437b8d5e0d" />
 
 * **Disable When Out Of Camera View:** Automatically disables the effect and returns it to the pool once all four bounds of the sprite leave the main camera's view. Note that this check runs immediately—including during the initial wind-up recoil—so leave this disabled if the effect spawns near a screen edge and needs to finish its full wind-up and tumble duration uninterrupted.
 * **Launch Direction:** An array of `Vector2` travel directions picked at random when the exit starts (normalized automatically; the wind-up recoils along the opposite vector).
