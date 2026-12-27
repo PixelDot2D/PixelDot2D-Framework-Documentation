@@ -126,7 +126,7 @@ Pulls the Visual SFX backward along the opposite launch direction while squashin
 * **Tilt Angle:** An array of lean-back angles (in degrees) picked at random when the exit starts; the lean direction automatically flips away from the horizontal launch direction.
 * **Squash Amount:** An array of compression multipliers picked at random when the exit starts, flattening the sprite along its dominant travel axis while expanding perpendicular during the wind-up.
 * **Stretch Amount:** An array of elongation multipliers picked at random when the exit starts, stretching the sprite along its dominant travel axis as it launches forward.
-* **Tumble Speed:** Rotational spin speed (in degrees per second) applied after the initial lean-back tilt completes, making the effect look as though it wound up before rolling forward along its launch direction. Set to `0` to keep its tilted angle without tumbling.
+* **Tumble Speed:** Rotational spin speed (in degrees per second) applied after the initial lean-back tilt completes, making the effect look as though it wound up before rolling along its launch direction. Supports both positive (counter-clockwise / left) and negative (clockwise / right) values to control the tumble direction.
 * **Max Duration:** An array of maximum lifetimes (in seconds) picked at random when the exit starts, acting as both an off-screen failsafe and an intentional cut-off point for chaining mid-flight impacts into **Sub Visual SFX**.
 
 
