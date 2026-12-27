@@ -247,7 +247,7 @@ Temporarily grants or suspends specific Passives while the character is in this 
 ---
 ### Visual SFX Interval
 
-Spawns a Visual SFX from Core's object pool at a recurring interval while the character remains in the state.
+Spawns a [Visual SFX](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Designer/Core/VisualSFX.md) from Core's object pool at a recurring interval while the character remains in the state.
 
 > [!TIP]
 > **Creating Afterimages:** By default, a **Visual SFX** asset's **Animations** array takes priority—but if left empty (`size = 0`), it falls back to whatever sprite this Sub Action passes in (the character's current sprite frame). Because of this, pairing an empty-animation Visual SFX with a short **Interval** (e.g., `0.05s`), **Mirror Sprite Flip X / Y**, and **Trigger SFX on Enter** produces a full afterimage trail out of the box—completely data-driven, with no dedicated afterimage Sub Action needed.
@@ -255,7 +255,7 @@ Spawns a Visual SFX from Core's object pool at a recurring interval while the ch
 <img width="795" height="642" alt="image" src="https://github.com/user-attachments/assets/1d579dc1-7cdb-4102-aba2-95d6f21b6f9c" />
 
 - **Intervals:** An array of durations (in seconds) between each Visual SFX spawn while in the state. A size of `1` produces a consistent interval, while a size greater than `1` picks a random duration for each interval—great for avoiding robotic or predictable spawning.
-- **Offset:** The spawn position offset relative to the character. When **Mirror Sprite Flip X** is enabled, the X offset automatically mirrors to match the character's facing direction.
+- **Offset:** The spawn position offset relative to the character. When **Mirror Sprite Flip X/Y** is enabled, the X offset automatically mirrors to match the character's Sprite Flip.
 - **Mirror Sprite Flip X:** Mirrors the spawned Visual SFX's horizontal flip to match the character's sprite flip.
 - **Mirror Sprite Flip Y:** Mirrors the spawned Visual SFX's vertical flip to match the character's sprite flip.
 - **Trigger SFX on Enter:** Spawns the Visual SFX immediately when entering the state.
