@@ -459,9 +459,14 @@ Spawns a [Visual SFX](https://github.com/PixelDot2D/PixelDot2D-Framework-Documen
 > [!IMPORTANT]
 > Shared components require the **Shared Character** setup, which bridges decoupled systems—such as combat, inventory, damageables, weapons, and currency—into a unified character without coupling their underlying assemblies. In order to use any of the items below, you **must** use the Shared system.
 
+---
+
 ### Execute Weapon
 
 Executes a Multi-Weapon when the passive triggers, allowing designers to stack as few or as many weapons as needed.
+
+> [!IMPORTANT]
+> **Gate Compatibility:** Works with all triggering Gates.
 
 <img width="772" height="390" alt="image" src="https://github.com/user-attachments/assets/6b901e53-2060-4a6d-87cf-a9fffc881cd8" />
 
