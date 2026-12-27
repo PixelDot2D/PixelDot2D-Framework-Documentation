@@ -438,6 +438,9 @@ Spawns a [Visual SFX](https://github.com/PixelDot2D/PixelDot2D-Framework-Documen
 > [!TIP]
 > **Creating Afterimages:** By default, a **Visual SFX** asset's **Animations** array takes priority—but if left empty (`size = 0`), it falls back to whatever sprite this Sub Action passes in (the character's current sprite frame). Because of this, pairing an empty-animation Visual SFX with a short **Interval** (e.g., `0.05s`), **Mirror Sprite Flip X / Y**, it produces a full afterimage trail out of the box—completely data-driven, with no dedicated afterimage Passive Execution needed.
 
+> [!IMPORTANT]
+> **Gate Compatibility:** **No Gate** only. Must use the **No Gate** asset.
+
 <img width="830" height="576" alt="image" src="https://github.com/user-attachments/assets/01ec88de-5c3a-4471-afed-cf499bd070a8" />
 
 - **Intervals:** An array of durations (in seconds) between each Visual SFX spawn while in the state. A size of `1` produces a consistent interval, while a size greater than `1` picks a random duration for each interval—great for avoiding robotic or predictable spawning.
