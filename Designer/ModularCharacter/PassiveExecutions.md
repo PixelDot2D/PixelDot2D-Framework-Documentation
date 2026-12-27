@@ -436,7 +436,7 @@ Spawns world-space damage numbers on a character whenever it takes damage, using
 Spawns a [Visual SFX](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Designer/Core/VisualSFX.md) from Core's object pool at a recurring interval while the character remains in the state.
 
 > [!TIP]
-> **Creating Afterimages:** By default, a **Visual SFX** asset's **Animations** array takes priority—but if left empty (`size = 0`), it falls back to whatever sprite this Sub Action passes in (the character's current sprite frame). Because of this, pairing an empty-animation Visual SFX with a short **Interval** (e.g., `0.05s`), **Mirror Sprite Flip X / Y**, and **Trigger SFX on Enter** produces a full afterimage trail out of the box—completely data-driven, with no dedicated afterimage Sub Action needed.
+> **Creating Afterimages:** By default, a **Visual SFX** asset's **Animations** array takes priority—but if left empty (`size = 0`), it falls back to whatever sprite this Sub Action passes in (the character's current sprite frame). Because of this, pairing an empty-animation Visual SFX with a short **Interval** (e.g., `0.05s`), **Mirror Sprite Flip X / Y**, it produces a full afterimage trail out of the box—completely data-driven, with no dedicated afterimage Passive Execution needed.
 
 <img width="830" height="576" alt="image" src="https://github.com/user-attachments/assets/01ec88de-5c3a-4471-afed-cf499bd070a8" />
 
