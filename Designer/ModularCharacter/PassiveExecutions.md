@@ -392,6 +392,9 @@ Performs no execution logic and exists strictly as an active flag or state tag o
 
 Spawns a Visual SFX asset at the contact point provided by the Modular Character damage pipeline whenever a damage reaction occurs (always using the damage receiver's contact point regardless of whether the paired gate reacts to dealing or taking damage).
 
+> [!IMPORTANT]
+> **Gate Compatibility:** **On Damage Reaction Gate** only. Works with all **Reaction Types**.
+
 <img width="752" height="447" alt="image" src="https://github.com/user-attachments/assets/a458c048-e54a-4309-afa0-ba0b7a25c360" />
 
 - **Offset:** The spawn position offset relative to the contact point. When **Flip X By Hit Direction** is enabled, the X offset automatically mirrors to match the incoming hit direction.
