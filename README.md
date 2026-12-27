@@ -90,6 +90,7 @@ Before configuring any modules, ensure your project meets these foundational req
   * [SavingAndLoading](Programmer/Core/SavingAndLoading.md)
   * [ComponentCache](Programmer/Core/ComponentCache.md)
   * [Visual SFX](Programmer/Core/VisualSFX.md)
+  * [Glyph To Visual SFX Manager](Programmer/Core/GlyphToVisualSFX_Manager.md)
 * **Combat**
   * [Summary](Programmer/Combat/Summary.md)
   * [WeaponizedModule](Programmer/Combat/WeaponizedModule.md)
