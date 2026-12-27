@@ -20,6 +20,47 @@ Rather than maintaining and pooling dozens of individual VFX prefabs, every visu
 
 ---
 
+
+
+## Public API
+
+> [!NOTE]
+> **Recommended Entry Point (`SO_VisualSFXBlueprint.SpawnSFX`):** Most callers should spawn effects directly through `SO_VisualSFXBlueprint.SpawnSFX(...)`, which automatically queries `ObjectPoolManager_VisualSFX.m_Instance`, rolls the blueprint's spawn count, and initializes each pooled instance. Use `PooledObject_VisualSFX.Init(...)` directly only when pulling and configuring an instance manually from `ObjectPoolManager_VisualSFX.m_Instance.GetPooledObject()` (for example, inside custom system bridges like `GlyphToVisualSFX_Manager`).
+
+### `SO_VisualSFXBlueprint`
+
+---
+```csharp
+public void SpawnSFX(Vector2 position, bool respectCameraView = true, Vector2 baseScale = default, float baseRotation = 0.0f, bool flipX = false, bool flipY = false, Sprite sprite = null, float startDelay = -1.0f);
+```
+> **Method (`SO_VisualSFXBlueprint`).** Centralizes Visual SFX instantiation by pulling the configured number of instances from `ObjectPoolManager_VisualSFX.m_Instance` and initializing them with this ScriptableObject blueprint.
+> * **`position`:** World-space position where the effect spawns.
+> * **`respectCameraView`:** When `true`, aborts spawning if `position` lies outside the main orthographic camera's view (`IsWithSceneView2D`). Set to `false` to allow off-screen spawns.
+> * **`baseScale`:** Optional baseline scale multiplied against `Data_VisualSFXBlueprint.m_StartScale` (e.g., passing `0.4` with a start scale of `Vector2.one` yields `0.4`). Leave at `Vector2.zero` (default) to use the blueprint's start scale unscaled.
+> * **`baseRotation`:** Optional baseline Z-rotation (in degrees) added to `Data_VisualSFXBlueprint.m_StartRotation`.
+> * **`flipX` / `flipY`:** Flips the spawned sprite horizontally or vertically when `true`.
+> * **`sprite`:** Optional single-frame `Sprite` override used when the blueprint's `SO_Animation` array is empty (`Length == 0`).
+> * **`startDelay`:** Optional activation delay (in seconds) before the sprite becomes visible and begins its lifecycle.
+---
+
+### `PooledObject_VisualSFX`
+
+---
+```csharp
+public void Init(Vector2 position, SO_VisualSFXBlueprint data, Vector2 baseScale = default, float baseRotation = 0.0f, bool flipX = false, bool flipY = false, Sprite sprite = null, float startDelay = -1.0f);
+```
+> **Method (`PooledObject_VisualSFX`).** Initializes and activates a pooled Visual SFX instance retrieved from `ObjectPoolManager_VisualSFX.m_Instance.GetPooledObject()` at the specified world position using the provided `SO_VisualSFXBlueprint`.
+> * **`data`:** The `SO_VisualSFXBlueprint` defining the animation, active channels, and exit behavior.
+> * **`sprite`:** Optional sprite handoff used when `Data_VisualSFXBlueprint.m_Animations` is empty (`Length == 0`), allowing a single generic blueprint to drive dynamic runtime visuals across multiple callers (such as projectiles, hitboxes, or `GlyphToVisualSFX_Manager`) without dedicated per-sprite blueprints.
+> * **`startDelay`:** Optional activation delay (in seconds) before the sprite becomes visible and begins running its lifecycle—used by systems like `GlyphToVisualSFX_Manager` to stagger sequential characters smoothly across words or numbers.
+---
+
+
+
+
+
+
+
 ## 2-Phase Lifecycle & Channel Isolation Rules
 
 Every `PooledObject_VisualSFX` instance executes across two sequential lifecycle phases driven by the active duration configured on the blueprint. At spawn, the active duration is rolled randomly from the blueprint's duration array; if the array is empty (`Length == 0`) or the rolled duration is `<= 0`, it automatically falls back to the sprite animation's total duration.
