@@ -111,4 +111,5 @@ Use this quick-reference matrix when pairing **Passive Executions** with **Passi
 | **Timed State Blueprint Revert** | **No Gate** only | Must use the **No Gate** asset. |
 | **Visual SFX Interval** | **No Gate** only | Must use the **No Gate** asset. |
 
-
+> [!NOTE]
+> [All Passive Executions](PassiveExecutions.md) list their compatible Gates directly under their description as an **Important** callout, so you do not need to keep this matrix open while reading their Inspector configuration.
