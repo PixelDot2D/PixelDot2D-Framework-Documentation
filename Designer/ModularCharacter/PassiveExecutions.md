@@ -471,7 +471,7 @@ Executes a Multi-Weapon when the passive triggers, allowing designers to stack a
 <img width="772" height="390" alt="image" src="https://github.com/user-attachments/assets/6b901e53-2060-4a6d-87cf-a9fffc881cd8" />
 
 #### Variables
-* **Execute Duration:** The Duration in seconds to keep executing after triggered.
+* **Execution Duration:** The Duration in seconds to keep executing after triggered.
 * **Weapon:** The Multi-Weapon executed when this passive triggers.
 * **Weapon Name:** The display name injected when programmers retrieve the programmatically assembled description for this passive.
 
