@@ -431,21 +431,20 @@ Spawns world-space damage numbers on a character whenever it takes damage, using
 
 
 ---
-### After Image
-Spawns [Visual SFX](../Core/VisualSFX.md) copies of the character's current sprite on a repeating interval to create after-image trails. On each spawn, it reads the active sprite directly from the character's `SpriteRenderer` and matches the character's current rotation, X facing direction, and Y flip—meaning it works automatically across any character and seamlessly adapts even if a Master Blueprint swaps the character into a completely different silhouette or form.
+### Visual SFX Interval
 
-> [!IMPORTANT]
-> **Gate Requirement:** Pair this execution with the **No Gate** asset.
+Spawns a [Visual SFX](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Designer/Core/VisualSFX.md) from Core's object pool at a recurring interval while the character remains in the state.
 
-<img width="860" height="401" alt="image" src="https://github.com/user-attachments/assets/574b44fe-1ebc-44b6-a068-ea399cbc3b47" />
+> [!TIP]
+> **Creating Afterimages:** By default, a **Visual SFX** asset's **Animations** array takes priority—but if left empty (`size = 0`), it falls back to whatever sprite this Sub Action passes in (the character's current sprite frame). Because of this, pairing an empty-animation Visual SFX with a short **Interval** (e.g., `0.05s`), **Mirror Sprite Flip X / Y**, and **Trigger SFX on Enter** produces a full afterimage trail out of the box—completely data-driven, with no dedicated afterimage Sub Action needed.
 
-- **After Image SFX:** The `SO_VisualSFXBlueprint` spawned for each after image. Because this uses the full [Visual SFX](../Core/VisualSFX.md) pipeline, you are not limited to simple fading trails—you can apply any scale, rotation, drift, or exit actions to make the after images as subtle or expressive as you want.
-  
-> [!WARNING]
-> Set the **Animations** array size to `0` on the referenced `SO_VisualSFXBlueprint`. Visual SFX animations take priority over static sprites—leaving an animation assigned will overwrite the captured character sprite.
-- **Intervals:** Time delay (in seconds) between each after-image spawn.
-- **Offset:** `Vector2` positional offset applied when placing each spawned after image.
+<img width="830" height="576" alt="image" src="https://github.com/user-attachments/assets/01ec88de-5c3a-4471-afed-cf499bd070a8" />
 
+- **Intervals:** An array of durations (in seconds) between each Visual SFX spawn while in the state. A size of `1` produces a consistent interval, while a size greater than `1` picks a random duration for each interval—great for avoiding robotic or predictable spawning.
+- **Offset:** The spawn position offset relative to the character. When **Mirror Sprite Flip X/Y** is enabled, the X offset automatically mirrors to match the character's Sprite Flip.
+- **Mirror Sprite Flip X:** Mirrors the spawned Visual SFX's horizontal flip to match the character's sprite flip.
+- **Mirror Sprite Flip Y:** Mirrors the spawned Visual SFX's vertical flip to match the character's sprite flip.
+- **Visual SFX:** The Visual SFX `ScriptableObject` configuration to spawn.
 
 ---
 
