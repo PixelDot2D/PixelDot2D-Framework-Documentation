@@ -48,9 +48,9 @@ Movement Data [Outer Index 2] -> No Weapon
 public void Init(IWeaponizable source, Transform firePoint, AnimationPlayer2D animator, Rigidbody2D rb);
 ```
 > Initializes the internal `RB2DMovementManager` and `WeaponManager` instances and binds your combat source, fire point, `Rigidbody2D`, and optional `AnimationPlayer2D` (can be `null`). Must be called once before entering a sequence.
->
-> > [!NOTE]
-> > The `AnimationPlayer2D` passed into `Init(...)` is **not** automatically ticked by `Sequence_CombatManager`. You must call its update method manually to match your frame timing requirements.
+
+> [!NOTE]
+> The `AnimationPlayer2D` passed into `Init(...)` is **not** automatically ticked by `Sequence_CombatManager`. You must call its update method manually to match your frame timing requirements.
 
 ---
 ```csharp
