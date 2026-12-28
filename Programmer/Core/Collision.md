@@ -26,9 +26,9 @@ public event OnTriggerStayDelegate m_OnTriggerStayEvent;
 public event OnTriggerExitDelegate m_OnTriggerExitEvent;
 ```
 > **Events & Delegates.** Dispatched automatically during `FixedUpdate()` with batched `List<RaycastHit2D>` collections for all `obstacles` and `validTargets` that entered, remained inside, or exited the active collision shape during that physics tick.
->
-> > [!NOTE]
-> > Always consume overlap payloads through these three events—do not invoke the internal `OnTriggerEnter`, `OnTriggerStay`, or `OnTriggerExit` gateway methods manually.
+
+> [!NOTE]
+> Always consume overlap payloads through these three events—do not invoke the internal `OnTriggerEnter`, `OnTriggerStay`, or `OnTriggerExit` gateway methods manually.
 ---
 
 ### Lifecycle & Execution
