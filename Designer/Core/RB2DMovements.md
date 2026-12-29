@@ -60,7 +60,7 @@ Follows a pre-authored waypoint path baked directly into the ScriptableObject at
 
 Tracks and moves toward a live target supplied at runtime via a C# delegate subscription (see the Programmer documentation for delegate subscription details).
 
-<img width="790" height="508" alt="image" src="https://github.com/user-attachments/assets/a00fc53f-e792-46ee-b21c-e42554c52309" />
+<img width="1215" height="582" alt="image" src="https://github.com/user-attachments/assets/5e34eef2-b296-45e6-a6e2-e310224b1e27" />
 
 **Parameters**
 - **Stopping Distance:** Distance from the target position at which the mover halts. Setting this too low can cause the Rigidbody to overshoot (`0.25` to `0.5` is a reliable starting range; slower movement speeds allow smaller values).
@@ -69,6 +69,9 @@ Tracks and moves toward a live target supplied at runtime via a C# delegate subs
   - **Guarding Sentry:** Setting **Offset** to `0` and **Stopping Distance** to `5` makes the entity pursue the target until entering a `5`-unit perimeter, then hold its ground even if the target moves closer.
 - **Ignore Y:** When enabled, tracks the target along the X-axis only.
 - **Ignore X:** When enabled, tracks the target along the Y-axis only.
+- **Clamp To Camera View:** Clamps the clamped target position so the entity's sprite stays fully inside the active camera viewport (requires an `AnimationPlayer2D` assigned to the movement manager; otherwise ignored). Ideal for shoot 'em ups, stationary screens, or single-room arenas (such as *The Binding of Isaac*).
+- **Screen Edge Padding:** Inward margin (in world units) applied to the camera bounds when **Clamp To Camera View** is active, giving the sprite breathing room from the viewport edges and preventing edge-pinning jitter. *(Movement step clamping is also handled internally to prevent target overshoot.)*
+
 
 ---
 
