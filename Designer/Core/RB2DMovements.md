@@ -168,3 +168,22 @@ Orbits the Rigidbody around a purely virtual, math-driven phantom center point w
 - **Update Origin Point on Exit:** When enabled, updates the Movement Manager's internal origin point to the phantom center's final position when this movement finishes. This lets you chain multiple **Spiral Orbit** movements together (e.g., moving straight -> up -> down -> left) while keeping a projectile formation rotating cleanly around its moving center.
 
 
+---
+
+### Move To Random Camera Point
+
+Moves a `Rigidbody2D` toward randomly selected points within a specified region of the active camera view. If an `AnimationPlayer2D` is assigned to the Movement Manager, it reads the active sprite's bounds to keep the sprite inside the visible screen area rather than clipping past the camera edges; if no `AnimationPlayer2D` is present, the raw target point is used as-is.
+
+Ideal for shoot 'em ups (shmups), locked-room arenas, or any encounter bounded to a fixed camera view.
+
+<img width="1107" height="513" alt="image" src="https://github.com/user-attachments/assets/fd72f831-d8c6-4cf2-b307-37c3d2987378" />
+
+* **Screen Region:** The region of the camera view allowed when selecting a random destination (such as the full top area or a specific corner quadrant).
+* **Stopping Distance:** The distance threshold from the target point required to consider the destination reached and either select a new point or advance the movement sequence.
+* **Screen Edge Padding:** Additional inward inset applied to the calculated camera boundary to prevent edge clipping or boundary jitter.
+* **Get Next Sequence On Point Reached:** When enabled, reaching the target point immediately advances the movement sequence to the next entry. Pair this with a high movement duration to let the object finish its path before auto-advancing, or keep it disabled (or use a short duration) to continuously pick new random points within the duration window.
+
+---
+
+
+
