@@ -115,7 +115,7 @@ Performs a two-beat anticipation exit: first swelling outward while briefly reco
 
 ### Wind Up Dash
 
-Pulls the Visual SFX backward along the opposite launch direction, leaning back, then accelerates forward, tumbling off-screen with a speed stretch—ideal for kinetic callouts, or departing effects. The effect pools itself once it clears all four 2D camera edges if enabled, or reaches **Max Duration**. Because **Max Duration** can cut the dash short mid-flight (such as dashing left-to-right for `0.5s`) and automatically trigger **Sub Visual SFX**, chaining **Wind Up Dash** into **Arc Drop** makes the effect look like it slammed into an invisible wall and tumbled down.
+Pulls the Visual SFX backward along the opposite launch direction, leaning back, then accelerates forward, tumbling off-screen for kinetic callouts, or departing effects. The effect pools itself once it clears all four 2D camera edges if enabled, or reaches **Max Duration**. Because **Max Duration** can cut the dash short mid-flight (such as dashing left-to-right for `0.5s`) and automatically trigger **Sub Visual SFX**, chaining **Wind Up Dash** into **Arc Drop** makes the effect look like it slammed into an invisible wall and tumbled down.
 
 <img width="1006" height="531" alt="image" src="https://github.com/user-attachments/assets/bdd5e9d9-42cf-460e-b901-59713d4d00e8" />
 
