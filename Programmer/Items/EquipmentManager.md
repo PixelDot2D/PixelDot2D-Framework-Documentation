@@ -3,7 +3,7 @@
 Manages runtime equipment slots and actively equipped gear profiles for a character as a tightly coupled subsystem encapsulated inside `CharacterInventory`.
 
 > [!NOTE]
-> **No Standalone Public API:** `EquipmentManager` is not exposed directly to gameplay scripts. All equipment actions, queries, and unequipping operations are routed through `CharacterInventory`—refer to [CharacterInventory.md](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Programmer/Items/CharacterInventory.md) for the public API. For deeper architectural details and internal lifecycle hooks, inspect `EquipmentManager.cs` directly to view its full C# XML documentation and commented methods.
+> **No Standalone Public API:** `EquipmentManager` is not exposed directly to gameplay scripts. All equipment actions, queries, and unequipping operations are routed through `CharacterInventory`—refer to [CharacterInventory](https://github.com/PixelDot2D/PixelDot2D-Framework-Documentation/blob/main/Programmer/Items/CharacterInventory.md) for the public API. For deeper architectural details and internal lifecycle hooks, inspect `EquipmentManager.cs` directly to view its full C# XML documentation and commented methods.
 
 ## Architecture & Lifecycle
 
