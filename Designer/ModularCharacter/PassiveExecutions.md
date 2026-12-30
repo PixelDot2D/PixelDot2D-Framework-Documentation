@@ -165,7 +165,7 @@ Deals retaliatory stat damage or healing back to the opposing character (to the 
 > **Gate Compatibility:** **On Damage Reaction Gate** only. Works with all **Reaction Types**.
 
 > [!NOTE]
-> **Stat Change Pipeline (Not Damage Pipeline):** Reprisal applies its effect as a direct **stat modification** rather than routing through the combat damage pipeline—allowing it to modify *any* stat (such as Mana, Stamina, or Health) without requiring full combat hit data. Because it bypasses the damage pipeline, it is still filtered by the target's stat modifiers from **On Stat Change** passives, but it will **not** trigger **On Damage Taken/Dealt** reactions (preventing infinite Thorns-style feedback loops).
+> **Stat Change Pipeline (Not Damage Pipeline):** Reprisal applies its effect as a direct **stat modification** rather than routing through the combat damage pipeline—allowing it to modify *any* stat (such as Mana, Stamina, or Health) without requiring full combat hit data. Because it bypasses the damage pipeline, it is still filtered by the target's stat modifiers from **On Stat Change** passives, but it will **not** trigger **On Damage Taken/Dealt** reactions (preventing infinite Thorns-style feedback loops, and 'Dots' from triggering effects such as iframes and knock backs.).
 
 <img width="1011" height="626" alt="image" src="https://github.com/user-attachments/assets/13e2abc7-f0fd-42c5-a5cc-c252c1ab7a14" />
 
