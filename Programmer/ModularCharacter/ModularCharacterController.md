@@ -122,7 +122,7 @@ controller.ForceImmediateSetStatesWithoutBluePrint(params Base_SO_ModularCharact
 ---
 
 ```csharp
-controller.ForceImmediateStateFallBack(Enum_ModularCharacterStateCategory state, Enum_RemoveStateType removeType)
+controller.ForceRemoveImmediateStateFallBack(Enum_ModularCharacterStateCategory state, Enum_RemoveStateType removeType)
 ```
 > Immediately removes an active state override or reverts the slot back to its Master Blueprint fallback, bypassing the deferred queue.
 
