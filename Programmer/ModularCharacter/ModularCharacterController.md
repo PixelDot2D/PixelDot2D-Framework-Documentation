@@ -142,6 +142,45 @@ controller.GetStateName(Enum_ModularCharacterStateCategory state)
 
 ---
 
+
+```csharp
+controller.QueueRemoveState(Enum_ModularCharacterStateCategory state, Enum_RemoveStateType removeType);
+```
+
+> Schedules the removal or Master Blueprint restoration of a specific state category during the deferred resolution phase of `FixedUpdate` (using override logic so only the most recent request for a category within a single frame is kept):
+> * **`Enum_RemoveStateType.Remove`:** Permanently strips the category from the active state dictionary (prohibited for `Idle`).
+> * **`Enum_RemoveStateType.FallBackToMasterBluePrint`:** Clears any override and restores the baseline state from the Master Blueprint—even if the category was previously stripped from the active dictionary (no-ops if the Master Blueprint does not define that category).
+
+---
+
+```csharp
+controller.QueueSafeRemoveWithFallBack(params Base_SO_ModularCharacter[] states); // (2 Overloads)
+```
+
+> Queues state removal with fallback to the Master Blueprint, validating that the active state's `EntityId` still matches the requesting asset (or `ModularCharacterBluePrint`) before reverting. Prevents unequipped gear or expired temporary effects from dismantling a state slot that was subsequently claimed by another "last-writer-wins" source.
+
+---
+
+```csharp
+controller.QueueSafeRemoveNoFallBack(params Base_SO_ModularCharacter[] states); // (2 Overloads)
+```
+
+> Queues permanent removal (`Enum_RemoveStateType.Remove`) of the specified states—or all states inside a `ModularCharacterBluePrint`—only if the active state's `EntityId` still matches the requesting asset, preventing out-of-order cleanup bugs when multiple sources override the same category.
+
+---
+
+```csharp
+controller.ResetState(Enum_ModularCharacterStateCategory state);
+```
+
+> Invokes `Reset()` on the active runtime instance occupying `state` and returns `true` if the category is currently present in `_activeStates` (otherwise returns `false`). Behavior is defined by the concrete state implementation (e.g., resetting an internal cooldown timer on a dash state).
+
+
+
+
+
+---
+
 ### 3. Passives & Immunities
 
 > [!IMPORTANT]
